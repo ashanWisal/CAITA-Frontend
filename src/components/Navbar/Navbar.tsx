@@ -1,15 +1,19 @@
+
 import { Button } from "@components/common";
 import CAITA_logo from "@assets/Images/CAITA_logo.svg";
 import { ROUTE_HOME, ROUTE_FEATURES, ROUTE_ABOUT, ROUTE_CONTACT_US } from "../../routes/Constants";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (route:any) => location.pathname === route;
 
   return (
     <div className="mb-20">
-      <div className="flex items-center justify-between px-20 py-4 fixed top-0 left-0 right-0 shadow-lg bg-white  z-50">
+      <div className="flex items-center justify-between px-20 py-4 fixed top-0 left-0 right-0 shadow-lg bg-white z-50">
         <div>
           <img
             src={CAITA_logo}
@@ -21,7 +25,7 @@ const Navbar = () => {
 
         <ul className="flex space-x-6 text-[#111827] font-medium">
           <li
-            className="cursor-pointer"
+            className={`cursor-pointer ${isActive(ROUTE_HOME) ? "text-[#3C2998] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
             onClick={() => {
               navigate(ROUTE_HOME);
               scrollTo(0, 0);
@@ -30,7 +34,7 @@ const Navbar = () => {
             Home
           </li>
           <li
-            className="cursor-pointer"
+            className={`cursor-pointer ${isActive(ROUTE_ABOUT) ? "text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
             onClick={() => {
               navigate(ROUTE_ABOUT);
               scrollTo(0, 0);
@@ -39,7 +43,7 @@ const Navbar = () => {
             About
           </li>
           <li
-            className="cursor-pointer"
+            className={`cursor-pointer ${isActive(ROUTE_FEATURES) ? "text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
             onClick={() => {
               navigate(ROUTE_FEATURES);
               scrollTo(0, 0);
@@ -48,8 +52,11 @@ const Navbar = () => {
             Features
           </li>
           <li
-            className="cursor-pointer"
-            onClick={() =>{ navigate(ROUTE_CONTACT_US);scrollTo(0,0)}}
+            className={`cursor-pointer ${isActive(ROUTE_CONTACT_US) ? "text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
+            onClick={() => {
+              navigate(ROUTE_CONTACT_US);
+              scrollTo(0, 0);
+            }}
           >
             Contact Us
           </li>
@@ -72,9 +79,6 @@ const Navbar = () => {
               SignUp
             </Link>
           </Button>
-          {/* <Button className="text-[16px] font-medium bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white border-2 border-[#1E3A8A] rounded-[12px] px-5 py-2 cursor-pointer" onClick={() => { navigate(ROUTE_SIGNUP); scrollTo(0, 0); }}>
-          SignUp
-          </Button> */}
         </div>
       </div>
     </div>

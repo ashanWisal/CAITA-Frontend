@@ -1,9 +1,9 @@
 export const ROUTE_HOME = '/';
 export const ROUTE_LOGIN = '/login';
 export const ROUTE_PRICING = '/pricing';
-export const ROUTE_ABOUT = '/About';
+export const ROUTE_ABOUT = '/about';
 export const ROUTE_FEATURES = '/features';
-export const ROUTE_CONTACT_US = '/contactus';
+export const ROUTE_CONTACT_US = '/contact-us';
 export const ROUTE_SIGNUP="/signup"
 
 // dashbord routes

@@ -1,6 +1,7 @@
 import { Image } from "@components/common/Image";
  import white_logo from "@assets/Images/white_logo.svg";
 import { Facebook, Insta, Twitter } from "@svg";
+import { ROUTE_ABOUT, ROUTE_CONTACT_US, ROUTE_FEATURES, ROUTE_HOME, ROUTE_PRICING } from "@routes/Constants";
 
 const Footer = () => {
   return (
@@ -14,13 +15,21 @@ const Footer = () => {
           between therapy sessions, helping mental health professionals deliver
           better outcomes for their clients.
         </p>
+        {/* <nav className="mt-4 flex justify-center space-x-6 text-[16px]">
+          <a href="/">Home</a>
+          <a href="/pricing">Pricing</a>
+          <a href="">About</a>
+          <a href="/features">Features</a>
+          <a href="contactus">Contact Us</a>
+        </nav> */}
         <nav className="mt-4 flex justify-center space-x-6 text-[16px]">
-          <a href="#">Home</a>
-          <a href="#">Pricing</a>
-          <a href="#">About</a>
-          <a href="#">Features</a>
-          <a href="#">Contact Us</a>
-        </nav>
+  <a href={ROUTE_HOME}>Home</a>
+  <a href={ROUTE_PRICING}>Pricing</a>
+  <a href={ROUTE_ABOUT}>About</a>
+  <a href={ROUTE_FEATURES}>Features</a>
+  <a href={ROUTE_CONTACT_US}>Contact Us</a>
+</nav>
+
         <div className="mt-4 flex justify-center space-x-11">
           <a href="">
             <Facebook />
