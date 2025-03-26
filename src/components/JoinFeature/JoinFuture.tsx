@@ -1,5 +1,7 @@
 import { Button } from "@components/common";
 import future_img from "@assets/Images/future_img.jpg";
+import { useNavigate } from "react-router";
+import { ROUTE_ABOUT, ROUTE_SIGNUP } from "@routes/Constants";
 
 interface JoinFutureProps {
   heading?: string;
@@ -7,28 +9,39 @@ interface JoinFutureProps {
 }
 
 const JoinFuture: React.FC<JoinFutureProps> = ({ heading, paragraph }) => {
+  const navigate=useNavigate();
   return (
+    
 <div className="px-20 pt-12">
   <div
     className="w-full h-[600px] bg-cover bg-center rounded-3xl"
     style={{ backgroundImage: `url(${future_img})` }}
   >
-    <div className="flex flex-col items-center justify-center h-full text-white text-3xl font-bold w-full p-12 sm:w-[60%] md:w-[50%] lg:w-[42%]">
-      <p className="font-bold text-[32px] text-[#FFFFFF] px-11">{heading}</p>
-      <p className="text-[16px] font-normal text-white mt-5 text-center sm:text-left px-11">
+    <div className="flex flex-col items-center sm:items-start justify-center h-full text-white text-3xl font-bold w-full p-12 sm:w-[60%] md:w-[50%] lg:w-[42%]">
+      <p className="font-bold text-[32px] text-[#FFFFFF] text-center sm:text-left pr-11">
+        {heading}
+      </p>
+      <p className="text-[16px] font-normal text-white mt-5 text-center sm:text-left pr-20">
         {paragraph}
       </p>
-      <div className="mt-6 flex flex-col sm:flex-row gap-4 pr-52">
-        <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[165px] h-[53px] cursor-pointer">
+      <div className="mt-6 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center sm:justify-start">
+        <Button
+          className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-full sm:w-[165px] h-auto cursor-pointer"
+          onClick={() => navigate(ROUTE_SIGNUP)}
+        >
           Get Started
         </Button>
-        <Button className="border border-white bg-transparent hover:bg-transparent text-white px-6 py-3 rounded-lg font-semibold text-[18px] w-[165px] h-[53px] cursor-pointer">
+        <Button
+          className="border border-white bg-transparent hover:bg-transparent text-white px-6 py-3 rounded-lg font-semibold text-[18px] w-full sm:w-[165px] h-auto cursor-pointer"
+          onClick={() => navigate(ROUTE_ABOUT)}
+        >
           Learn More
         </Button>
       </div>
     </div>
   </div>
 </div>
+
 
   );
 };

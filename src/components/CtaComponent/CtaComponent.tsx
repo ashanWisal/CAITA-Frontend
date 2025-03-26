@@ -1,6 +1,7 @@
 import { Button } from "@components/common";
 import future_img from "@assets/Images/future_img.jpg";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
+import { ROUTE_SIGNUP } from "@routes/Constants";
 
 // Define the types for the props
 interface CtaComponentProps {
@@ -15,6 +16,7 @@ const CtaComponent: React.FC<CtaComponentProps> = ({
   paragraphTwo,
 }) => {
   const location = useLocation();
+  const navigate=useNavigate();
   return (
     <div>
       <div className="px-20 pt-12">
@@ -32,7 +34,7 @@ const CtaComponent: React.FC<CtaComponentProps> = ({
           {
             location.pathname ==="/pricing" && (
               <div className="mt-6 flex flex-col sm:flex-row gap-4 sm:pr-0 pr-96">
-              <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[165px] h-[53px] cursor-pointer">
+              <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[165px] h-[53px] cursor-pointer" onClick={() => navigate(ROUTE_SIGNUP)}>
                 Get Started
               </Button>
             </div>
@@ -41,7 +43,7 @@ const CtaComponent: React.FC<CtaComponentProps> = ({
 
             {location.pathname === "/features" && (
               <div className="mt-6 flex flex-col sm:flex-row gap-4 sm:pr-0 pr-96">
-                <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[232px] h-[53px] cursor-pointer">
+                <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[232px] h-[53px] cursor-pointer" onClick={() => navigate(ROUTE_SIGNUP)} >
                   Start Your Free Trial
                 </Button>
               </div>
