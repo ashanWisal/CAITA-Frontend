@@ -1,0 +1,70 @@
+import React, { useState } from "react";
+import BaseSearchBar from "@components/BaseSearch/BaseSearch";
+import ProfileImage from "@assets/Images/ProfileImage.png"
+
+
+interface HeaderProps {
+  isSearchBar?: boolean;
+  title: string;
+}
+
+const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  
+
+  const handleLogout = () => {
+   };
+
+  return (
+    <div className="mt-3">
+      <div className="flex justify-between items-center w-full">
+        <div>
+           <h1 className="text-[14px]font-bold text-[#6a6c6ee1]">
+            {title}
+          </h1>
+        </div>
+        {isSearchBar && <BaseSearchBar placeholder="Search..." />}
+ 
+        <div className="flex justify-end">
+         
+          <div className="">
+            <div className="flex items-center gap-2 cursor-pointer"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+             > 
+                <img src = {ProfileImage} />
+                <p className="text-[#6a6c6ee1]">ByeWind</p>
+            </div>
+
+            <div className="relative">
+              
+               </div>
+
+              {isDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-2 z-10">
+                  <button
+                    onClick={() => {
+                       setIsDropdownOpen(false);
+                    }}
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-900 hover:bg-[#E6FAF6]"
+                  >
+                    My Profile
+                  </button>
+
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-900 hover:bg-[#E6FAF6]"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+           </div>
+        </div>
+      </div>
+
+     
+    </div>
+  );
+};
+
+export default Header;
