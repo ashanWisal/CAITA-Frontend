@@ -17,5 +17,6 @@ export const ROUTE_PRACTITIONER = '/practitioner';
 export const ROUTE_VACATION_MODE = '/vacationmode';
 export const ROUTE_NOTIFICATION_SETTING = '/notificationsetting';
 export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
+export const ROUTE_PROFILE='/profile'
 
  

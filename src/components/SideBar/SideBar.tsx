@@ -8,6 +8,7 @@ import {
   // ROUTE_SUBSCRIPTION_BILLING,
   ROUTE_CLIENTS,
   ROUTE_PRACTITIONER,
+  ROUTE_PROFILE,
 } from "../../routes/Constants";
 import {
   // ClientInterventionsIcon,
@@ -83,6 +84,12 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
       id: "notification-setting",
       label: "Notification Setting",
       link: ROUTE_NOTIFICATION_SETTING,
+      icon: NotificationSettingsIcon,
+    },
+    {
+      id: "profile",
+      label: "Profile",
+      link: ROUTE_PROFILE,
       icon: NotificationSettingsIcon,
     },
     // {

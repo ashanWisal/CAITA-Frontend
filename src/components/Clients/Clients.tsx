@@ -36,7 +36,7 @@ const Clients = () => {
               className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
               onClick={BaseAssignModel}
             >
-              Add New Client
+              Add New Client 
             </Button>
           </div>
         </div>
