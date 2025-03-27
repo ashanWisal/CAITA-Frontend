@@ -25,11 +25,12 @@ import {
   ROUTE_DASHBOARD,
   ROUTE_PRACTITIONER,
   ROUTE_NOTIFICATION_SETTING,
+  ROUTE_PROFILE,
 } from "./Constants";
 import { Practitioner } from "@components/Practitioner";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
-
+import { Profile } from "@components/profile";
 
 export const AppRoutes = () => {
   return (
@@ -122,7 +123,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-         <Route
+        <Route
           path={ROUTE_PRACTITIONER}
           element={
             <DashboardLayout>
@@ -130,30 +131,24 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-             <Route
+        <Route
           path={ROUTE_NOTIFICATION_SETTING}
           element={
             <DashboardLayout>
-              <NotificationsSettings/>
+              <NotificationsSettings />
             </DashboardLayout>
           }
         />
-
+         <Route
+          path={ROUTE_PROFILE}
+          element={
+            <DashboardLayout>
+              <  Profile />
+            </DashboardLayout>
+          }
+        />
+      
       </Routes>
     </>
   );
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-

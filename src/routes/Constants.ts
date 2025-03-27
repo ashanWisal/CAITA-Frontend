@@ -1,9 +1,9 @@
 export const ROUTE_HOME = '/';
 export const ROUTE_LOGIN = '/login';
 export const ROUTE_PRICING = '/pricing';
-export const ROUTE_ABOUT = '/About';
+export const ROUTE_ABOUT = '/about';
 export const ROUTE_FEATURES = '/features';
-export const ROUTE_CONTACT_US = '/contactus';
+export const ROUTE_CONTACT_US = '/contact-us';
 export const ROUTE_SIGNUP="/signup"
 
 // dashbord routes
@@ -17,5 +17,6 @@ export const ROUTE_PRACTITIONER = '/practitioner';
 export const ROUTE_VACATION_MODE = '/vacationmode';
 export const ROUTE_NOTIFICATION_SETTING = '/notificationsetting';
 export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
+export const ROUTE_PROFILE='/profile'
 
  
