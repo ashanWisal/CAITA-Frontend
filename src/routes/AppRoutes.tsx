@@ -26,11 +26,13 @@ import {
   ROUTE_PRACTITIONER,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_PROFILE,
+  ROUTE_CAITA_CHAT,
 } from "./Constants";
 import { Practitioner } from "@components/Practitioner";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
 import { Profile } from "@components/profile";
+import { CaitaChat } from "@components/caita-chat";
 
 export const AppRoutes = () => {
   return (
@@ -147,6 +149,16 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+          <Route
+          path={ROUTE_CAITA_CHAT}
+          element={
+            <DashboardLayout>
+              <  CaitaChat />
+            </DashboardLayout>
+          }
+        />
+
+
       
       </Routes>
     </>
