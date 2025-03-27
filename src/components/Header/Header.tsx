@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import ProfileImage from "@assets/Images/ProfileImage.png";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { ROUTE_PROFILE } from "@routes/Constants";
+import { PlusIcon } from "@svg";
+import { patch } from "@mui/material";
 
 interface HeaderProps {
   isSearchBar?: boolean;
@@ -14,6 +16,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
 
   const handleLogout = () => {};
   const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <div className="mt-3">
@@ -24,6 +27,15 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
         {isSearchBar && <BaseSearchBar placeholder="Search..." />}
 
         <div className="flex justify-end">
+          {location.pathname === "/caita-chat" && (
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] mr-16 w-[201px] h-[44px]">
+              <PlusIcon />
+              <p className="text-[#B22222] text-[14px] font-medium">
+                Emergency Contact
+              </p>
+            </div>
+          )}
+
           <div className="">
             <div
               className="flex items-center gap-2 cursor-pointer"

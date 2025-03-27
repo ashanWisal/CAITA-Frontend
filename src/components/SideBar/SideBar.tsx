@@ -9,8 +9,10 @@ import {
   ROUTE_CLIENTS,
   ROUTE_PRACTITIONER,
   ROUTE_PROFILE,
+  ROUTE_CAITA_CHAT,
 } from "../../routes/Constants";
 import {
+  CaitaChat,
   // ClientInterventionsIcon,
   ClientsIcon,
   // CrisisAlertsIcon,
@@ -56,6 +58,12 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
       link: ROUTE_CLIENTS,
       icon: ClientsIcon,
     },
+    {
+      id: "caita-chat",
+      label: "CAITA Chat",
+      link: ROUTE_CAITA_CHAT,
+      icon: CaitaChat,
+    },
     // {
     //   id: "clients-interventions",
     //   label: "Clients Interventions",
@@ -86,12 +94,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
       link: ROUTE_NOTIFICATION_SETTING,
       icon: NotificationSettingsIcon,
     },
-    {
-      id: "profile",
-      label: "Profile",
-      link: ROUTE_PROFILE,
-      icon: NotificationSettingsIcon,
-    },
+   
     // {
     //   id: "subscription-billing",
     //   label: "Subscription & Billing",
