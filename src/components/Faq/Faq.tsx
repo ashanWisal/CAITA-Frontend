@@ -5,7 +5,7 @@ const faqs = [
   {
     question: "Can I switch plans at any time?",
     answer:
-      "Really boy law county she unable her sister. Feet you off its like like six. Among sex are leave law built now. In built table in an rapid blush. Merits behind on afraid or warmly.",
+      "Yes, you can switch plans at any time based on your needs. Upgrades will be applied immediately with prorated billing, and downgrades will take effect at the start of your next billing cycle. Our team is here to support your growth at every stage.",
   },
   {
     question: "Is CAITA HIPAA compliant?",

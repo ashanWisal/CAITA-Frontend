@@ -21,6 +21,7 @@ import {
   ROUTE_PRICING,
   ROUTE_SIGNUP,
   ROUTE_CLIENTS,
+  ROUTE_WHY_CAITA,
   ROUTE_CLIENTS_DETAILS,
   ROUTE_DASHBOARD,
   ROUTE_PRACTITIONER,
@@ -33,6 +34,8 @@ import NotificationsSettings from "@components/notification-setting/Notification
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
 import { Profile } from "@components/profile";
 import { CaitaChat } from "@components/caita-chat";
+import WhyCaita from "@pages/Why-caita/WhyCaita";
+
 
 export const AppRoutes = () => {
   return (
@@ -61,6 +64,14 @@ export const AppRoutes = () => {
           element={
             <BaseLayout>
               <Pricing />
+            </BaseLayout>
+          }
+        />
+        <Route
+          path={ROUTE_WHY_CAITA}
+          element={
+            <BaseLayout>
+              <WhyCaita />
             </BaseLayout>
           }
         />
