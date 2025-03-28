@@ -31,7 +31,7 @@ const CaitaBenefits: React.FC<CaitaBenefitsProps> = ({
       <p className="text-base font-normal text-center mb-8 w-full max-w-4xl">{subheading}</p>
      
       <div className="flex flex-col justify-center items-center gap-8 sm:gap-6 md:gap-8 w-full max-w-6xl">
-        {newData.map((feature, index) => (
+        {newData?.map((feature, index) => (
           <div
             key={index}
             className="border border-gray-200 shadow-lg rounded-xl p-8 text-center bg-white relative overflow-hidden w-full sm:w-11/12 md:w-4/5"
