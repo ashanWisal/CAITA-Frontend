@@ -10,7 +10,7 @@ import { ClinicianInformationDto } from "@dto/ClinicianInformation.dto";
 import StepZero from "@components/SignupComp/StepZero";
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
-
+import { ROUTE_HOME } from "@routes/Constants";
 
 const steps = [
   "Clinician Information",
@@ -21,9 +21,6 @@ const steps = [
 
 const ClinicianInformation: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
-;
-
-
   // Removed unused nextStep function
 
   const form = useFormik({
@@ -35,11 +32,8 @@ const ClinicianInformation: React.FC = () => {
     },
   });
 
-
-
   const handleButtonClick = async () => {
     try {
-    
       if (currentStep === 0) {
         const fields = [
           "prefix",
@@ -52,55 +46,44 @@ const ClinicianInformation: React.FC = () => {
           "password",
           "confirmPassword",
         ];
-        
-      
-        fields.forEach(field => form.setFieldTouched(field, true));
-      
+
+        fields.forEach((field) => form.setFieldTouched(field, true));
+
         const errors = await form.validateForm();
-        
-    
-        const hasErrors = fields.some(field => errors[field as keyof ClinicianInformationDto]);
-        
+
+        const hasErrors = fields.some(
+          (field) => errors[field as keyof ClinicianInformationDto]
+        );
+
         if (!hasErrors) {
           setCurrentStep(1);
         }
-      } 
-      else if (currentStep === 1) {
-        
+      } else if (currentStep === 1) {
         form.setFieldTouched("licenseNumber", true);
-        
-       
+
         const errors = await form.validateForm();
-        
+
         if (!errors.licenseNumber) {
           setCurrentStep(2);
         }
-      } 
-      else if (currentStep === 2) {
-       
+      } else if (currentStep === 2) {
         const fields = ["supervisorsName", "emailAddress"];
-        fields.forEach(field => form.setFieldTouched(field, true));
-        
-       
-        const errors = await form.validateForm();
-        
-        const hasErrors = fields.some(field => errors[field as keyof ClinicianInformationDto]);
+        fields.forEach((field) => form.setFieldTouched(field, true));
 
-        
+        const errors = await form.validateForm();
+
+        const hasErrors = fields.some(
+          (field) => errors[field as keyof ClinicianInformationDto]
+        );
+
         if (!hasErrors) {
           setCurrentStep(3);
         }
-      } 
-      else {
-       
+      } else {
         form.handleSubmit();
       }
-    } catch (error) {
-  
-    }
+    } catch (error) {}
   };
-
-
 
   // useEffect(() => {
   //   console.log("form.values are", form.values);
@@ -116,11 +99,14 @@ const ClinicianInformation: React.FC = () => {
           className="absolute inset-0 w-full h-full"
         />
         <div className="absolute top-6 left-6">
-          <Image
-            src={white_logo}
-            alt="Logo"
-            className="w-24 h-auto ml-20 mt-20"
-          />
+          <a href={ROUTE_HOME}>
+            <Image
+              src={white_logo}
+              alt="white_logo"
+             className="w-24 h-auto ml-20 mt-20"
+            />
+            <p className="text-center text-[#ffff] ml-18 font-normal">by thinkaita llc</p>
+          </a>
         </div>
       </div>
 
@@ -218,6 +204,3 @@ const ClinicianInformation: React.FC = () => {
 };
 
 export default ClinicianInformation;
-
-
-

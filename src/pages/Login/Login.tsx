@@ -8,7 +8,7 @@ import { LoginDto } from "@dto/Login.dto";
 import { useFormik } from "formik";
 import { Button } from "@components/common";
 import { useNavigate } from "react-router";
-import { ROUTE_DASHBOARD } from "@routes/Constants";
+import { ROUTE_DASHBOARD, ROUTE_HOME } from "@routes/Constants";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,7 +27,15 @@ const Login = () => {
   return (
     <>
       <div className="absolute top-8 left-10  ">
-        <img src={Logo} alt="CAITA Logo" className="ml-10" />
+      <div>
+          <img
+            src={Logo}
+            alt="CAITA Logo"
+            className="h-10 cursor-pointer"
+            onClick={() => navigate(ROUTE_HOME)}
+          />
+          <p className="text-center text-[#111827] font-normal">by thinkaita llc</p>
+        </div>
       </div>
       <div className="flex h-screen">
         <div className="w-1/2 flex flex-col justify-center  bg-white p-10">
