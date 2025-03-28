@@ -21,14 +21,20 @@ import {
   ROUTE_PRICING,
   ROUTE_SIGNUP,
   ROUTE_CLIENTS,
+  ROUTE_WHY_CAITA,
   ROUTE_CLIENTS_DETAILS,
   ROUTE_DASHBOARD,
   ROUTE_PRACTITIONER,
   ROUTE_NOTIFICATION_SETTING,
+  ROUTE_PROFILE,
+  ROUTE_CAITA_CHAT,
 } from "./Constants";
 import { Practitioner } from "@components/Practitioner";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
+import { Profile } from "@components/profile";
+import { CaitaChat } from "@components/caita-chat";
+import WhyCaita from "@pages/Why-caita/WhyCaita";
 
 
 export const AppRoutes = () => {
@@ -58,6 +64,14 @@ export const AppRoutes = () => {
           element={
             <BaseLayout>
               <Pricing />
+            </BaseLayout>
+          }
+        />
+        <Route
+          path={ROUTE_WHY_CAITA}
+          element={
+            <BaseLayout>
+              <WhyCaita />
             </BaseLayout>
           }
         />
@@ -122,7 +136,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-         <Route
+        <Route
           path={ROUTE_PRACTITIONER}
           element={
             <DashboardLayout>
@@ -130,30 +144,34 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-             <Route
+        <Route
           path={ROUTE_NOTIFICATION_SETTING}
           element={
             <DashboardLayout>
-              <NotificationsSettings/>
+              <NotificationsSettings />
+            </DashboardLayout>
+          }
+        />
+         <Route
+          path={ROUTE_PROFILE}
+          element={
+            <DashboardLayout>
+              <  Profile />
+            </DashboardLayout>
+          }
+        />
+          <Route
+          path={ROUTE_CAITA_CHAT}
+          element={
+            <DashboardLayout>
+              <  CaitaChat />
             </DashboardLayout>
           }
         />
 
+
+      
       </Routes>
     </>
   );
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
