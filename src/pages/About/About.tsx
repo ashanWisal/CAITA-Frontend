@@ -121,7 +121,7 @@ const About = () => {
 
       <div>
         <Empowering
-          heading="Why Choose ThinkAITA?"
+          heading="Why ThinkAITA? "
           subheading="Our approach to healthcare technology centers on augmenting human expertise with intelligent tools that enhance care delivery and improve outcomes."
           features={customFeatures}
           layoutType="homepage"

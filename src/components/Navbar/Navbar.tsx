@@ -1,8 +1,8 @@
 
 import { Button } from "@components/common";
 import CAITA_logo from "@assets/Images/CAITA_logo.svg";
-import { ROUTE_HOME, ROUTE_FEATURES, ROUTE_ABOUT, ROUTE_CONTACT_US } from "../../routes/Constants";
 import { useNavigate, useLocation } from "react-router";
+import { ROUTE_HOME, ROUTE_FEATURES, ROUTE_ABOUT, ROUTE_CONTACT_US, ROUTE_WHY_CAITA } from "../../routes/Constants";
 import { Link } from "react-router-dom";
 
 const Navbar = () => {
@@ -21,6 +21,7 @@ const Navbar = () => {
             className="h-10 cursor-pointer"
             onClick={() => navigate(ROUTE_HOME)}
           />
+          <p className="text-center text-[#111827] font-normal">by thinkaita llc</p>
         </div>
 
         <ul className="flex space-x-6 text-[#111827] font-medium">
@@ -40,7 +41,16 @@ const Navbar = () => {
               scrollTo(0, 0);
             }}
           >
-            About
+            About ThinkAITA
+          </li>
+          <li
+            className={`cursor-pointer ${isActive(ROUTE_WHY_CAITA) ? "text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
+            onClick={() => {
+              navigate(ROUTE_WHY_CAITA);
+              scrollTo(0, 0);
+            }}
+          >
+            Why CAITA
           </li>
           <li
             className={`cursor-pointer ${isActive(ROUTE_FEATURES) ? "text-[#1E3A8A] font-bold border-b-2 border-[#1E3A8A]" : ""}`}
