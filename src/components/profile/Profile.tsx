@@ -1,13 +1,23 @@
 import { PencilIcon } from "@svg";
-import { FaEdit } from "react-icons/fa";
+
 import license_imge_blue from "@assets/Images/license_imge_blue.svg";
 import { Button } from "react-bootstrap";
 import { Header } from "@components/Header";
-import { ROUTE_LOGIN } from "@routes/Constants";
-import { useNavigate } from "react-router";
+
+import { useState } from "react";
+
+import ClinicianModal from "./ClinicianModal";
 
 const ClinicianInfo = () => {
-  const navigate = useNavigate();
+
+  
+
+  const [clinicianInformation, setClinicianInformation] = useState(false);
+
+  const BaseAssignModel = () => {
+    setClinicianInformation(!clinicianInformation);
+  };
+
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -15,7 +25,7 @@ const ClinicianInfo = () => {
       </div>
 
       <div className="p-4 space-y-6 px-5">
-        {/* Clinician Information */}
+
         <div className="bg-white shadow-md rounded-xl p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between ">
             <p>Clinician Information</p>
@@ -87,7 +97,7 @@ const ClinicianInfo = () => {
 
           <Button
             className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[180px] rounded-lg text-white p-4 cursor-pointer"
-            onClick={() => navigate(ROUTE_LOGIN)}
+            onClick={BaseAssignModel}
           >
             Change Password
           </Button>
@@ -162,6 +172,14 @@ const ClinicianInfo = () => {
             <img src={license_imge_blue} alt="license_imge_blue" />
           </div>
         </div>
+        <ClinicianModal
+        isOpen={clinicianInformation}
+        onClose={BaseAssignModel}
+        heading={""}
+        text={""}
+      />
+    
+       
       </div>
     </>
   );
