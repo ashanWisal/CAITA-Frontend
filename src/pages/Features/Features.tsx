@@ -11,8 +11,6 @@ import clinic_icon from "@assets/Images/clinic_icon.svg";
 import artificial_seting from "@assets/Images/artificial_seting.svg";
 import CtaComponent from "@components/CtaComponent/CtaComponent";
 
-
-
 const Features = () => {
   const customFeatures = [
     {
@@ -61,7 +59,7 @@ const Features = () => {
 
   return (
     <div>
-      <div className="mt-24">
+      <div className=" mt-8 md:mt-24">
         <EnhancePatient
           buttonHeading="Think AITA Features"
           title="Think AITA Features"
@@ -70,23 +68,21 @@ const Features = () => {
         />
       </div>
 
-     <div>
-      
-     <EmpoweringClinicalFeatures
-        features={customFeatures}
-        heading=""
-        subheading=""
-        layoutType="features"
-      />
-     </div>
-     <div>
+      <div>
+        <EmpoweringClinicalFeatures
+          features={customFeatures}
+          heading=""
+          subheading=""
+          layoutType="features"
+        />
+      </div>
+      <div>
         <CtaComponent
           heading="Join the Future of Healthcare Support"
           paragraphOne="Explore how ThinkAITA can help expand access, improve outcomes, and support healthcare practitioners across multiple disciplines. Our AI-powered tools are designed to complement your expertise, not replace it."
           paragraphTwo="No credit card required to start your trial"
         />
       </div>
-  
     </div>
   );
 };

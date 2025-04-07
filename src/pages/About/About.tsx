@@ -84,7 +84,7 @@ const newDataTwo = [
 const About = () => {
   return (
     <div>
-      <div className="mt-24">
+      <div className="mt-8 md:mt-24">
         <EnhancePatient
           buttonHeading="About ThinkAITA"
           title="About ThinkAITA"
@@ -93,7 +93,7 @@ const About = () => {
         />
       </div>
 
-      <div className="mb-52">
+      <div className="mb-5 md:mb-52">
         <TherapeuticJourney
           heading="Innovating Therapeutic Support"
           paragraph=" At ThinkAITA, we're pioneering AI-powered therapeutic support systems designed to work alongside healthcare professionals, enhancing their practice without replacing the human connection that's central to effective care."
@@ -115,7 +115,7 @@ const About = () => {
         </div>
       </div>
 
-      <div className="pt-24">
+      <div className="pt-5 md:pt-24">
         <OverAll />
       </div>
 
@@ -128,7 +128,7 @@ const About = () => {
         />
       </div>
 
-      <div className="mb-24">
+      <div className="mb-5 md:mb-24">
         <OurTechnology
           heading="Our Technology Approach"
           paragraph=" ThinkAITA's AI solutions utilize advanced natural language processing, machine learning, and behavioral analysis to provide intuitive, responsive support that adapts to each client's unique needs and therapeutic goals."

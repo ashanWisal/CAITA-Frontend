@@ -72,13 +72,13 @@ const Home = () => {
           description="CAITA (Counseling AI Therapeutic Adjunct) provides intelligent support between therapy sessions, helping mental health professionals deliver better outcomes for their clients."
         />
       </div>
-      <div className="mt-7">
+      <div className="mt-7 px-4">
         <HomeButtons
           primaryButtonText="Try for Free"
           secondaryButtonText="Learn More"
         />
       </div>
-      <div className="mt-11">
+      <div className="mt-5 md:mt-11">
         <TherapeuticJourney
           heading=" Empowering the  Therapeutic Journey"
           paragraph=" CAITA is designed to complement, not replace, the vital work of mental
@@ -89,7 +89,7 @@ const Home = () => {
           image={newimg1}
         />
       </div>
-      <div className="mt-11 mb-11">
+      <div className="md:mt-11 mb-11">
         <Supported
           mainHeading=" Supported Therapeutic Modalities"
           titleOne="CBT Support"
@@ -101,20 +101,20 @@ const Home = () => {
         />
       </div>
 
-      <div className="mb-20">
+      <div className="md:mb-20">
         <ClientSupport 
         heading="Client Support Features"
         subheading=""
         newData={newData} />
       </div>
 
-      <div>
+      <div className="mt-4">
         <JoinFuture
           heading="Join the Future of Healthcare Support"
           paragraph="Explore how ThinkAITA can help expand access, improve outcomes, and support healthcare practitioners across multiple disciplines. Our AI-powered tools are designed to complement your expertise, not replace it."
         />
       </div>
-      <div className="mt-20">
+      <div className="mt-5 md:mt-20">
         <Empowering
           heading="Empowering Clinicians with AI-Driven Support"
           subheading="Our comprehensive platform provides the tools you need to enhance client care between sessions"

@@ -15,7 +15,7 @@ const ContactUs = () => {
           subtitle="We're here to assist you"
         />
       </div>
-      <div className="mb-12 flex justify-center ">
+      <div className="mb-5 md:mb-12 flex justify-center ">
       <a href="#">
           <img src={ NewFacebook} alt="Twitter not found" />
           </a>
@@ -28,7 +28,7 @@ const ContactUs = () => {
             <img src={NewtwitterX} alt="Twitter not found" />
           </a>          
         </div>
-      <div className="px-7">
+      <div className="px-4 md:px-7">
         <ContactUsForm />
       </div>
 
