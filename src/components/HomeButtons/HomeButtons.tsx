@@ -13,14 +13,15 @@ const HomeButtons: React.FC<HomeButtonsProps> = ({
 }) => {
   const navigate =useNavigate();
   return (
-    <div className=" flex flex-col sm:flex-row gap-4  justify-center">
-    <Button className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-6 py-3 rounded-lg font-semibold text-[18px] w-[232px] h-[53px] cursor-pointer" onClick={() => navigate(ROUTE_SIGNUP)}>
-      {primaryButtonText}
-    </Button>
-    <Button className="border border-[#1E3A8A] text-[#1E3A8A] px-6 py-3 rounded-lg font-semibold bg-white hover:bg-[white] text-[18px] w-[245px] h-[53px] cursor-pointer" onClick={() => navigate(ROUTE_ABOUT)}>
-      {secondaryButtonText}
-    </Button>
-  </div>
+   <div className="flex flex-col sm:flex-row gap-4 justify-center">
+  <Button className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-6 py-3 rounded-lg font-semibold text-[18px] sm:w-[232px] sm:h-[53px] w-full h-[50px] cursor-pointer" onClick={() => navigate(ROUTE_SIGNUP)}>
+    {primaryButtonText}
+  </Button>
+  <Button className="border border-[#1E3A8A] text-[#1E3A8A] px-6 py-3 rounded-lg font-semibold bg-white hover:bg-[white] text-[18px] sm:w-[245px] sm:h-[53px] w-full h-[50px] cursor-pointer" onClick={() => navigate(ROUTE_ABOUT)}>
+    {secondaryButtonText}
+  </Button>
+</div>
+
  
   );
 };

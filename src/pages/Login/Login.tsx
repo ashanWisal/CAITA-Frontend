@@ -19,7 +19,7 @@ const Login = () => {
     validationSchema: LoginDto.yupSchema(),
     onSubmit: async (values) => {
       values.email = values.email?.toLowerCase();
-      console.log(values, "aheheh");
+      console.log(values, "Email and Password");
       navigate(ROUTE_DASHBOARD);
     },
   });

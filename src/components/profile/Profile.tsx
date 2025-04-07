@@ -1,13 +1,18 @@
 import { PencilIcon } from "@svg";
-import { FaEdit } from "react-icons/fa";
 import license_imge_blue from "@assets/Images/license_imge_blue.svg";
 import { Button } from "react-bootstrap";
 import { Header } from "@components/Header";
-import { ROUTE_LOGIN } from "@routes/Constants";
-import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import ClinicianModal from "./ClinicianModal";
+import LicenseDetailsModal from "./LicenseDetailsModal";
+import ChangePasswordModal from "./ChangePasswordModal";
 
 const ClinicianInfo = () => {
-  const navigate = useNavigate();
+  const [clinicianInformation, setClinicianInformation] = useState(0);
+useEffect(()=>{
+console.log("the values is",clinicianInformation);
+
+},[clinicianInformation])
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -15,12 +20,13 @@ const ClinicianInfo = () => {
       </div>
 
       <div className="p-4 space-y-6 px-5">
-        {/* Clinician Information */}
         <div className="bg-white shadow-md rounded-xl p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between ">
             <p>Clinician Information</p>
-            <p className="cursor-pointer">
-              {" "}
+            <p
+              className="cursor-pointer"
+              onClick={() => setClinicianInformation(1)}
+            >
               <PencilIcon />
             </p>
           </div>
@@ -76,7 +82,6 @@ const ClinicianInfo = () => {
           </div>
         </div>
 
-        {/* Change Password */}
         <div className="bg-white shadow-md rounded-xl p-5 flex justify-between items-center">
           <div>
             <p className="font-bold text-[#111827] text-[20px]">
@@ -87,18 +92,19 @@ const ClinicianInfo = () => {
 
           <Button
             className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[180px] rounded-lg text-white p-4 cursor-pointer"
-            onClick={() => navigate(ROUTE_LOGIN)}
+            onClick={() => setClinicianInformation(1)}
           >
             Change Password
           </Button>
         </div>
 
-        {/* License Details */}
         <div className="bg-white shadow-md rounded-lg p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between ">
             <p>License Details</p>
-            <p className="cursor-po">
-              {" "}
+            <p
+              className="cursor-pointer"
+              onClick={() => setClinicianInformation(2)}
+            >
               <PencilIcon />
             </p>
           </div>
@@ -122,7 +128,6 @@ const ClinicianInfo = () => {
             </div>
           </div>
 
-          {/* Supervisor Information */}
           <h3 className="text-md font-semibold mt-4">Supervisor Information</h3>
           <div className="grid grid-cols-2 gap-4 text-sm mt-2">
             <div>
@@ -133,7 +138,7 @@ const ClinicianInfo = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">
-                Supervisor’s License Number
+                Supervisor's License Number
               </p>
               <p className="text-[#111827] font-semibold text-[18px]">
                 0987654321
@@ -141,13 +146,13 @@ const ClinicianInfo = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">
-                State of Supervisor’s Active License
+                State of Supervisor's Active License
               </p>
               <p className="text-[#111827] font-semibold text-[18px]">NY</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">
-                Supervisor’s Email Address
+                Supervisor's Email Address
               </p>
               <p className="text-[#111827] font-semibold text-[18px]">
                 ethan.roberts@example.com
@@ -155,13 +160,36 @@ const ClinicianInfo = () => {
             </div>
           </div>
 
-          {/* License Image */}
           <div className="mt-4">
             <p className="text-sm text-gray-500 mb-2">License Image</p>
-
             <img src={license_imge_blue} alt="license_imge_blue" />
           </div>
         </div>
+
+        {clinicianInformation === 1 && (
+          <ClinicianModal
+            isOpen={clinicianInformation}
+            onClose={setClinicianInformation}
+            heading={""}
+            text={""}
+          />
+        )}
+
+        {clinicianInformation === 2 && (
+          <LicenseDetailsModal
+            isOpen={clinicianInformation}
+            onClose={setClinicianInformation}
+            heading={""}
+            text={""}
+          />
+        )}
+        {clinicianInformation === 3 && (
+          <ChangePasswordModal
+            isOpen={clinicianInformation === 3}
+            onClose={() => setClinicianInformation(0)} 
+            heading={""}
+          />
+        )}
       </div>
     </>
   );

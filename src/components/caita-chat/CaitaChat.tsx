@@ -2,6 +2,7 @@
 
 import { Header } from "@components/Header";
 import { ArrowUpicon, FileupLoadIcon, LockIcon } from "@svg";
+import { useState } from "react";
 
 const chats = [
   {
@@ -62,6 +63,7 @@ const newMessages = [
 ];
 
 const ChatUI = () => {
+  const [activeChat, setActiveChat] = useState<string | null>(null);
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -69,28 +71,36 @@ const ChatUI = () => {
       </div>
 
       <div className="flex h-screen">
-        <div className="w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto">
-          <h2 className="text-lg font-semibold mb-2">Chats</h2>
-          {chats.map((section, index) => (
-            <div key={index} className="mb-4">
-              <h3 className="text-[14px] text-[#111827] font-medium mb-3">
-                {section.date}
-              </h3>
-              {section.messages.map((chat, idx) => (
-                <div
-                  key={idx}
-                  className={`p-2 rounded-lg cursor-pointer truncate  ${
-                    chat.highlighted
-                      ? "bg-[linear-gradient(124deg,rgba(106,13,173,0.1)_0%,rgba(178,34,34,0.1)_100%)] text-[#B22222] "
-                      : "hover:bg-gray-100"
-                  }`}
-                >
-                  {chat.title}
-                </div>
-              ))}
-            </div>
-          ))}
+      
+    <div className="w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto">
+      <h2 className="text-lg font-semibold border-t border-b border-[#F1F1F4] py-2 px-3">
+        Chats
+      </h2>
+      {chats.map((section, index) => (
+        <div key={index} className="mb-4">
+          <h3 className="text-[14px] text-[#111827] font-medium mb-3">
+            {section?.date}
+          </h3>
+          {section?.messages?.map((chat, idx) => {
+            const chatId = `${index}-${idx}`; 
+
+            return (
+              <div
+                key={idx}
+                className={`p-2 rounded-lg cursor-pointer truncate ${
+                  activeChat === chatId
+                    ? "bg-[linear-gradient(124deg,rgba(106,13,173,0.1)_0%,rgba(178,34,34,0.1)_100%)] text-[#B22222]"
+                    : "hover:bg-gray-100"
+                }`}
+                onClick={() => setActiveChat(chatId)}
+              >
+                {chat?.title}
+              </div>
+            );
+          })}
         </div>
+      ))}
+    </div>
 
         <div className="flex flex-col flex-1 bg-gray-50  w-[60%]">
           <div className="flex gap-3 bg-[#F7F6FB] rounded-lg p-4 ">
