@@ -1,18 +1,17 @@
 import { Button, Input, Select } from "@components/common";
 import { FaTimes } from "react-icons/fa";
-import LicenseDetailsModal from "./LicenseDetailsModal";
+import { useFormik } from "formik";
+import { ClinicianDto } from "@dto/Clinician.dto";
 import { useState } from "react";
-import { useNavigate } from "react-router";
 
 interface AddNPractitionerModelProps {
-  isOpen: boolean;
+  isOpen: number;
   heading: string;
   text: string;
   placeholder?: string;
   imagePreview?: string | null;
   edit?: boolean;
-
-  onClose: () => void;
+  onClose: (val: number) => void;
 }
 
 const ClinicianModal = ({
@@ -21,22 +20,22 @@ const ClinicianModal = ({
   heading,
   edit,
 }: AddNPractitionerModelProps) => {
-  if (!isOpen) return null;
-
   const [licenseDetailsModal, setLicenseDetailsModal] = useState(false);
-  const navigate = useNavigate();
 
-  const toggleLicenseModal = (e?: React.MouseEvent) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    setLicenseDetailsModal(!licenseDetailsModal);
-  };
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-  };
+  const formik = useFormik({
+    initialValues: new ClinicianDto(),
+    validationSchema: ClinicianDto.yupSchema(),
+    onSubmit: (values, { resetForm }) => {
+      console.log("Form submitted with values:", values);
 
+      setLicenseDetailsModal(true);
+
+      resetForm();
+      onClose(2);
+    },
+  });
+
+  if (isOpen !== 1) return null;
   const handleModalClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
@@ -46,7 +45,7 @@ const ClinicianModal = ({
       {!licenseDetailsModal && (
         <div
           className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
-          onClick={onClose}
+          onClick={() => onClose(2)}
         >
           <div
             className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
@@ -59,7 +58,7 @@ const ClinicianModal = ({
               <button
                 type="button"
                 className="focus:outline-none"
-                onClick={onClose}
+                onClick={() => onClose(0)}
               >
                 <FaTimes
                   className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -68,7 +67,7 @@ const ClinicianModal = ({
               </button>
             </div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={formik.handleSubmit}>
               <div className="grid grid-cols-2 gap-4 my-5">
                 <Input
                   labelText="Full Name"
@@ -77,6 +76,7 @@ const ClinicianModal = ({
                   type="text"
                   placeholder="Enter Full Name"
                   className="block w-full p-2 rounded-md border-gray-300 text-[#111B31]"
+                  formik={formik}
                   required
                 />
 
@@ -87,6 +87,7 @@ const ClinicianModal = ({
                   type="text"
                   placeholder="Practice Name"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   required
                 />
 
@@ -97,8 +98,10 @@ const ClinicianModal = ({
                   type="email"
                   placeholder="Enter Email"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   required
                 />
+
                 <Input
                   labelText="Phone Number"
                   labelClass="block text-sm font-medium text-gray-700"
@@ -106,6 +109,7 @@ const ClinicianModal = ({
                   type="tel"
                   placeholder="Phone Number"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   required
                 />
 
@@ -116,6 +120,7 @@ const ClinicianModal = ({
                   type="text"
                   placeholder="Enter Practice Street Address"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   required
                 />
 
@@ -130,6 +135,7 @@ const ClinicianModal = ({
                       { value: "los-angeles", label: "Los Angeles" },
                       { value: "chicago", label: "Chicago" },
                     ]}
+                    formik={formik}
                     required
                   />
                 </div>
@@ -145,6 +151,7 @@ const ClinicianModal = ({
                       { value: "texas", label: "Texas" },
                       { value: "florida", label: "Florida" },
                     ]}
+                    formik={formik}
                     required
                   />
                 </div>
@@ -156,15 +163,15 @@ const ClinicianModal = ({
                   type="text"
                   placeholder="000000"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   required
                 />
               </div>
 
               <div className="flex space-x-2 justify-end h-[46px]">
                 <Button
-                  type="button"
+                  type="submit"
                   className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
-                  onClick={toggleLicenseModal}
                 >
                   Update Changes
                 </Button>
@@ -172,15 +179,6 @@ const ClinicianModal = ({
             </form>
           </div>
         </div>
-      )}
-
-      {licenseDetailsModal && (
-        <LicenseDetailsModal
-          isOpen={licenseDetailsModal}
-          onClose={toggleLicenseModal}
-          heading={""}
-          text={""}
-        />
       )}
     </>
   );
