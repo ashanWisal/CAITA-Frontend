@@ -4,7 +4,7 @@ import { Button } from "react-bootstrap";
 
 const ContactUsForm: React.FC = () => {
   return (
-    <div className="bg-gradient-to-r from-pink-100 to-pink-100 mx-14 py-10 rounded-lg border border-gray-300">
+    <div className="bg-gradient-to-r from-pink-100 to-pink-100 md:mx-14 py-10 rounded-lg border border-gray-300">
       <form className="max-w-8xl mx-[6%]">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input

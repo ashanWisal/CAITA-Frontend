@@ -19,45 +19,43 @@ interface TherapeuticJourneyProps {
     paragraphTwo,
   }) => {
     return (
-        <div className="flex flex-col md:flex-row-reverse items-center p-0 rounded-lg px-20 pt-24">
-        <div className="w-1/2 bg-[#F6EFFB] rounded-r-xl px-10 h-[650px] flex flex-col justify-center">
-          <h2 className="text-4xl font-bold text-[#111827] mb-4 w-[100%]">
-            {heading}
-          </h2>
-          <p className="text-[#474747] text-base font-normal w-[78%]">
-            {paragraph}
-          </p>
-          <p className="text-[#474747] text-base font-normal w-[78%] mt-3 mb-3">
-            {paragraphTwo}
-          </p>
-          {/* <p className="text-[#474747] text-base font-normal w-[70%]">
-            {paragraphThree}
-          </p> */}
-          <div className="flex gap-4">
-          <Image src={artificial_seting} alt="ailogo" className="w-[24px]"/>
-            <p className="text-[16px] font-normal text-[#474747]">Advance AI</p>
-            
-          </div>
-          <div className="flex gap-4 my-3">
-          <Image src={security} alt="ailogo" className="w-[24px]"/>
-            <p className="text-[16px] font-normal text-[#474747]">Enterprise Security</p>
-            
-          </div>
-          <div className="flex gap-4">
-          <Image src={realtime} alt="ailogo" className="w-[24px]"/>
-            <p className="text-[16px] font-normal text-[#474747]">Real-time Analytics</p>
-            
-          </div>
-        </div>
-  
-        <div className="w-1/2">
-          <img
-            src={image}
-            alt="Therapeutic Journey"
-            className="rounded-l-xl object-cover w-full h-[650px]"
-          />
-        </div>
-      </div>
+      <div className="flex flex-col-reverse md:flex-row-reverse items-center px-4 sm:px-8 md:px-16 lg:px-20 pt-5 md:pt-16 lg:pt-24">
+  {/* Left Section - Text Content */}
+  <div className="w-full md:w-1/2 bg-[#F6EFFB] rounded-xl md:rounded-r-xl md:rounded-l-none px-6 sm:px-10 py-5 md:py-12 h-auto md:h-[650px] flex flex-col justify-center">
+    <h2 className="text-lg sm:text-3xl md:text-4xl font-bold text-[#111827] mb-4">
+      {heading}
+    </h2>
+    <p className="text-[#474747] text-base font-normal w-full md:w-[78%]">
+      {paragraph}
+    </p>
+    <p className="text-[#474747] text-base font-normal mt-3 mb-3 w-full md:w-[78%]">
+      {paragraphTwo}
+    </p>
+
+    <div className="flex items-center gap-3 mt-2">
+      <Image src={artificial_seting} alt="AI" className="w-5 h-5" />
+      <p className="text-[16px] font-normal text-[#474747]">Advance AI</p>
+    </div>
+    <div className="flex items-center gap-3 my-3">
+      <Image src={security} alt="Security" className="w-5 h-5" />
+      <p className="text-[16px] font-normal text-[#474747]">Enterprise Security</p>
+    </div>
+    <div className="flex items-center gap-3">
+      <Image src={realtime} alt="Real-time" className="w-5 h-5" />
+      <p className="text-[16px] font-normal text-[#474747]">Real-time Analytics</p>
+    </div>
+  </div>
+
+  {/* Right Section - Image */}
+  <div className="w-full md:w-1/2 h-[300px] sm:h-[400px] md:h-[650px]">
+    <img
+      src={image}
+      alt="Therapeutic Journey"
+      className="rounded-t-xl md:rounded-l-xl md:rounded-r-none object-cover w-full h-full"
+    />
+  </div>
+</div>
+
     );
   };
   

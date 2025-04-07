@@ -81,14 +81,14 @@ const WhyCaita = () => {
   return (
     <>
     <div>
-      <div className="mt-24">
+      <div className="mt-8 md:mt-24">
         <EnhancePatient
           buttonHeading="Why CAITA?"
           title="Elevate Your Practice & Boost Client"
           subtitle="Retention with CAITA"
           description="An AI-driven therapeutic adjunct designed to enhance client engagement, reduce clinician workload, and unlock new revenue opportunities." />
       </div>
-      <div className="my-24 flex justify-center">
+      <div className="md:my-24 flex justify-center">
         <img
           src={WHYCIATA}
           className="rounded-lg w-4/6 h-auto"

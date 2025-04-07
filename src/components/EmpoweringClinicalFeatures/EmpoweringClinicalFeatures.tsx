@@ -19,18 +19,15 @@ const EmpoweringClinicalFeatures: FC<EmpoweringProps> = ({
   heading,
   subheading,
 }) => {
-  
-
   return (
-    <div className="flex flex-col items-center justify-center py-10">
+    <div className="flex flex-col items-center justify-center md:py-10">
       <p className="text-2xl font-bold text-center mb-4 text-[#474747]">
         {heading}
       </p>
       <p className="text-[#474747] text-[18px] font-normal mb-11">
         {subheading}
       </p>
-
-      {/* <div
+        {/* <div
         className={`grid ${gridLayout} flex flex-wrap items-center justify-center gap-6 w-full px-4 sm:px-8 lg:px-16`}
       >
         {features.map((feature, index) => (
@@ -53,12 +50,13 @@ const EmpoweringClinicalFeatures: FC<EmpoweringProps> = ({
           </div>
         ))}
       </div> */}
-        <div className="flex flex-wrap items-center justify-center gap-6 w-full px-4 sm:px-8 lg:px-16">
+
+      {/* Features Grid */}
+      <div className="flex flex-wrap items-center justify-center gap-6 w-full px-4 sm:px-8 lg:px-16">
         {features.map((feature, index) => (
           <div
             key={index}
-            className={`border border-gray-200 shadow-md rounded-[16px] p-8 text-center bg-white relative overflow-hidden h-[234px]`}
-            style={{ width: "26%" }} 
+            className="border border-gray-200 shadow-md rounded-[16px] p-8 text-center bg-white relative overflow-hidden h-[234px] sm:w-11/12 md:w-5/12 lg:w-1/4"
           >
             <div className="mb-4">
               <Image src={feature?.icon} alt="icons" className="mx-auto" />

@@ -12,16 +12,16 @@ const JoinFuture: React.FC<JoinFutureProps> = ({ heading, paragraph }) => {
   const navigate=useNavigate();
   return (
     
-<div className="px-20 pt-12">
+<div className="px-4 sm:px-12 md:px-20 md:pt-12">
   <div
-    className="w-full h-[600px] bg-cover bg-center rounded-3xl"
+    className="w-full h-[400px] sm:h-[500px] md:h-[600px] bg-cover bg-center rounded-3xl"
     style={{ backgroundImage: `url(${future_img})` }}
   >
-    <div className="flex flex-col items-center sm:items-start justify-center h-full text-white text-3xl font-bold w-full p-12 sm:w-[60%] md:w-[50%] lg:w-[42%]">
-      <p className="font-bold text-[32px] text-[#FFFFFF] text-center sm:text-left pr-11">
+    <div className="flex flex-col items-center sm:items-start justify-center h-full text-white text-3xl font-bold w-full p-6 sm:p-12 sm:w-[60%] md:w-[50%] lg:w-[42%]">
+      <p className="font-bold text-[15px] sm:text-[32px] md:text-[32px] text-[#FFFFFF] text-center sm:text-left pr-6 sm:pr-11">
         {heading}
       </p>
-      <p className="text-[16px] font-normal text-white mt-5 text-center sm:text-left pr-20">
+      <p className="text-[14px] sm:text-[16px] font-normal text-white mt-4 text-center sm:text-left pr-6 sm:pr-20">
         {paragraph}
       </p>
       <div className="mt-6 flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center sm:justify-start">
@@ -41,6 +41,7 @@ const JoinFuture: React.FC<JoinFutureProps> = ({ heading, paragraph }) => {
     </div>
   </div>
 </div>
+
 
 
   );
