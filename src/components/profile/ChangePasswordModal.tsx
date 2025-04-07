@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { Button, Input } from "@components/common";
 import { FaTimes } from "react-icons/fa";
+import { useFormik } from "formik";
+import { ChangePasswordDto } from "@dto/ChangePassword.dto";
 
 type ChangePasswordModalProps = {
   isOpen: boolean;
@@ -8,65 +10,19 @@ type ChangePasswordModalProps = {
   heading?: string;
 };
 
-type PasswordFormData = {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-};
-
 const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   isOpen,
   onClose,
   heading = "",
 }) => {
-  const [passwordData, setPasswordData] = useState<PasswordFormData>({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-  });
-
-  const [passwordErrors, setPasswordErrors] = useState<
-    Partial<PasswordFormData>
-  >({});
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setPasswordData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const validatePasswords = () => {
-    const errors: Partial<PasswordFormData> = {};
-
-    if (!passwordData.currentPassword) {
-      errors.currentPassword = "Current password is required";
-    }
-
-    if (!passwordData.newPassword) {
-      errors.newPassword = "New password is required";
-    } else if (passwordData.newPassword.length < 8) {
-      errors.newPassword = "Password must be at least 8 characters";
-    }
-
-    if (passwordData.newPassword !== passwordData.confirmPassword) {
-      errors.confirmPassword = "Passwords do not match";
-    }
-
-    setPasswordErrors(errors);
-    return Object.keys(errors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (validatePasswords()) {
-      console.log("Password change submitted");
-
+  const formik = useFormik({
+    initialValues: new ChangePasswordDto(),
+    validationSchema: ChangePasswordDto.yupSchema(),
+    onSubmit: (values) => {
+      console.log("Password change submitted:", values);
       onClose();
-    }
-  };
+    },
+  });
 
   const handleModalClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -80,7 +36,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
       onClick={onClose}
     >
       <form
-        onSubmit={handleSubmit}
+        onSubmit={formik.handleSubmit}
         onClick={handleModalClick}
         className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
       >
@@ -100,11 +56,9 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             labelClass="block text-sm font-medium text-gray-700"
             name="currentPassword"
             type="password"
-            value={passwordData.currentPassword}
-            onChange={handleInputChange}
             placeholder="Enter Current Password"
             className="block w-full p-2 rounded-md border-gray-300"
-            error={passwordErrors.currentPassword}
+            formik={formik}
             required
           />
         </div>
@@ -116,11 +70,9 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
               labelClass="block text-sm font-medium text-gray-700"
               name="newPassword"
               type="password"
-              value={passwordData.newPassword}
-              onChange={handleInputChange}
               placeholder="Create New Password"
               className="block w-full p-2 rounded-md border-gray-300"
-              error={passwordErrors.newPassword}
+              formik={formik}
               required
             />
           </div>
@@ -131,11 +83,9 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
               labelClass="block text-sm font-medium text-gray-700"
               name="confirmPassword"
               type="password"
-              value={passwordData.confirmPassword}
-              onChange={handleInputChange}
               placeholder="Confirm Password"
               className="block w-full p-2 rounded-md border-gray-300"
-              error={passwordErrors.confirmPassword}
+              formik={formik}
               required
             />
           </div>
@@ -144,9 +94,12 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         <div className="flex space-x-2 justify-end mt-4">
           <Button
             type="submit"
-            className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
+            className={`text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-[10px] ${
+              !formik.isValid ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+            }`}
+            disabled={!formik.isValid || formik.isSubmitting}
           >
-            Update Password
+            {formik.isSubmitting ? 'Updating...' : 'Update Password'}
           </Button>
         </div>
       </form>

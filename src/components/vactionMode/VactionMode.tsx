@@ -1,16 +1,11 @@
 import { Header } from "@components/Header";
 import { Toggle } from "@components/toggle";
 import { VactionIcon } from "@svg";
-import { useEditor, EditorContent } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import { useState } from "react";
-import { FaCalendarAlt } from "react-icons/fa";
+
 
 export default function VacationModeToggle() {
-  const editor = useEditor({
-    extensions: [StarterKit],
-    content: "",
-  });
+ 
 
   const [startDate, setStartDate] = useState("2025-03-12");
   const [returnDate, setReturnDate] = useState("2025-03-18");
@@ -35,7 +30,7 @@ export default function VacationModeToggle() {
             <Toggle />
           </div>
           <p className="mt-4 text-sm text-[#141B34] bg-gradient-to-r from-purple-100 to-red-100 p-3 rounded-lg ">
-            When you enable Vacation Mode, CAITA will automatically inform your
+            When you enable Vacation Mode, CAITA will automatically inform your
             clients that you are currently unavailable. Clients will receive a
             pre-set message (customizable below) advising them to reach out to
             emergency services (988 or 911) for urgent concerns, or to contact

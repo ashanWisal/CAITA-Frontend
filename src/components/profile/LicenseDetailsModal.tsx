@@ -1,18 +1,20 @@
 import { Button, Input, Select } from "@components/common";
 import { FaTimes } from "react-icons/fa";
-import React, { useState } from "react";
+import React from "react";
+
 import LicenseLargeImg from "@assets/Images/LicenseLargeImg.png";
-import ChangePasswordModal from "./ChangePasswordModal";
+
+import { useFormik } from "formik";
+import { LicenseDetailsDto } from "@dto/LicenseDetails.dto";
 
 interface AddNPractitionerModelProps {
-  isOpen: boolean;
+  isOpen: number;
   heading: string;
   text: string;
   placeholder?: string;
   imagePreview?: string | null;
   edit?: boolean;
-
-  onClose: () => void;
+  onClose: (val: number) => void;
 }
 
 const LicenseDetailsModal = ({
@@ -21,27 +23,28 @@ const LicenseDetailsModal = ({
   heading,
   edit,
 }: AddNPractitionerModelProps) => {
-  if (!isOpen) return null;
+  const formik = useFormik({
+    initialValues: new LicenseDetailsDto(),
+    validationSchema: LicenseDetailsDto.yupSchema(),
+    onSubmit: (values, { resetForm }) => {
+      console.log("Form submitted with values:", values);
+      onClose(3);
+      resetForm();
+    },
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-  };
+  if (!isOpen) return null;
 
   const handleModalClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
-  const [clinicianInformation, setClinicianInformation] = useState(false);
 
-  const BaseAssignModel = () => {
-    setClinicianInformation(!clinicianInformation);
-  };
- 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex justify-center items-center z-[60]"
+      className="fixed inset-0 bg-black/50 flex justify-center items-center z-[60] "
       onClick={(e) => {
         e.stopPropagation();
-        onClose();
+       
       }}
     >
       <div
@@ -57,7 +60,7 @@ const LicenseDetailsModal = ({
             className="focus:outline-none"
             onClick={(e) => {
               e.stopPropagation();
-              onClose();
+              onClose(0);
             }}
             aria-label="Close"
           >
@@ -68,7 +71,7 @@ const LicenseDetailsModal = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={formik.handleSubmit}>
           <div className="grid grid-cols-2 gap-4 my-5">
             <div>
               <Select
@@ -81,6 +84,7 @@ const LicenseDetailsModal = ({
                   { value: "los-angeles", label: "Los Angeles" },
                   { value: "chicago", label: "Chicago" },
                 ]}
+                formik={formik}
                 required
               />
             </div>
@@ -88,23 +92,26 @@ const LicenseDetailsModal = ({
             <Input
               labelText="License Number"
               labelClass="block text-sm font-medium text-gray-700"
-              name="practiceStreetAddress"
+              name="licenseNumber"
               type="text"
               placeholder="Enter License Number"
               className="block w-full p-2 rounded-md border-gray-300"
+              formik={formik}
               required
             />
+
             <div>
               <Select
-                name="License Type"
+                name="licenseType"
                 className="block w-full p-2 rounded-md border-gray-300"
                 labelText="License Type"
                 options={[
-                  { value: "", label: "Enter Lincense" },
-                  { value: "new-york", label: "cdd-12" },
-                  { value: "los-angeles", label: "cqm-231" },
-                  { value: "chicago", label: "omm-233" },
+                  { value: "", label: "Enter License" },
+                  { value: "cdd-12", label: "cdd-12" },
+                  { value: "cqm-231", label: "cqm-231" },
+                  { value: "omm-233", label: "omm-233" },
                 ]}
+                formik={formik}
                 required
               />
             </div>
@@ -119,38 +126,43 @@ const LicenseDetailsModal = ({
               <Input
                 labelText="Supervisor's Name"
                 labelClass="block text-sm font-medium text-gray-700"
-                name="enterSupervisor'sName"
+                name="supervisorName"
                 type="text"
                 placeholder="Enter Supervisor's Name"
                 className="block w-full p-2 rounded-md border-gray-300"
+                formik={formik}
                 required
               />
             </div>
+
             <div>
               <Select
-                name="Supervisor's License Number"
+                name="supervisorLicenseNumber"
                 className="block w-full p-2 rounded-md border-gray-300"
-                labelText="State"
+                labelText="Supervisor's License Number"
                 options={[
                   { value: "", label: "Enter Supervisor's License Number" },
-                  { value: "california", label: "C2233" },
-                  { value: "texas", label: "p332" },
-                  { value: "florida", label: "F-3222" },
+                  { value: "C2233", label: "C2233" },
+                  { value: "p332", label: "p332" },
+                  { value: "F-3222", label: "F-3222" },
                 ]}
+                formik={formik}
                 required
               />
             </div>
+
             <div>
               <Select
-                name="StateofSupervisor'sActiveLicense"
+                name="supervisorLicenseState"
                 className="block w-full p-2 rounded-md border-gray-300"
-                labelText="State"
+                labelText="State of Supervisor's Active License"
                 options={[
                   { value: "", label: "Select State" },
-                  { value: "california", label: "C2233" },
-                  { value: "texas", label: "p332" },
-                  { value: "florida", label: "F-3222" },
+                  { value: "california", label: "California" },
+                  { value: "texas", label: "Texas" },
+                  { value: "florida", label: "Florida" },
                 ]}
+                formik={formik}
                 required
               />
             </div>
@@ -158,13 +170,15 @@ const LicenseDetailsModal = ({
             <Input
               labelText="Supervisor's Email Address"
               labelClass="block text-sm font-medium text-gray-700"
-              name="confirmPassword"
-              type="password"
+              name="supervisorEmail"
+              type="email"
               placeholder="Enter Email Address"
               className="block w-full p-2 rounded-md border-gray-300"
+              formik={formik}
               required
             />
           </div>
+
           <p className="text-[#111827] text-[16px] font-medium mb-4">
             For faster verification, Upload License Image
           </p>
@@ -174,21 +188,12 @@ const LicenseDetailsModal = ({
             <Button
               type="submit"
               className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
-              onClick={BaseAssignModel}
             >
               Update Changes
             </Button>
           </div>
         </form>
       </div>
-
-      {clinicianInformation && (
-       <ChangePasswordModal
-          isOpen={clinicianInformation}
-          onClose={BaseAssignModel}
-          heading={""}
-        />
-      )}
     </div>
   );
 };
