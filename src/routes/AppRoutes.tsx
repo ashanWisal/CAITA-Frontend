@@ -3,39 +3,40 @@ import { Route, Routes } from "react-router-dom";
 import BaseLayout from "@layouts/BaseLayout";
 import DashboardLayout from "@layouts/DashboardLayout";
 
-import Home from "@pages/Home/Home";
-import { Pricing } from "@pages/Pricing";
+import { Clients } from "@components/Clients";
+import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
+import { Dashboard } from "@components/Dashboard";
+import { Practitioner } from "@components/Practitioner";
+import { CaitaChat } from "@components/caita-chat";
+import NotificationsSettings from "@components/notification-setting/NotificationSetting";
+import { Profile } from "@components/profile";
+import { VactionMode } from "@components/vactionMode";
+import { About } from "@pages/About";
 import ContactUs from "@pages/Contact_Us/ContactUs";
 import Features from "@pages/Features/Features";
-import { About } from "@pages/About";
+import Home from "@pages/Home/Home";
 import Login from "@pages/Login/Login";
+import { Pricing } from "@pages/Pricing";
 import { SignUp } from "@pages/SignUp";
-import { Dashboard } from "@components/Dashboard";
-import { Clients } from "@components/Clients";
+import WhyCaita from "@pages/Why-caita/WhyCaita";
 import {
   ROUTE_ABOUT,
+  ROUTE_CAITA_CHAT,
+  ROUTE_CLIENTS,
+  ROUTE_CLIENTS_DETAILS,
   ROUTE_CONTACT_US,
+  ROUTE_DASHBOARD,
   ROUTE_FEATURES,
   ROUTE_HOME,
   ROUTE_LOGIN,
-  ROUTE_PRICING,
-  ROUTE_SIGNUP,
-  ROUTE_CLIENTS,
-  ROUTE_WHY_CAITA,
-  ROUTE_CLIENTS_DETAILS,
-  ROUTE_DASHBOARD,
-  ROUTE_PRACTITIONER,
   ROUTE_NOTIFICATION_SETTING,
+  ROUTE_PRACTITIONER,
+  ROUTE_PRICING,
   ROUTE_PROFILE,
-  ROUTE_CAITA_CHAT,
+  ROUTE_SIGNUP,
+  ROUTE_VACATION_MODE,
+  ROUTE_WHY_CAITA,
 } from "./Constants";
-import { Practitioner } from "@components/Practitioner";
-import NotificationsSettings from "@components/notification-setting/NotificationSetting";
-import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
-import { Profile } from "@components/profile";
-import { CaitaChat } from "@components/caita-chat";
-import WhyCaita from "@pages/Why-caita/WhyCaita";
-
 
 export const AppRoutes = () => {
   return (
@@ -152,25 +153,31 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-         <Route
+        <Route
           path={ROUTE_PROFILE}
           element={
             <DashboardLayout>
-              <  Profile />
+              <Profile />
             </DashboardLayout>
           }
         />
-          <Route
+        <Route
           path={ROUTE_CAITA_CHAT}
           element={
             <DashboardLayout>
-              <  CaitaChat />
+              <CaitaChat />
             </DashboardLayout>
           }
         />
 
-
-      
+        <Route
+          path={ROUTE_VACATION_MODE}
+          element={
+            <DashboardLayout>
+              <VactionMode />
+            </DashboardLayout>
+          }
+        />
       </Routes>
     </>
   );
