@@ -42,7 +42,7 @@ const NotificationsSettings = () => {
         </div>
 
         <div className="flex justify-between items-center mt-4">
-          <p className="text-[#474747] textsm ">SMS notifications.</p>
+          <p className="text-[#474747]  ">SMS notifications.</p>
           <Toggle />
         </div>
 
@@ -50,7 +50,7 @@ const NotificationsSettings = () => {
         <div className="flex flex-col space-y-6 mt-2">
           <RadioBtn />
 
-          <p className="flex items-center space-x-2">
+          <p className="flex items-center space-x-2 text-sm">
             <RadioBtn />
 
             <span>Grouped daily summary</span>

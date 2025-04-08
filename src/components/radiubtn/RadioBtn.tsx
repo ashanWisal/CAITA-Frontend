@@ -13,7 +13,7 @@ const RadioBtn = () => {
               onChange={() => setAlertSensitivity("immediate")}
             className="w-6 h-6 accent-[#3C2998]"
             />
-            <span>Immediate alert</span>
+            <span className='text-sm'>Immediate alert</span>
           </p>
     </div>
   )
