@@ -15,20 +15,18 @@ import { ROUTE_HOME } from "@routes/Constants";
 const steps = [
   "Clinician Information",
   "License Verification",
-  "License Verification",
+  // "License Verification",
   "Verification Process",
 ];
 
 const ClinicianInformation: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
-  // Removed unused nextStep function
-
   const form = useFormik({
     initialValues: new ClinicianInformationDto(),
     validationSchema: ClinicianInformationDto.yupSchema(),
     onSubmit: async (values) => {
       values.email = values.email?.toLowerCase();
-      console.log(values, "mujahid");
+      
     },
   });
 
@@ -58,7 +56,8 @@ const ClinicianInformation: React.FC = () => {
         if (!hasErrors) {
           setCurrentStep(1);
         }
-      } else if (currentStep === 1) {
+      }
+       else if (currentStep === 1) {
         form.setFieldTouched("licenseNumber", true);
 
         const errors = await form.validateForm();
@@ -103,20 +102,26 @@ const ClinicianInformation: React.FC = () => {
             <Image
               src={white_logo}
               alt="white_logo"
-             className="w-24 h-auto ml-20 mt-20"
+              className="w-24 h-auto ml-20 mt-20"
             />
-            <p className="text-center text-[#ffff] ml-18 font-normal">by thinkaita llc</p>
+            <p className="text-center text-[#ffff] ml-18 font-normal">
+              by thinkaita llc
+            </p>
           </a>
         </div>
       </div>
 
-      <div className="relative bg-white ml-24 mr-24 rounded-3xl pt-9 pb-16 top-[-50px] shadow-lg">
+      <div className="relative bg-white md:ml-24 md:mr-24 rounded-3xl pt-9 pb-16 top-[-50px] shadow-lg">
         {/* Stepper Navigation */}
-        <div className="flex justify-between mb-6 px-24">
+
+        <div className="flex flex-wrap justify-center sm:justify-between mb-4 sm:mb-6 px-4 sm:px-8 md:px-16 lg:px-24">
           {steps.map((step, index) => (
-            <div key={index} className="flex gap-3 items-center">
+            <div
+              key={index}
+              className="flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0"
+            >
               <div
-                className={`w-8 h-8 flex items-center justify-center rounded-full ${
+                className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${
                   index === currentStep
                     ? "bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white"
                     : "bg-gray-300 text-gray-600"
@@ -125,7 +130,7 @@ const ClinicianInformation: React.FC = () => {
                 {index + 1}
               </div>
               <p
-                className={`text-sm ${
+                className={`text-xs sm:text-sm ${
                   index === currentStep
                     ? "text-black font-semibold"
                     : "text-gray-500"
@@ -136,40 +141,39 @@ const ClinicianInformation: React.FC = () => {
             </div>
           ))}
         </div>
-
         <form className="max-w-8xl mx-[6%]" onSubmit={form?.handleSubmit}>
-          <p className="font-semibold text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
+          <p className="font-semibold text-[20px] md:text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
             {steps[currentStep]}
           </p>
 
           {/* Step-based Form Sections */}
           {currentStep === 0 && <StepZero form={form} />}
 
-          {currentStep === 1 && <StepOne form={form} />}
+          {/* {currentStep === 1 && <StepOne form={form} />} */}
 
-          {currentStep === 2 && <StepTwo form={form} />}
+          {currentStep === 1 && <StepTwo form={form} />}
 
-          {currentStep === 3 && (
-            <div className="w-full flex flex-col gap-5">
-              <div className="flex justify-center">
-                <Image
-                  src={verification_icon}
-                  alt="verification_icon"
-                  className="w-[120px]  "
-                />
-              </div>
-              <p className="text-center font-bold text-[40px] text-transparent bg-clip-text bg-gradient-to-r from-[#6A0DAD] to-[#B22222]">
-                Verification in Progress
-              </p>
-              <p className="text-center text-[18px] font-normal text-[#111827] px-76">
-                Your verification process is currently underway. Our system is
-                reviewing your details to ensure a secure and seamless
-                experience with CAITA.
-              </p>
-            </div>
-          )}
+          {currentStep === 2 && (
+  <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">
+    <div className="flex justify-center">
+      <Image
+        src={verification_icon}
+        alt="verification_icon"
+        className="w-[80px] sm:w-[100px] md:w-[120px]"
+      />
+    </div>
+    <p className="text-center font-bold text-lg sm:text-3xl md:text-4xl lg:text-[40px] text-transparent bg-clip-text bg-gradient-to-r from-[#6A0DAD] to-[#B22222]">
+      Verification in Progress
+    </p>
+    <p className="text-center text-sm sm:text-base md:text-lg lg:text-[18px] font-normal text-[#111827] px-4 sm:px-12 md:px-24 lg:px-48 xl:px-76">
+      Your verification process is currently underway. Our system is
+      reviewing your details to ensure a secure and seamless
+      experience with CAITA.
+    </p>
+  </div>
+)}
 
-          <div className="mt-6 flex justify-end">
+          <div className="mt-6 flex md:justify-end">
             {currentStep < steps.length - 1 ? (
               <Button
                 // onClick={nextStep}
@@ -185,7 +189,7 @@ const ClinicianInformation: React.FC = () => {
           </div>
 
           {currentStep === 0 && (
-            <div className="flex justify-center mt-4">
+            <div className="flex md:justify-center mt-4">
               <p className="font-normal text-[16px]">
                 Already have an account?{" "}
                 <a

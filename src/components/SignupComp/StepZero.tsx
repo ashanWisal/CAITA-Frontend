@@ -1,72 +1,84 @@
 import { Input, Select } from "@components/common";
 import { useState } from "react";
+import { FiEyeOff } from "react-icons/fi";
+import { BsEye } from "react-icons/bs";
 
 const StepZero = ({ form }: any) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   return (
-    <div>
-      <div className="w-full flex">
-        <div className="w-[50%] gap-5 flex">
-          <div>
+    <div className="">
+      <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="w-full md:w-1/2 flex flex-col sm:flex-row gap-4">
+          <div className="w-full sm:w-1/3">
             <Input
               labelText="Prefix"
               name="prefix"
               placeholder="Mr."
               formik={form}
               required
+              className="pl-3 lg:pl-0"
             />
-            {/* <p className="text-red-400">Add correct prefix</p> */}
           </div>
-          <Input
-            labelText="Full Name"
-            name="fullName"
-            placeholder="Enter Full Name"
-            formik={form}
-            required
-          />
+          <div className="w-full sm:w-2/3">
+            <Input
+              labelText="Full Name"
+              name="fullName"
+              placeholder="Enter Full Name"
+              formik={form}
+              required
+              className="pl-3 lg:pl-0"
+            />
+          </div>
         </div>
-        <div className="w-[50%] ml-5">
+        <div className="w-full md:w-1/2">
           <Input
             labelText="Practice Name"
             name="practiceName"
             placeholder="Enter Practice Name"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
           />
         </div>
       </div>
-      <div className="w-full flex">
-        <div className="w-[50%]">
+
+      <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="w-full md:w-1/2">
           <Input
             labelText="Email"
             name="email"
             placeholder="Enter Email"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
           />
         </div>
-        <div className="w-[50%] ml-5">
+        <div className="w-full md:w-1/2">
           <Input
             labelText="Phone Number"
             name="phoneNumber"
             placeholder="Enter Phone Number"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
           />
         </div>
       </div>
-      <div className="w-full flex">
-        <div className="w-[50%]">
+
+      <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="w-full md:w-1/2">
           <Input
             labelText="Practice Street Address"
             name="practiceStreetAddress"
             placeholder="Enter Street Address"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
           />
         </div>
-        <div className="w-[50%] ml-5">
+        <div className="w-full md:w-1/2">
           <Select
             labelText="City"
             placeholder="Select City"
@@ -75,12 +87,13 @@ const StepZero = ({ form }: any) => {
               { value: "los-angeles", label: "Los Angeles" },
               { value: "chicago", label: "Chicago" },
             ]}
+            className="pl-3 lg:pl-0"
           />
         </div>
       </div>
 
-      <div className="w-full flex gap-5">
-        <div className="w-[50%]">
+      <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="w-full md:w-1/2">
           <Select
             labelText="State"
             placeholder="Select State"
@@ -91,39 +104,46 @@ const StepZero = ({ form }: any) => {
             ]}
           />
         </div>
-        <div className="w-[50%]">
+        <div className="w-full md:w-1/2">
           <Input
             labelText="Zip Code"
             name="zipCode"
             placeholder="00000"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
           />
         </div>
       </div>
 
-      <div className="w-full flex gap-5">
-        <div className="w-[50%] flex relative">
+      <div className="flex flex-col md:flex-row gap-4">
+        <div className="w-full md:w-1/2 relative">
           <Input
             labelText="Password"
             name="password"
             placeholder="Enter Password"
             formik={form}
             required
+            className="pl-3 lg:pl-0"
             type={showPassword ? "text" : "password"}
           />
           <p
             className="absolute right-3 top-[55%] transform -translate-y-1/2 text-gray-500 cursor-pointer mt-2"
             onClick={() => setShowPassword(!showPassword)}
           >
-            {/* {showPassword ? <FiEyeOff size={20} /> : <BsEye size={20} />} */}
+            {showPassword ? (
+              <FiEyeOff size={18} className="sm:text-lg" />
+            ) : (
+              <BsEye size={18} className="sm:text-lg" />
+            )}
           </p>
         </div>
-        <div className="w-[50%] flex relative">
+        <div className="w-full md:w-1/2 relative">
           <Input
             labelText="Confirm Password"
             name="confirmPassword"
             placeholder="Confirm Password"
+            className="pl-3 lg:pl-0"
             formik={form}
             required
             type={showConfirmPassword ? "text" : "password"}
@@ -132,7 +152,11 @@ const StepZero = ({ form }: any) => {
             className="absolute right-3 top-[55%] transform -translate-y-1/2 text-gray-500 cursor-pointer mt-2"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
           >
-            {/* {showConfirmPassword ? <FiEyeOff size={20} /> : <BsEye size={20} />} */}
+            {showConfirmPassword ? (
+              <FiEyeOff size={18} className="sm:text-lg" />
+            ) : (
+              <BsEye size={18} className="sm:text-lg" />
+            )}
           </p>
         </div>
       </div>
