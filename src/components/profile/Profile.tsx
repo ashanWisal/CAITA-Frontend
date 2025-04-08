@@ -9,10 +9,11 @@ import ChangePasswordModal from "./ChangePasswordModal";
 
 const ClinicianInfo = () => {
   const [clinicianInformation, setClinicianInformation] = useState(0);
-useEffect(()=>{
-console.log("the values is",clinicianInformation);
 
-},[clinicianInformation])
+  useEffect(() => {
+    console.log("the values is", clinicianInformation);
+  }, [clinicianInformation]);
+
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -20,8 +21,9 @@ console.log("the values is",clinicianInformation);
       </div>
 
       <div className="p-4 space-y-6 px-5">
+      
         <div className="bg-white shadow-md rounded-xl p-6 relative">
-          <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between ">
+          <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
             <p>Clinician Information</p>
             <p
               className="cursor-pointer"
@@ -32,7 +34,7 @@ console.log("the values is",clinicianInformation);
           </div>
           <div className="py-4 border-b-1 border-[#E5E5E5]"></div>
 
-          <div className="grid grid-cols-2 gap-4 text-sm mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 text-sm mt-4">
             <div>
               <p className="font-normal text-[#474747] text-sm">Full Name</p>
               <p className="text-[#111827] text-[18px] font-medium">
@@ -40,9 +42,7 @@ console.log("the values is",clinicianInformation);
               </p>
             </div>
             <div>
-              <p className="font-normal text-[#474747] text-sm">
-                Practice Name
-              </p>
+              <p className="font-normal text-[#474747] text-sm">Practice Name</p>
               <p className="text-[#111827] text-[18px] font-medium">
                 Ethan Roberts
               </p>
@@ -60,9 +60,7 @@ console.log("the values is",clinicianInformation);
               </p>
             </div>
             <div>
-              <p className="font-normal text-[#474747] text-sm">
-                Practice Street Address
-              </p>
+              <p className="font-normal text-[#474747] text-sm">Practice Street Address</p>
               <p className="text-[#111827] text-[18px] font-medium">
                 Street 5 Block D
               </p>
@@ -82,24 +80,24 @@ console.log("the values is",clinicianInformation);
           </div>
         </div>
 
-        <div className="bg-white shadow-md rounded-xl p-5 flex justify-between items-center">
+  
+        <div className="bg-white shadow-md rounded-xl p-5 flex justify-between items-center flex-wrap">
           <div>
-            <p className="font-bold text-[#111827] text-[20px]">
-              Change Password
-            </p>
+            <p className="font-bold text-[#111827] text-[20px]">Change Password</p>
             <p className="text-sm text-gray-500">Last Update 5/5/2025</p>
           </div>
 
           <Button
-            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[180px] rounded-lg text-white p-4 cursor-pointer"
+            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-full sm:w-[180px] rounded-lg text-white p-4 cursor-pointer"
             onClick={() => setClinicianInformation(1)}
           >
             Change Password
           </Button>
         </div>
 
+   
         <div className="bg-white shadow-md rounded-lg p-6 relative">
-          <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between ">
+          <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
             <p>License Details</p>
             <p
               className="cursor-pointer"
@@ -108,17 +106,16 @@ console.log("the values is",clinicianInformation);
               <PencilIcon />
             </p>
           </div>
-          <div className=" mb-5  py-1 border-b-1 border-[#E5E5E5]"></div>
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="mb-5 py-1 border-b-1 border-[#E5E5E5]"></div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 text-sm">
             <div>
               <p className="text-sm text-gray-500">State of Licensure</p>
               <p className="text-[#111827] font-semibold text-[18px]">NY</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">License Number</p>
-              <p className="text-[#111827] font-semibold text-[18px]">
-                1234567890
-              </p>
+              <p className="text-[#111827] font-semibold text-[18px]">1234567890</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">License Type</p>
@@ -129,34 +126,22 @@ console.log("the values is",clinicianInformation);
           </div>
 
           <h3 className="text-md font-semibold mt-4">Supervisor Information</h3>
-          <div className="grid grid-cols-2 gap-4 text-sm mt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 text-sm mt-2">
             <div>
               <p className="text-sm text-gray-500">Supervisor's Name</p>
-              <p className="text-[#111827] font-semibold text-[18px]">
-                Ethan Roberts
-              </p>
+              <p className="text-[#111827] font-semibold text-[18px]">Ethan Roberts</p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">
-                Supervisor's License Number
-              </p>
-              <p className="text-[#111827] font-semibold text-[18px]">
-                0987654321
-              </p>
+              <p className="text-sm text-gray-500">Supervisor's License Number</p>
+              <p className="text-[#111827] font-semibold text-[18px]">0987654321</p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">
-                State of Supervisor's Active License
-              </p>
+              <p className="text-sm text-gray-500">State of Supervisor's Active License</p>
               <p className="text-[#111827] font-semibold text-[18px]">NY</p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">
-                Supervisor's Email Address
-              </p>
-              <p className="text-[#111827] font-semibold text-[18px]">
-                ethan.roberts@example.com
-              </p>
+              <p className="text-sm text-gray-500">Supervisor's Email Address</p>
+              <p className="text-[#111827] font-semibold text-[18px]">ethan.roberts@example.com</p>
             </div>
           </div>
 
@@ -166,6 +151,7 @@ console.log("the values is",clinicianInformation);
           </div>
         </div>
 
+       
         {clinicianInformation === 1 && (
           <ClinicianModal
             isOpen={clinicianInformation}
@@ -183,10 +169,11 @@ console.log("the values is",clinicianInformation);
             text={""}
           />
         )}
+
         {clinicianInformation === 3 && (
           <ChangePasswordModal
             isOpen={clinicianInformation === 3}
-            onClose={() => setClinicianInformation(0)} 
+            onClose={() => setClinicianInformation(0)}
             heading={""}
           />
         )}
