@@ -1,18 +1,44 @@
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useFormik } from "formik";
+
+import { updateLoader } from "@redux/slices/loaderSlice";
+import { login } from "@redux/slices/userSlice";
+
+import UserApi from "@api/userApi";
 import LoginFormFlower from "@assets/Images/LoginRightFlower.png";
 import Logo from "@assets/Images/CAITA_logo.svg";
-import { useState } from "react";
 import Input from "@components/common/Input/Input";
 import { FiEyeOff } from "react-icons/fi";
 import { BsEye } from "react-icons/bs";
 import { LoginDto } from "@dto/Login.dto";
-import { useFormik } from "formik";
 import { Button } from "@components/common";
 import { useNavigate } from "react-router";
 import { ROUTE_DASHBOARD, ROUTE_HOME } from "@routes/Constants";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const api = new UserApi();
+  const LoginUser = async (values: LoginDto) => {
+    dispatch(updateLoader(true));
+    const res = await api.Login(values);
+    dispatch(updateLoader(false));
+    return res;
+  };
+
+  const { mutateAsync } = useMutation({
+    mutationFn: LoginUser,
+    onSuccess: (res: any) => {
+      toast.success("Login Successfull!");
+      dispatch(login({ ...res }));
+      navigate(ROUTE_DASHBOARD);
+    },
+  });
 
   const form = useFormik({
     initialValues: new LoginDto(),
@@ -20,21 +46,24 @@ const Login = () => {
     onSubmit: async (values) => {
       values.email = values.email?.toLowerCase();
       console.log(values, "Email and Password");
-      navigate(ROUTE_DASHBOARD);
+      await mutateAsync(values);
+      // navigate(ROUTE_DASHBOARD);
     },
   });
 
   return (
     <>
       <div className="absolute top-8 left-10  ">
-      <div>
+        <div>
           <img
             src={Logo}
             alt="CAITA Logo"
             className="h-10 cursor-pointer"
             onClick={() => navigate(ROUTE_HOME)}
           />
-          <p className="text-center text-[#111827] font-normal">by thinkaita llc</p>
+          <p className="text-center text-[#111827] font-normal">
+            by thinkaita llc
+          </p>
         </div>
       </div>
       <div className="flex h-screen">
