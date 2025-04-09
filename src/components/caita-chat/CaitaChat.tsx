@@ -294,11 +294,33 @@ const ChatUI = () => {
           }))
           .reverse(); // Reverse to show oldest first
 
+        // Filter out the initial "Hello, I'd like to start a new conversation." message and its response
+        const filteredMessages = newMessages.filter(
+          (msg: any, index: any, array: any) => {
+            // Skip the first message if it's the standard greeting
+            if (
+              index === 0 &&
+              msg.text === "Hello, I'd like to start a new conversation."
+            ) {
+              // Also skip the immediate response to this message (if there is one)
+              return false;
+            }
+            // Skip the response to the greeting (the second message)
+            if (
+              index === 1 &&
+              array[0]?.text === "Hello, I'd like to start a new conversation."
+            ) {
+              return false;
+            }
+            return true;
+          }
+        );
+
         if (resetPage) {
-          setMessages(newMessages);
+          setMessages(filteredMessages);
           setPage(1);
         } else {
-          setMessages((prev) => [...newMessages, ...prev]);
+          setMessages((prev) => [...filteredMessages, ...prev]);
         }
 
         setHasMore(currentPage < totalPages);
@@ -332,7 +354,7 @@ const ChatUI = () => {
         description: "Starting a new conversation...",
         lastActivityAt: new Date().toISOString(),
         createdAt: new Date().toISOString(),
-        messageCount: 1,
+        messageCount: 0,
       };
 
       // Add the temporary chat to the list
@@ -341,16 +363,10 @@ const ChatUI = () => {
       // Show it as active
       setActiveChat(tempChatId);
 
-      // Add placeholder messages
-      setMessages([
-        {
-          text: "Hello, I'd like to start a new conversation.",
-          sender: "user",
-          timestamp: new Date(),
-        },
-      ]);
+      // Start with an empty message list for fresh UI
+      setMessages([]);
 
-      // Now actually create the chat on the server
+      // Now actually create the chat on the server (with hidden initialization)
       const initialMessage = "Hello, I'd like to start a new conversation.";
       const response = await chatApi.createChat({
         initialMessage,
@@ -362,23 +378,20 @@ const ChatUI = () => {
         const chatData = response.data.chat;
         setActiveChat(chatData._id);
 
-        // Update the chat list
-        await loadChats();
+        // Update the chat list but only on initial creation
+        await loadChatsOnce();
 
-        // Set the messages from the response
-        if (response.data.messages && response.data.messages.length > 0) {
-          const formattedMessages = response.data.messages.map((msg: any) => ({
-            text: msg.content,
-            sender: msg.role === "user" ? "user" : "bot",
-            timestamp: new Date(msg.createdAt),
-          }));
-          setMessages(
-            formattedMessages.map((msg) => ({
-              ...msg,
-              sender: msg.sender === "user" ? "user" : "bot",
-            }))
-          );
-        }
+        // Update the current chat in the list
+        setChats((prev) =>
+          prev.map((chat) =>
+            chat._id === tempChatId
+              ? { ...chat, _id: chatData._id, name: chatData.name }
+              : chat
+          )
+        );
+
+        // Don't show the initial messages in the UI
+        // This keeps the chat looking fresh
       }
     } catch (error) {
       console.error("Error creating new chat:", error);
@@ -482,9 +495,6 @@ const ChatUI = () => {
         if (messageCount === 0 || messageCount === 2) {
           generateChatName();
         }
-
-        // Reload chat list to update titles - but don't wait for it
-        loadChats();
       } else {
         // Add fallback message if API call failed
         const errorMessage: Message = {
@@ -529,8 +539,14 @@ const ChatUI = () => {
       );
 
       if (response?.success && response.data) {
-        // Update chat list
-        loadChats();
+        // Update local chat list with the new name
+        setChats((prevChats) =>
+          prevChats.map((chat) =>
+            chat._id === activeChat
+              ? { ...chat, name: response.data.name }
+              : chat
+          )
+        );
       }
     } catch (error) {
       console.error("Error generating chat name:", error);
@@ -560,18 +576,26 @@ const ChatUI = () => {
     }
 
     try {
-      // Update the chat name
-      await chatApi.updateChat(activeChat, newChatName);
+      // For temporary chats, just update local state
+      if (activeChat.startsWith("temp-")) {
+        setChats((prevChats) =>
+          prevChats.map((chat) =>
+            chat._id === activeChat ? { ...chat, name: newChatName } : chat
+          )
+        );
+      } else {
+        // For real chats, call the API
+        const response = await chatApi.updateChat(activeChat, newChatName);
 
-      // Update local state immediately
-      setChats((prevChats) =>
-        prevChats.map((chat) =>
-          chat._id === activeChat ? { ...chat, name: newChatName } : chat
-        )
-      );
-
-      // Reload chat list
-      loadChats();
+        // If API call successful, update local state
+        if (response?.success) {
+          setChats((prevChats) =>
+            prevChats.map((chat) =>
+              chat._id === activeChat ? { ...chat, name: newChatName } : chat
+            )
+          );
+        }
+      }
     } catch (error) {
       console.error("Error updating chat name:", error);
     } finally {
@@ -662,12 +686,28 @@ const ChatUI = () => {
     }
   }, [user]);
 
+  // This tracks if we've loaded the chats initially
+  const [initialLoadDone, setInitialLoadDone] = useState(false);
+
+  // Replace loadChats with a version that only loads on first call
+  const loadChatsOnce = async (): Promise<void> => {
+    if (!initialLoadDone) {
+      await loadChats();
+      setInitialLoadDone(true);
+    }
+  };
+
   // Scroll to bottom when messages change
   useEffect(() => {
     if (messages.length > 0) {
       scrollToBottom();
     }
   }, [messages]);
+
+  // Format timestamp for messages
+  const formatMessageTime = (date: Date): string => {
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  };
 
   // Formatted and grouped chats for UI
   const groupedChats = groupChatsByDate(chats);
@@ -753,7 +793,7 @@ const ChatUI = () => {
           </div>
 
           {/* Chat title with edit option */}
-          {activeChat && !activeChat.startsWith("temp-") && (
+          {activeChat && (
             <div className="px-6 my-2">
               {showEditNameInput ? (
                 <div className="flex items-center">
@@ -832,25 +872,38 @@ const ChatUI = () => {
                                 : "justify-start"
                             } mb-4`}
                           >
-                            <div
-                              className={`text-[#141B34] font-normal text-[12px] md:text-[16px] rounded-xl p-6 ${
-                                message?.sender === "user"
-                                  ? "bg-[#3C29980A] max-w-[70%] md:max-w-[60%] lg:max-w-[42%]"
-                                  : "bg-[#FFFCFC] max-w-[70%] md:max-w-[70%] lg:max-w-[56%]"
-                              }`}
-                            >
-                              {message.isWaiting ? (
-                                <div className="flex items-center">
-                                  <WaveLoadingDots />
-                                </div>
-                              ) : (
-                                <>
-                                  {message.text}
-                                  {message.isTyping && (
-                                    <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
-                                  )}
-                                </>
-                              )}
+                            <div className="flex flex-col">
+                              <div
+                                className={`text-[#141B34] font-normal text-[12px] md:text-[16px] rounded-xl p-6 ${
+                                  message?.sender === "user"
+                                    ? "bg-[#3C29980A] max-w-[70%] md:max-w-[60%] lg:max-w-[42%]"
+                                    : "bg-[#FFFCFC] max-w-[70%] md:max-w-[70%] lg:max-w-[56%]"
+                                }`}
+                              >
+                                {message.isWaiting ? (
+                                  <div className="flex items-center">
+                                    <WaveLoadingDots />
+                                  </div>
+                                ) : (
+                                  <>
+                                    {message.text}
+                                    {message.isTyping && (
+                                      <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
+                                    )}
+                                  </>
+                                )}
+                              </div>
+                              {/* Timestamp shown below each message */}
+                              <div
+                                className={`text-gray-400 text-xs mt-1 ${
+                                  message?.sender === "user"
+                                    ? "text-right"
+                                    : "text-left"
+                                }`}
+                              >
+                                {message.timestamp &&
+                                  formatMessageTime(message.timestamp)}
+                              </div>
                             </div>
                           </div>
                         ))
