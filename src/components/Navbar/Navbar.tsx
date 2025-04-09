@@ -54,7 +54,7 @@ const Navbar = () => {
             onClick={() => navigate(ROUTE_HOME)}
           />
           <p className="text-center text-[#111827] text-xs md:text-sm font-normal">
-            by thinkaita llc
+          ThinkAITA LLC
           </p>
         </div>
 
