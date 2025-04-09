@@ -1,7 +1,7 @@
 export const ROUTE_HOME = '/';
 export const ROUTE_LOGIN = '/login';
 export const ROUTE_PRICING = '/pricing';
-export const ROUTE_ABOUT = '/About';
+export const ROUTE_ABOUT = '/about';
 export const ROUTE_WHY_CAITA = '/why-caita';
 export const ROUTE_FEATURES = '/features';
 export const ROUTE_CONTACT_US = '/contact-us';

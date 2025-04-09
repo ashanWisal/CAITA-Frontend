@@ -5,16 +5,29 @@ import { useState } from "react";
 
 const StepTwo = ({ form }: any) => {
   const [showSupervisor, setShowSupervisor] = useState(false);
+  const [licenseType, setLicenseType] = useState("");
 
+  // const handleLicenseTypeChange = (value: string) => {
 
-  const handleLicenseTypeChange = (value: string) => {
+  //   if (value) {
+  //     setShowSupervisor(true);
+  //   } else {
+  //     setShowSupervisor(false);
+  //   }
+  // };
+  const handleLicenseTypeChange = (value:string) => {
+    setLicenseType(value);
   
-    if (value) {
-      setShowSupervisor(true); 
-    } else {
-      setShowSupervisor(false); 
-    }
+    const typesRequiringSupervisor = [
+      "Pos-Doc Fellow",
+      "LMFT Associate",
+      "LPC Associate",
+      "Psychiatric Nurse Practitioner",
+    ];
+  
+    setShowSupervisor(typesRequiringSupervisor.includes(value));
   };
+  
 
   return (
     <div className="">
@@ -47,12 +60,31 @@ const StepTwo = ({ form }: any) => {
           <div className="w-full md:w-1/2">
             <Select
               labelText="License Type"
-              placeholder="3-BB-F-12"
+              placeholder="Select license type"
               onChange={(e) => handleLicenseTypeChange(e.target.value)}
               options={[
-                { value: "california", label: "F-29-33" },
-                { value: "texas", label: "Texas-FB-11" },
-                { value: "florida", label: "Florida-NN-1" },
+                {
+                  value: "LPC",
+                  label: "Licensed Professional Counselor (LPC)",
+                },
+                {
+                  value: "LMHC",
+                  label: "Licensed Mental Health Counselor (LMHC)",
+                },
+                {
+                  value: "LCSW",
+                  label: "Licensed Clinical Social Worker (LCSW)",
+                },
+                {
+                  value: "LMFT",
+                  label: "Licensed Marriage and Family Therapist (LMFT)",
+                },
+                { value: "Psychologist", label: "Licensed Psychologist" },
+                { value: "MD", label: "Licensed Psychiatrist (MD)" },
+                { value: "Psychiatric Nurse Practitioner", label: "Psychiatric Nurse Practitioner" },
+                { value: "LPC Associate", label: "LPC Associate" },
+                { value: "LMFT Associate", label: "LMFT Associate" },
+                { value: "Pos-Doc Fellow", label: "Pos-Doc Fellow" },
               ]}
             />
           </div>
@@ -95,9 +127,18 @@ const StepTwo = ({ form }: any) => {
                   labelText="State of Supervisor's Active License"
                   placeholder="Select State"
                   options={[
-                    { value: "california", label: "California" },
-                    { value: "texas", label: "Texas" },
-                    { value: "florida", label: "Florida" },
+                    { value: "Alabama", label: "Alabama" },
+                    { value: "Alaska", label: "Alaska" },
+                    { value: "California", label: "California" },
+                    { value: "Colorado", label: "Colorado" },
+                    { value: "Connecticut", label: "Connecticut" },
+                    { value: "Delaware", label: "Delaware" },
+                    { value: "Florida", label: "Florida" },
+                    { value: "Hawaii", label: "Hawaii" },
+                    { value: "Illinois", label: "Illinois" },
+                    { value: "Indiana", label: "Indiana" },
+                    { value: "Kansas", label: "Kansas" },
+                    { value: "Kentucky", label: "Kentucky" },
                   ]}
                 />
               </div>

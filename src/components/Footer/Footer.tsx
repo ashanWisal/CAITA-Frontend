@@ -15,7 +15,7 @@ const Footer = () => {
       </div>
   
      
-      <p className="text-center text-[#ffff] font-normal mb-4">
+      <p className="text-center text-[#ffff] font-normal mb-4 ">
         by thinkaita llc
       </p>
   

@@ -153,7 +153,7 @@ const StepZero = ({ form }: any) => {
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
           >
             {showConfirmPassword ? (
-              <FiEyeOff size={18} className="sm:text-lg" />
+              <FiEyeOff size={18} className="sm:text-lg !text-center" />
             ) : (
               <BsEye size={18} className="sm:text-lg" />
             )}
