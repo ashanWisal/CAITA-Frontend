@@ -1,4 +1,3 @@
-// CaitaChat.tsx - Enhanced version with live response effect and smart naming
 import { Header } from "@components/Header";
 import { useState, useEffect, useRef } from "react";
 import ChatApi from "@api/chatApi";
@@ -21,6 +20,7 @@ interface Message {
   timestamp: Date;
   isTyping?: boolean; // For creating typing effect
   fullText?: string; // Stores complete text while typing animation is in progress
+  isWaiting?: boolean; // For the wave effect while waiting for response
 }
 
 interface ChatGroup {
@@ -161,7 +161,7 @@ const ChatUI = () => {
   const chatApi = new ChatApi();
   const user = useSelector((state: UserState) => state.user_store?.user_info);
 
-  // Typing effect
+  // Typing effect - increased speed (5ms instead of 15ms)
   useEffect(() => {
     // Find messages that need typing animation
     const typingMessage = messages.find((msg) => msg.isTyping && msg.fullText);
@@ -179,13 +179,14 @@ const ChatUI = () => {
                   ...msg,
                   text: typingMessage.fullText!.substring(
                     0,
-                    typingMessage.text.length + 1
-                  ),
+                    typingMessage.text.length + 3
+                  ), // Process 3 characters at once
                 }
               : msg
           )
         );
-      }, 15); // Speed of typing, adjust for faster/slower
+        scrollToBottom();
+      }, 5); // Faster typing speed (5ms)
 
       return () => clearTimeout(timer);
     } else if (
@@ -411,15 +412,14 @@ const ChatUI = () => {
       };
       setMessages((prev) => [...prev, userMessage]);
 
-      // Show typing indicator (not the animated dots, but a real typing effect)
-      const typingIndicator: Message = {
-        text: "",
-        fullText: "...", // Will be replaced with real response
+      // Show waiting indicator with wave effect
+      const waitingIndicator: Message = {
+        text: "Waiting for response...",
         sender: "bot",
         timestamp: new Date(),
-        isTyping: true,
+        isWaiting: true,
       };
-      setMessages((prev) => [...prev, typingIndicator]);
+      setMessages((prev) => [...prev, waitingIndicator]);
 
       // Scroll to bottom
       scrollToBottom();
@@ -428,8 +428,8 @@ const ChatUI = () => {
       if (activeChat.startsWith("temp-")) {
         // For temporary chats, we'll just simulate a response
         setTimeout(() => {
-          // Remove typing indicator
-          setMessages((prev) => prev.filter((m) => !m.isTyping));
+          // Remove waiting indicator
+          setMessages((prev) => prev.filter((m) => !m.isWaiting));
 
           // Add simulated response with typing effect
           const botResponse =
@@ -459,8 +459,8 @@ const ChatUI = () => {
         content: userMessageText,
       });
 
-      // Remove existing typing indicator
-      setMessages((prev) => prev.filter((m) => !m.isTyping));
+      // Remove waiting indicator
+      setMessages((prev) => prev.filter((m) => !m.isWaiting));
 
       if (response?.data?.assistantMessage) {
         // Add real response with typing effect
@@ -496,8 +496,8 @@ const ChatUI = () => {
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      // Remove typing indicator if there was an error
-      setMessages((prev) => prev.filter((m) => !m.isTyping));
+      // Remove waiting indicator if there was an error
+      setMessages((prev) => prev.filter((m) => !m.isWaiting));
       // Add error message
       const errorMessage: Message = {
         text: "Sorry, I couldn't send your message. Please check your connection and try again.",
@@ -592,7 +592,7 @@ const ChatUI = () => {
   const scrollToBottom = (): void => {
     setTimeout(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    }, 50); // Faster scroll
   };
 
   // Handle key press for sending message
@@ -673,19 +673,19 @@ const ChatUI = () => {
   const groupedChats = groupChatsByDate(chats);
 
   // UI Components
-  const LoadingDots = () => (
-    <div className="flex space-x-1 mt-2 items-center justify-center">
+  const WaveLoadingDots = () => (
+    <div className="flex space-x-2 justify-center items-center h-6">
       <div
-        className="w-2 h-2 bg-[#3C2998] rounded-full animate-bounce"
+        className="w-2 h-2 bg-[#3C2998] rounded-full animate-[wave_1s_ease-in-out_infinite]"
         style={{ animationDelay: "0s" }}
       ></div>
       <div
-        className="w-2 h-2 bg-[#3C2998] rounded-full animate-bounce"
-        style={{ animationDelay: "0.2s" }}
+        className="w-2 h-2 bg-[#3C2998] rounded-full animate-[wave_1s_ease-in-out_infinite]"
+        style={{ animationDelay: "0.1s" }}
       ></div>
       <div
-        className="w-2 h-2 bg-[#3C2998] rounded-full animate-bounce"
-        style={{ animationDelay: "0.4s" }}
+        className="w-2 h-2 bg-[#3C2998] rounded-full animate-[wave_1s_ease-in-out_infinite]"
+        style={{ animationDelay: "0.2s" }}
       ></div>
     </div>
   );
@@ -839,9 +839,17 @@ const ChatUI = () => {
                                   : "bg-[#FFFCFC] max-w-[70%] md:max-w-[70%] lg:max-w-[56%]"
                               }`}
                             >
-                              {message.text}
-                              {message.isTyping && (
-                                <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
+                              {message.isWaiting ? (
+                                <div className="flex items-center">
+                                  <WaveLoadingDots />
+                                </div>
+                              ) : (
+                                <>
+                                  {message.text}
+                                  {message.isTyping && (
+                                    <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
+                                  )}
+                                </>
                               )}
                             </div>
                           </div>

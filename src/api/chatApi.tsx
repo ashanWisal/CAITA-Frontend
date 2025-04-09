@@ -167,7 +167,7 @@ export default class ChatApi extends BaseApi {
   async generateChatTitle(
     chatId: string,
     conversationText: string
-  ): Promise<ApiResponse<any>> {
+  ): Promise<ApiResponse<ChatResponse>> {
     try {
       const { data } = await this.post(
         `${this.baseUrl}${chatId}/generate-title`,
@@ -181,7 +181,7 @@ export default class ChatApi extends BaseApi {
       return {
         success: false,
         message: "Failed to generate chat title",
-        data: null,
+        data: null as any,
       };
     }
   }
