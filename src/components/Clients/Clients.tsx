@@ -8,16 +8,16 @@ import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { BaseDataTable } from "@components/BaseDataTable";
 import AddNewCLientModel from "@components/Modals/AddNewClient/AddNewCLientModel";
 import { clientApi } from "@api/clientApi";
-import { ClientDataProps } from "@data/data";
+import { ClientDataProps, CreateClientDto } from "./dtos/Client.dto";
 const Clients = () => {
   const [isAddNewClientModelOpen, setisAddNewClientModelOpen] = useState(false);
-  const [clients, setClients] = useState<ClientDataProps[]>([]);
+  const [clients, setClients] = useState<CreateClientDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalRows, setTotalRows] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedClient, setSelectedClient] = useState<ClientDataProps | null>(null);
+  const [selectedClient, setSelectedClient] = useState<CreateClientDto | null>(null);
   const [editMode, setEditMode] = useState(false);
 
   
@@ -58,20 +58,27 @@ const Clients = () => {
     lastVisitAt?: Date | string;
   }
 
+  
   // Transform backend data to match ClientDataProps format
-  const mapBackendToClientProps = (backendData: BackendClientData[]): ClientDataProps[] => {
-    return backendData.map(client => ({
-      id: client._id,
-      firstName: client.firstName,  // Add missing properties
-      lastName: client.lastName,
-      email: client.email,
-      phoneNumber: client.phoneNumber,
-      dob: client.dob,
-      gender: client.gender,
-      password: '',                // These might need adjustment
-      confirmPassword: '',
-      profilePicture: client.profilePicture || ''
-    }));
+  const mapBackendToClientProps = (backendData: BackendClientData[]): CreateClientDto[] => {
+    return backendData.map(client => {
+      // Here we're explicitly casting the gender to the expected type
+      // Since we know the backend is sending the correct values
+      const typedGender = client.gender as "male" | "female" | "other";
+      
+      return {
+        id: client._id,
+        firstName: client.firstName,
+        lastName: client.lastName,
+        email: client.email,
+        phoneNumber: client.phoneNumber,
+        dob: client.dob,
+        gender: typedGender,
+        password: '',                
+        confirmPassword: '',
+        profilePicture: client.profilePicture || ''
+      };
+    });
   };
 
   // Helper function to calculate age from DOB
@@ -96,7 +103,7 @@ const Clients = () => {
     setisAddNewClientModelOpen(!isAddNewClientModelOpen);
   };
   
-  const handleEditClick = (client: ClientDataProps) => {
+  const handleEditClick = (client: CreateClientDto) => {
   setSelectedClient(client);
   setEditMode(true);
   BaseAssignModel();

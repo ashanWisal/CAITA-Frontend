@@ -4,12 +4,11 @@ import { AddClientIcon } from "@svg";
 import ProfileImage from "@assets/Images/ProfileImage.png";
 import { FaTimes } from "react-icons/fa";
 import { useState } from "react";
-import { CreateClientDto, ClientValidationSchema } from "@dto/Client.dto";
+import { CreateClientDto, ClientValidationSchema } from "@components/Clients/dtos/Client.dto";
 import { toast } from "react-toastify";
-import { ClientDataProps } from "@data/data";
 import FileApi from "@api/fileApi";
 import { ClientApi } from "@api/clientApi";
-import { string } from "yup";
+
 interface AddNewClientModelProps {
   isOpen: boolean;
   heading: string;
@@ -17,7 +16,7 @@ interface AddNewClientModelProps {
   placeholder?: string;
   imagePreview?: string | null;
   edit?: boolean;
-  clientData?: ClientDataProps | null; // Add this line
+  clientData?: CreateClientDto | null; // Add this line
   handleFileChange?: (
     event: React.ChangeEvent<HTMLInputElement>
   ) => Promise<void>;

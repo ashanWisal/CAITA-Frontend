@@ -1,5 +1,5 @@
 import BaseApi from "./baseApi";
-import { CreateClientDto } from "@dto/Client.dto";
+import { CreateClientDto } from "@/../../src/components/Clients/dtos/Client.dto";
 
 export class ClientApi extends BaseApi {
   private baseUrl: string = "clients";

@@ -1,8 +1,7 @@
-import { ClientDataProps } from "@data/data";
 import ProfileImage from "@assets/Images/ProfileImage.png";
-
+import { ClientDataProps, CreateClientDto } from "./dtos/Client.dto";
 interface ClientTableProps {
-  handleEditClick: (client: ClientDataProps) => void;
+  handleEditClick: (client: CreateClientDto) => void;
   navigate: (path: string) => void;
 }
 
@@ -48,12 +47,12 @@ export const DataListing = ({ handleEditClick,navigate }: ClientTableProps) => {
     // Note: Exposing passwords in a table is a significant security risk
     // {
     //   name: "Password",
-    //   selector: (row: ClientDataProps) => row?.password,
+    //   selector: (row: CreateClientDto) => row?.password,
     //   sortable: true,
     // },
     // {
     //   name: "Confirm Password",
-    //   selector: (row: ClientDataProps) => row?.confirmPassword,
+    //   selector: (row: CreateClientDto) => row?.confirmPassword,
     //   sortable: true,
     // },
     {
@@ -64,7 +63,7 @@ export const DataListing = ({ handleEditClick,navigate }: ClientTableProps) => {
 
     {
       name: "Actions",
-      cell: (row: ClientDataProps) => (
+      cell: (row: CreateClientDto) => (
         <div className="flex gap-2">
           <button 
             onClick={() => handleEditClick(row)}

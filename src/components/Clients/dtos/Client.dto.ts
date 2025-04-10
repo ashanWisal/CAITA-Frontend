@@ -10,9 +10,22 @@ export interface CreateClientDto {
   gender: "male" | "female" | "other";
   password: string;
   confirmPassword: string;
-  profilePicture?: File | null;
+  profilePicture?: string | File | null;
 }
 
+export type ClientDataProps = {
+ 
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    phoneNumber: string;
+    dob: string;
+    gender: "male" | "female" | "other";
+    password: string;
+    confirmPassword: string;
+    profilePicture: string | null;
+};
 // Validation schema using Yup
 export const ClientValidationSchema = Yup.object().shape({
   firstName: Yup.string().trim().required('First name is required'),
