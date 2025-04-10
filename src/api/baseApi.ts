@@ -21,7 +21,7 @@ export default class BaseApi {
   }
 
   // POST request
-  async post(url: string, body: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
+  async post(url: string, body: any, config?: AxiosRequestConfig): Promise<AxiosResponse>{
     config = this.mergeRequestConfig(config);
 
     const response = await axios.post(url, body, config);

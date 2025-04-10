@@ -1,82 +1,84 @@
-// import Toggle from 'react-toggle';
-// import 'react-toggle/style.css';
- import { ActionDeleteIcon, ActionEditIcon,} from "@svg";
- import ProfileImage from "@assets/Images/ProfileImage.png"
 import { ClientDataProps } from "@data/data";
- 
-interface ClientTableProps {
-  handleEditClick: () => void;
-  navigate: (path: string) => void;
+import ProfileImage from "@assets/Images/ProfileImage.png";
 
+interface ClientTableProps {
+  handleEditClick: (client: ClientDataProps) => void;
+  navigate: (path: string) => void;
 }
 
-export const DataListing = ({ handleEditClick, }: ClientTableProps) => {
+export const DataListing = ({ handleEditClick,navigate }: ClientTableProps) => {
   return [
     {
       name: "Client Name",
       selector: (row: ClientDataProps) => (
         <div className="flex gap-2 items-center">
-        <img src={row?.profilePicture ? row?.profilePicture : ProfileImage} alt="" className="rounded-full w-[30px] h-[30px]"/>
-        <span>{row?.name}</span>
-      </div>
+          <img 
+            src={row?.profilePicture || ProfileImage} 
+            alt={`${row.firstName} ${row.lastName}`} 
+            className="rounded-full w-[30px] h-[30px]"
+          />
+          <span>{row?.firstName}</span>
+          <span>{row?.lastName}</span>
+        </div>
       ),
       sortable: true,
     },
     {
-      name: "Contact Information",
-      minWidth: "300px", 
-      grow: 0, 
-      selector: (row: ClientDataProps) => row.information,
+      name: "Email",
+      minWidth: "300px",
+      grow: 0,
+      selector: (row: ClientDataProps) => row.email, 
+      sortable: true,
+    },
+    {
+      name: "Phone Number",
+      selector: (row: ClientDataProps) => row.phoneNumber,
+      sortable: true,
+    },
+    {
+      name: "Date of Birth",
+      selector: (row: ClientDataProps) => row.dob,
       sortable: true,
     },
     {
       name: "Gender",
-      selector: (row: ClientDataProps) => row.gender,
+      selector: (row: ClientDataProps) => row?.gender,
       sortable: true,
     },
+    // Note: Exposing passwords in a table is a significant security risk
+    // {
+    //   name: "Password",
+    //   selector: (row: ClientDataProps) => row?.password,
+    //   sortable: true,
+    // },
+    // {
+    //   name: "Confirm Password",
+    //   selector: (row: ClientDataProps) => row?.confirmPassword,
+    //   sortable: true,
+    // },
     {
-      name: "Age",
-      selector: (row: ClientDataProps) => row.age,
+      name: "Profile Picture",
+      selector: (row: ClientDataProps) => row?.profilePicture,
       sortable: true,
     },
-    {
-      name: "Last Usage",
-      selector: (row: ClientDataProps) => row?.lastUsage,
-      sortable: true,
-    },
-    //   {
-    //     name: 'Active / In-active',
-    //     selector: (row: ClientData) => (
-    //         <Toggle
-    //           checked={row?.isActive === true}
-    //           onChange={() => handleToggleStatus(row)}
-    //           icons={false}
-    //           className="cursor-pointer"
-    //         />
-    //     ),
-    //     sortable: false,
-    //   },
-    {
-      name: "Action",
-      selector: (_row: ClientDataProps) => (
-        <span className="flex gap-2">
-          <div className="flex gap-2 cursor-pointer">
-          {/* <span
-              onClick={() =>navigate(`/clients/${_row.id}`)} 
-              className="cursor-pointer"
-            >
-            <ActionEyeIcon />
 
-            </span> */}
-            <span onClick={handleEditClick}>
-              <ActionEditIcon />
-            </span>
-
-            <ActionDeleteIcon />
-          </div>
-        </span>
+    {
+      name: "Actions",
+      cell: (row: ClientDataProps) => (
+        <div className="flex gap-2">
+          <button 
+            onClick={() => handleEditClick(row)}
+            className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
+          >
+            Edit
+          </button>
+          {/* Add other action buttons as needed */}
+        </div>
       ),
-      sortable: false,
+      ignoreRowClick: true,
+      allowOverflow: true,
+      button: true,
     },
+    
   ];
 };

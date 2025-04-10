@@ -1,5 +1,5 @@
-import React from 'react';
-import DataTable from 'react-data-table-component';
+import React from "react";
+import DataTable from "react-data-table-component";
 
 interface TableDataType<T> {
   columns?: any;
@@ -16,8 +16,11 @@ interface TableDataType<T> {
   fixedHeader?: any;
   customStyles?: any;
   // paginationIconFirstPage?: React.ReactNode;
-  onPageChange?: (page: number) => void;
-  onRowsPerPageChange?: (rowsPerPage: number) => void;
+  progressPending?: boolean;
+  paginationTotalRows?: number;
+  paginationServer?: boolean;
+  onChangePage?: (page: number) => void;
+  onChangeRowsPerPage?: (rowsPerPage: number) => void;
 }
 
 function BaseDataTable<T>({
@@ -34,8 +37,11 @@ function BaseDataTable<T>({
   expandableRowDisabled,
   customStyles,
   pagination,
-  //   onPageChange,
-  //   onRowsPerPageChange,
+  progressPending,
+  paginationTotalRows,
+  paginationServer,
+  onChangePage,
+  onChangeRowsPerPage,
 }: TableDataType<T>) {
   return (
     <DataTable
@@ -61,6 +67,8 @@ function BaseDataTable<T>({
       //   onChangeRowsPerPage={(rowsPerPage) => onRowsPerPageChange?.(rowsPerPage)}
       //   paginationIconFirstPage={null}
       //   paginationIconLastPage={null}
+      onChangePage={onChangePage}
+      onChangeRowsPerPage={onChangeRowsPerPage}
     />
   );
 }
