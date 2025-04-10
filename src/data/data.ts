@@ -1,4 +1,5 @@
 import ProfileImage from "@assets/Images/ProfileImage.png"; // Correct image import
+import { ClientDataProps } from "@components/Clients/dtos/Client.dto";
 import { BirthdayIcon, CalenderIcon, EmailIcon, GenderIcon, PhoneIcon } from "@svg";
 
 export const CrisisAlertData = [
@@ -27,140 +28,21 @@ export const CrisisAlertData = [
     profileImage: ProfileImage, 
   },
 ];
-export type ClientDataProps = {
- 
-    id: string;
-    name: string;
-    information: string;
-    gender: string;
-    age: number;
-    lastUsage: string;
-    status: string;
-    action: string;
-    profilePicture: string;
-};
-export const clientDummyData: ClientDataProps [] = [
+
+export const clientDummyData: ClientDataProps[] = [
     {
         id: "1",
-        name: "John Doe",
-        information: "john.doe@example.com",
-        gender: "Male",
-        age: 28,
-        lastUsage: "2024-03-18",
-        status: "Active",
-        action: "View Details",
+        firstName: "John",
+        lastName: "Doe",
+        email: "john.doe@example.com",
+        gender: "male",
+        phoneNumber: "289-555-1234",
+        dob: "1990-01-01",
+        password: "password123",
+        confirmPassword: "password123",
         profilePicture: '',
     },
-    {
-      id: "2",
-        name: "Jane Smith",
-        information: "jane.smith@example.com",
-        gender: "Female",
-        age: 34,
-        lastUsage: "2024-03-17",
-        status: "Inactive",
-         profilePicture: '',
-        action: "View Details"
-    },
-    {
-      id: "3",
-        name: "Michael Johnson",
-        information: "michael.johnson@example.com",
-        gender: "Male",
-        age: 45,
-        lastUsage: "2024-03-16",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "4",
-        name: "Emily Davis",
-        information: "emily.davis@example.com",
-        gender: "Female",
-        age: 30,
-        lastUsage: "2024-03-15",
-        status: "Inactive",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "Robert Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "Robert Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: '',
-    },
-    {
-      id: "5",
-        name: "Robert Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "obert Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "bert Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "ob\erlson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    },
-    {
-      id: "5",
-        name: "R Wilson",
-        information: "robert.wilson@example.com",
-        gender: "Male",
-        age: 40,
-        lastUsage: "2024-03-14",
-        status: "Active",
-        action: "View Details",
-         profilePicture: ''
-    }
+    
     
 ];
 export const contactDetails = [
