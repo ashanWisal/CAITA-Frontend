@@ -1012,6 +1012,7 @@ export const FileupLoadIcon = () => {
     </svg>
   );
 };
+
 export const ArrowUpicon = () => {
   return (
     <svg
@@ -1064,6 +1065,30 @@ export const ArrowUpicon = () => {
     </svg>
   );
 };
+export const EditIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M15.232 5.232L18.768 8.768M16.732 3.732L10.5 9.964V13.5H14.036L20.268 7.268M16.732 3.732L18.768 5.768L16.732 3.732Z"
+      stroke="#3C2998"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M3.5 19.5H20.5"
+      stroke="#3C2998"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 export const LockIcon = () => {
   return (
