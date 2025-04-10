@@ -24,7 +24,7 @@ const StepZero = ({ form }: any) => {
           <div className="w-full sm:w-2/3">
             <Input
               labelText="Full Name"
-              name="fullName"
+              name="full_name"
               placeholder="Enter Full Name"
               formik={form}
               required
@@ -35,7 +35,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2">
           <Input
             labelText="Practice Name"
-            name="practiceName"
+            name="practice_name"
             placeholder="Enter Practice Name"
             formik={form}
             required
@@ -58,7 +58,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2">
           <Input
             labelText="Phone Number"
-            name="phoneNumber"
+            name="phone_number"
             placeholder="Enter Phone Number"
             formik={form}
             required
@@ -71,7 +71,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2">
           <Input
             labelText="Practice Street Address"
-            name="practiceStreetAddress"
+            name="practice_street_address"
             placeholder="Enter Street Address"
             formik={form}
             required
@@ -82,6 +82,8 @@ const StepZero = ({ form }: any) => {
           <Select
             labelText="City"
             placeholder="Select City"
+            name="city"
+            formik={form}
             options={[
               { value: "new-york", label: "New York" },
               { value: "los-angeles", label: "Los Angeles" },
@@ -97,17 +99,20 @@ const StepZero = ({ form }: any) => {
           <Select
             labelText="State"
             placeholder="Select State"
+            name="state"
+            formik={form}
             options={[
               { value: "california", label: "California" },
               { value: "texas", label: "Texas" },
               { value: "florida", label: "Florida" },
             ]}
+            required
           />
         </div>
         <div className="w-full md:w-1/2">
           <Input
             labelText="Zip Code"
-            name="zipCode"
+            name="zip_code"
             placeholder="00000"
             formik={form}
             required
@@ -141,7 +146,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2 relative">
           <Input
             labelText="Confirm Password"
-            name="confirmPassword"
+            // name="confirmPassword"
             placeholder="Confirm Password"
             className="pl-3 lg:pl-0"
             formik={form}

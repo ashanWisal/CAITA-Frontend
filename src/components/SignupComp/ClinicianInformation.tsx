@@ -1,6 +1,6 @@
 import { Button } from "@components/common";
 import { Image } from "@components/common/Image";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import signup_bg from "@assets/Images/signup_bg.jpg";
 import verification_icon from "@assets/Images/verification_icon.svg";
@@ -11,84 +11,141 @@ import StepZero from "@components/SignupComp/StepZero";
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
 import { ROUTE_HOME } from "@routes/Constants";
-
+import ClinicalApi from "@api/clinicalApi";
+import { useDispatch } from "react-redux";
+import { updateLoader } from "@redux/slices/loaderSlice";
+import { toast } from "react-toastify";
+import { useMutation } from "@tanstack/react-query";
+ 
 const steps = [
   "Clinician Information",
   "License Verification",
-  // "License Verification",
   "Verification Process",
 ];
 
 const ClinicianInformation: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
+  const dispatch = useDispatch();
+  const clinicalApi = new ClinicalApi();
+
+  const Clinical = async (values: ClinicianInformationDto) => {
+    dispatch(updateLoader(true));
+    try {
+      const res = await clinicalApi.CreateClinical(values);
+      dispatch(updateLoader(true));
+      return res;
+    } catch (error) {
+      dispatch(updateLoader(false));
+      throw error;
+    }
+  };
+
+  const { mutateAsync } = useMutation({
+    mutationFn: Clinical,
+    onSuccess: (res) => {
+      toast.success("Clinical created successfully!");
+    },
+    onError: (error) => {
+      toast.error("An error occurred while creating clinical data.");
+    },
+  });
+
   const form = useFormik({
     initialValues: new ClinicianInformationDto(),
-    validationSchema: ClinicianInformationDto.yupSchema(),
+    validationSchema: ClinicianInformationDto.yupSchema(currentStep),
     onSubmit: async (values) => {
-      values.email = values.email?.toLowerCase();
-      
+      try {
+        await mutateAsync(values);
+      } catch (error) {
+        console.error("Error in mutation:", error);
+      }
     },
   });
 
   const handleButtonClick = async () => {
     try {
-      if (currentStep === 0) {
+       if (currentStep === 0) {
         const fields = [
           "prefix",
-          "fullName",
-          "practiceName",
+          "full_name",
+          "practice_name",
           "email",
-          "phoneNumber",
-          "practiceStreetAddress",
-          "zipCode",
+          "phone_number",
+          "practice_street_address",
+          "zip_code",
           "password",
-          "confirmPassword",
+          // "confirmPassword",
         ];
 
         fields.forEach((field) => form.setFieldTouched(field, true));
 
         const errors = await form.validateForm();
-
         const hasErrors = fields.some(
           (field) => errors[field as keyof ClinicianInformationDto]
         );
 
         if (!hasErrors) {
-          setCurrentStep(1);
+          setCurrentStep((prevStep) => prevStep + 1);
         }
-      }
+      } 
        else if (currentStep === 1) {
-        form.setFieldTouched("licenseNumber", true);
+        // form.setFieldTouched("license_number","supervisor_name" , true);
+        // const errors = await form.validateForm();
 
-        const errors = await form.validateForm();
+        // if (!errors.license_number) {
+        //    const values = form.values;
+        //    await mutateAsync(values); 
 
-        if (!errors.licenseNumber) {
-          setCurrentStep(2);
-        }
-      } else if (currentStep === 2) {
-        const fields = ["supervisorsName", "emailAddress"];
+        //   setCurrentStep((prevStep) => prevStep + 1); 
+        // } 
+
+        const fields = [
+          "license_number",
+          "supervisor_name",
+          "supervisors_email_address"
+        
+        ];
+
         fields.forEach((field) => form.setFieldTouched(field, true));
 
         const errors = await form.validateForm();
+        const hasErrors = fields.some(
+          (field) => errors[field as keyof ClinicianInformationDto]
+        );
 
+       if (!errors.license_number) {
+           const values = form.values;
+           await mutateAsync(values); 
+
+          setCurrentStep((prevStep) => prevStep + 1); 
+        } 
+        
+      } 
+       else if (currentStep === 2) {
+        const fields = ["supervisor_name", "emailAddress"];
+        fields.forEach((field) => form.setFieldTouched(field, true));
+
+        const errors = await form.validateForm();
         const hasErrors = fields.some(
           (field) => errors[field as keyof ClinicianInformationDto]
         );
 
         if (!hasErrors) {
-          setCurrentStep(3);
+           const values = form.values;
+           await mutateAsync(values); 
         }
-      } else {
-        form.handleSubmit();
       }
-    } catch (error) {}
+    } catch (error) {
+      console.error("Error in step transition:", error);
+      toast.error("An error occurred. Please try again.");
+    }
   };
 
-  // useEffect(() => {
-  //   console.log("form.values are", form.values);
-  //   console.log("kkk", form.errors);
-  // }, [form.values, form.errors]);
-
+  useEffect(()=>{
+    console.log("form errors are" , form?.errors)
+  },[form?.errors])
+  
+  
   return (
     <div className="relative w-full">
       <div className="relative w-full h-[231px] flex justify-center items-center">
@@ -175,14 +232,14 @@ const ClinicianInformation: React.FC = () => {
 
           <div className="mt-6 flex md:justify-end">
             {currentStep < steps.length - 1 ? (
-              <Button
-                // onClick={nextStep}
-                className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
-                onClick={handleButtonClick}
-                // type="submit"
-              >
-                Next
-              </Button>
+             <Button
+             className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
+             onClick={handleButtonClick} // Call custom handleButtonClick
+             type="button" // Prevent form submission on button click
+           >
+            {currentStep === 0 ? "Next" : "Submit"} 
+           </Button>
+           
             ) : (
               ""
             )}

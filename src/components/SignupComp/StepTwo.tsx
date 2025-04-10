@@ -15,17 +15,19 @@ const StepTwo = ({ form }: any) => {
   //     setShowSupervisor(false);
   //   }
   // };
-  const handleLicenseTypeChange = (value:string) => {
-    setLicenseType(value);
-  
-    const typesRequiringSupervisor = [
-      "Pos-Doc Fellow",
-      "LMFT Associate",
+  const handleLicenseTypeChange = (value: string) => {
+    // Define the associate-level licenses
+    const associateLicenses = [
       "LPC Associate",
-      "Psychiatric Nurse Practitioner",
+      "LMFT Associate",
+      "Pos-Doc Fellow"
     ];
-  
-    setShowSupervisor(typesRequiringSupervisor.includes(value));
+
+    // Check if the selected license is in the associate-level list
+    setShowSupervisor(associateLicenses.includes(value));
+
+    // Update Formik value
+    form.setFieldValue("license_type", value);
   };
   
 
@@ -37,6 +39,8 @@ const StepTwo = ({ form }: any) => {
             <Select
               labelText="State of Licensure"
               placeholder="Select State"
+              name="state_of_license"
+              formik={form}
               options={[
                 { value: "california", label: "California" },
                 { value: "texas", label: "Texas" },
@@ -47,7 +51,7 @@ const StepTwo = ({ form }: any) => {
           <div className="w-full md:w-1/2">
             <Input
               labelText="License Number"
-              name="licenseNumber"
+              name="license_number"
               placeholder="Enter License Number"
               formik={form}
               required
@@ -58,10 +62,13 @@ const StepTwo = ({ form }: any) => {
 
         <div className="mb-4">
           <div className="w-full md:w-1/2">
-            <Select
+          <Select
               labelText="License Type"
               placeholder="Select license type"
+              name="license_type"
+              formik={form}
               onChange={(e) => handleLicenseTypeChange(e.target.value)}
+              value={form.values.license_type}
               options={[
                 {
                   value: "LPC",
@@ -101,7 +108,7 @@ const StepTwo = ({ form }: any) => {
               <div className="w-full md:w-1/2">
                 <Input
                   labelText="Supervisor's Name"
-                  name="supervisorsName"
+                  name="supervisor_name"
                   placeholder="Enter Supervisor's Name"
                   formik={form}
                   required
@@ -112,6 +119,8 @@ const StepTwo = ({ form }: any) => {
                 <Select
                   labelText="Supervisor's License Number"
                   placeholder="Enter Supervisor's License Number"
+                  name="supervisor_license_number"
+                  formik={form}
                   options={[
                     { value: "california", label: "SUP-123456" },
                     { value: "texas", label: "SUP-345678" },
@@ -126,6 +135,8 @@ const StepTwo = ({ form }: any) => {
                 <Select
                   labelText="State of Supervisor's Active License"
                   placeholder="Select State"
+                  name="state_of_supervisor_active_license"
+                  formik={form}
                   options={[
                     { value: "Alabama", label: "Alabama" },
                     { value: "Alaska", label: "Alaska" },
@@ -145,7 +156,7 @@ const StepTwo = ({ form }: any) => {
               <div className="w-full md:w-1/2">
                 <Input
                   labelText="Supervisor's Email Address"
-                  name="emailAddress"
+                  name="supervisors_email_address"
                   placeholder="Enter Email Address"
                   formik={form}
                   required

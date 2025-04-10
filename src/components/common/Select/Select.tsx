@@ -151,7 +151,7 @@ function Select<FormValues>({
          </div>
         </div>
       </div>
-      {shouldDisplayError && (
+      {!shouldDisplayError && (
         <p className="text-red-500 italic  mr-0 w-full text-sm  text-left  mx-2 mt-2">
           {error}
         </p>
