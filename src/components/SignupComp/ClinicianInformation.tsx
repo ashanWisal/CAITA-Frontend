@@ -91,15 +91,6 @@ const ClinicianInformation: React.FC = () => {
         }
       } 
        else if (currentStep === 1) {
-        // form.setFieldTouched("license_number","supervisor_name" , true);
-        // const errors = await form.validateForm();
-
-        // if (!errors.license_number) {
-        //    const values = form.values;
-        //    await mutateAsync(values); 
-
-        //   setCurrentStep((prevStep) => prevStep + 1); 
-        // } 
 
         const fields = [
           "license_number",
@@ -232,8 +223,8 @@ const ClinicianInformation: React.FC = () => {
             {currentStep < steps.length - 1 ? (
              <Button
              className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
-             onClick={handleButtonClick} // Call custom handleButtonClick
-             type="button" // Prevent form submission on button click
+             onClick={handleButtonClick} 
+             type="submit"
            >
             {currentStep === 0 ? "Next" : "Submit"} 
            </Button>
