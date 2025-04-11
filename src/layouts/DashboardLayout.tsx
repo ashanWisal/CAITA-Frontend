@@ -1,6 +1,9 @@
 import React, { ReactNode, useState } from "react";
 import { SideBar } from "@components/SideBar";
 import { MenuIcon } from "@svg";
+import { useSelector } from "react-redux";
+import { isLoader } from "@redux/slices/loaderSlice";
+import Loader from "@components/Loader/Loader";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -8,7 +11,7 @@ interface DashboardLayoutProps {
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-
+  const loader = useSelector(isLoader)
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
@@ -46,7 +49,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         )}
 
         {/* Content */}
-        <div className="">{children}</div>
+        <div className="">
+        {loader && <Loader />}
+          {children}</div>
       </div>
     </div>
   );

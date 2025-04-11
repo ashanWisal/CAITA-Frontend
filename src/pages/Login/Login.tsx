@@ -40,6 +40,7 @@ const Login = () => {
     },
     onError: (error) => {
       toast.error("Login failed");
+      dispatch(updateLoader(false));
       console.error("Login error:", error);
     },
   });

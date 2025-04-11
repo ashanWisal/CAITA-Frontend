@@ -28,13 +28,13 @@ const ClinicianInformation: React.FC = () => {
   const dispatch = useDispatch();
   const clinicalApi = new ClinicalApi();
 
-  const Clinical = async (values: ClinicianInformationDto) => {
-    dispatch(updateLoader(true));
+  const Clinical = async (values: ClinicianInformationDto) => {    
     try {
-      const res = await clinicalApi.CreateClinical(values);
       dispatch(updateLoader(true));
+      const res = await clinicalApi.CreateClinical(values);
+      dispatch(updateLoader(false));      
       return res;
-    } catch (error) {
+    } catch (error) {      
       dispatch(updateLoader(false));
       throw error;
     }
@@ -43,10 +43,12 @@ const ClinicianInformation: React.FC = () => {
   const { mutateAsync } = useMutation({
     mutationFn: Clinical,
     onSuccess: (res) => {
-      toast.success("Clinical created successfully!");
+       toast.success("Clinical created successfully!");
     },
     onError: (error) => {
-      toast.error("An error occurred while creating clinical data.");
+      toast.error("An error occurred while creating clinical data.");      
+      dispatch(updateLoader(false));
+
     },
   });
 
