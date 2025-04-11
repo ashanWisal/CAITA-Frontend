@@ -89,7 +89,7 @@ const StepZero = ({ form }: any) => {
               { value: "los-angeles", label: "Los Angeles" },
               { value: "chicago", label: "Chicago" },
             ]}
-            className="pl-3 lg:pl-0"
+            className="pl-3"
           />
         </div>
       </div>
@@ -146,7 +146,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2 relative">
           <Input
             labelText="Confirm Password"
-            // name="confirmPassword"
+            name="confirmPassword"
             placeholder="Confirm Password"
             className="pl-3 lg:pl-0"
             formik={form}

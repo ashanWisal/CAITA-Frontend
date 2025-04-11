@@ -25,7 +25,7 @@ const Login = () => {
 
   const api = new UserApi();
   const LoginUser = async (values: LoginDto) => {
-    dispatch(updateLoader(true));
+     dispatch(updateLoader(true)); 
     const res = await api.Login(values);
     dispatch(updateLoader(false));
     return res;
@@ -38,6 +38,10 @@ const Login = () => {
       dispatch(login({ ...res }));
       navigate(ROUTE_DASHBOARD);
     },
+    onError: (error) => {
+      toast.error("Login failed");
+      console.error("Login error:", error);
+    },
   });
 
   const form = useFormik({
@@ -46,6 +50,7 @@ const Login = () => {
     onSubmit: async (values) => {
       values.email = values.email?.toLowerCase();
        await mutateAsync(values);
+        
      },
   });
 

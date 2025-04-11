@@ -74,7 +74,7 @@ const ClinicianInformation: React.FC = () => {
           "practice_street_address",
           "zip_code",
           "password",
-          // "confirmPassword",
+          "confirmPassword",
         ];
 
         fields.forEach((field) => form.setFieldTouched(field, true));
