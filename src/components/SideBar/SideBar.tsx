@@ -25,6 +25,8 @@ import {
   VacationModeIcon,
 } from "@svg";
 import { JSX } from "react";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/store";
 
 interface MenuItem {
   id: string;
@@ -44,26 +46,32 @@ interface sideBarProps {
 
 const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
   const location = useLocation();
+  const userRole = useSelector((state: RootState) => state.user_store?.user_info.role);  
 
   const baseMenuItems: MenuItem[] = [
-    {
+ 
+    ...(userRole !== "CLIENT" ? [{
       id: "dashboard",
       label: "Dashboard",
       link: ROUTE_DASHBOARD,
       icon: DashBoardIcon,
-    },
-    {
-      id: "clients",
-      label: "Clients",
-      link: ROUTE_CLIENTS,
-      icon: ClientsIcon,
-    },
-    {
+  
+  }]: []),
+    ...(userRole !== "CLIENT" ? [{
+        id: "clients",
+        label: "Clients",
+        link: ROUTE_CLIENTS,
+        icon: ClientsIcon,
+    
+    }]: []),
+   
+    ...(userRole !== "CLINICAL" ? [{
       id: "caita-chat",
       label: "CAITA Chat",
       link: ROUTE_CAITA_CHAT,
       icon: CaitaChat,
-    },
+    }] : []),
+  
     // {
     //   id: "clients-interventions",
     //   label: "Clients Interventions",
@@ -76,24 +84,25 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     //     link: ROUTE_CRISIS_ALERT,
     //     icon: CrisisAlertsIcon,
     //  },
-    {
+    ...(userRole !== "CLIENT" ? [{
       id: "practitioner",
       label: "Practitioner",
       link: ROUTE_PRACTITIONER,
       icon: PractitionerIcon,
-    },
-    {
+    }] : []),
+    ...(userRole !== "CLIENT" ? [{
       id: "vacation-mode",
       label: "Vacation Mode",
       link: ROUTE_VACATION_MODE,
       icon: VacationModeIcon,
-    },
-    {
-      id: "notification-setting",
-      label: "Notification Setting",
-      link: ROUTE_NOTIFICATION_SETTING,
-      icon: NotificationSettingsIcon,
-    },
+    }] : []),
+    ...(userRole !== "CLIENT" ? [{  
+        id: "notification-setting",
+        label: "Notification Setting",
+        link: ROUTE_NOTIFICATION_SETTING,
+        icon: NotificationSettingsIcon,   
+    }] : [])
+ 
    
     // {
     //   id: "subscription-billing",
@@ -102,6 +111,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     //   icon: SubscriptionBillingIcon,
     // },
   ];
+
 
   return (
     <div className="min-h-screen bg-white w-[200px] overflow-x-hidden lg:w-full md:w-full">

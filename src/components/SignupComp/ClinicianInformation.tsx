@@ -141,10 +141,6 @@ const ClinicianInformation: React.FC = () => {
     }
   };
 
-  useEffect(()=>{
-    console.log("form errors are" , form?.errors)
-  },[form?.errors])
-  
   
   return (
     <div className="relative w-full">
