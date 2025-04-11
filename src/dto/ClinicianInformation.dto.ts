@@ -19,6 +19,7 @@ export class ClinicianInformationDto {
   supervisors_email_address?: string;
   license_image?: string;
   profile_picture?: string;
+  confirmPassword?:string;
 
   static yupSchema(step: number) {
     // Step 0: Clinician Information
@@ -33,10 +34,16 @@ export class ClinicianInformationDto {
         state: yup.string().required("Please enter your state"),
         zip_code: yup.string().required("Please enter your zip code"),
         password: yup.string().min(6, "Password must be at least 6 characters").required("Please enter your password"),
-        confirmPassword: yup
-          .string()
-          .oneOf([yup.ref("password")], "Passwords must match")
-          .required("Please confirm your password"),
+         confirmPassword: yup
+        .string()
+        .when("password", {
+          is: (password: string) => !!password,
+          then: (schema) =>
+            schema
+              .oneOf([yup.ref("password")], "Passwords must match")
+              .required("Please confirm your password"),
+          otherwise: (schema) => schema.notRequired(),
+        }),
       });
     }
 

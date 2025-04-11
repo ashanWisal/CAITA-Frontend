@@ -6,6 +6,7 @@ import { BsEye } from "react-icons/bs";
 const StepZero = ({ form }: any) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const states = ["California", "Texas", "Florida"];
 
   return (
     <div className="">
@@ -89,7 +90,7 @@ const StepZero = ({ form }: any) => {
               { value: "los-angeles", label: "Los Angeles" },
               { value: "chicago", label: "Chicago" },
             ]}
-            className="pl-3 lg:pl-0"
+            className="pl-3"
           />
         </div>
       </div>
@@ -101,11 +102,11 @@ const StepZero = ({ form }: any) => {
             placeholder="Select State"
             name="state"
             formik={form}
-            options={[
-              { value: "california", label: "California" },
-              { value: "texas", label: "Texas" },
-              { value: "florida", label: "Florida" },
-            ]}
+            options={states.map((state) => ({
+              label: state,
+              value: state.toLowerCase(), 
+            }))}
+            
             required
           />
         </div>
@@ -146,7 +147,7 @@ const StepZero = ({ form }: any) => {
         <div className="w-full md:w-1/2 relative">
           <Input
             labelText="Confirm Password"
-            // name="confirmPassword"
+            name="confirmPassword"
             placeholder="Confirm Password"
             className="pl-3 lg:pl-0"
             formik={form}

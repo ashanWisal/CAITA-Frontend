@@ -65,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
                 <button
                    onClick={() => {
                     dispatch(logout());
-                    toast?.success("Logout Successfull!");
+                    toast?.success("Logout Successfully!");
                     navigate(ROUTE_LOGIN);
                   }}
                   className="block w-full text-left px-4 py-2 text-sm text-gray-900 hover:bg-[#E6FAF6] cursor-pointer"
