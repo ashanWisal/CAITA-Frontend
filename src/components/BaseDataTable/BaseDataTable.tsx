@@ -2,8 +2,8 @@ import React from "react";
 import DataTable from "react-data-table-component";
 
 interface TableDataType<T> {
-  columns?: any;
-  data?: any;
+  columns: any[];
+  data: any[];
   expandableRows?: boolean;
   selectableRows?: boolean;
   expandableRowsComponent?: any;
@@ -15,12 +15,12 @@ interface TableDataType<T> {
   pagination?: boolean;
   fixedHeader?: any;
   customStyles?: any;
-  // paginationIconFirstPage?: React.ReactNode;
   progressPending?: boolean;
   paginationTotalRows?: number;
   paginationServer?: boolean;
   onChangePage?: (page: number) => void;
   onChangeRowsPerPage?: (rowsPerPage: number) => void;
+  noDataComponent?: React.ReactNode;
 }
 
 function BaseDataTable<T>({
@@ -42,6 +42,7 @@ function BaseDataTable<T>({
   paginationServer,
   onChangePage,
   onChangeRowsPerPage,
+  noDataComponent,
 }: TableDataType<T>) {
   return (
     <DataTable
@@ -49,28 +50,34 @@ function BaseDataTable<T>({
       columns={columns}
       paginationRowsPerPageOptions={[5, 10, 15, 20, 25, 30]}
       paginationPerPage={10}
-      paginationComponentOptions={{ rowsPerPageText: `Showing ` }}
-      paginationTotalRows={0}
+      paginationComponentOptions={{ 
+        rowsPerPageText: `Showing `,
+        rangeSeparatorText: 'of',
+        noRowsPerPage: false,
+      }}
+      paginationTotalRows={paginationTotalRows}
       paginationDefaultPage={1}
       fixedHeader={fixedHeader}
       selectableRowDisabled={disableRow}
       onSelectedRowsChange={onSelectedRowsChange}
-      data={data && data}
+      data={data}
       customStyles={customStyles}
       selectableRows={selectableRows}
       expandableRows={expandableRows}
       expandableRowsComponent={expandableRowsComponent}
-      className={`${className} w-full`}
+      className={`${className || ''} w-full`}
       expandableRowDisabled={expandableRowDisabled}
       selectableRowSelected={handleSelectedRow}
-      //   onChangePage={(page) => onPageChange?.(page)}
-      //   onChangeRowsPerPage={(rowsPerPage) => onRowsPerPageChange?.(rowsPerPage)}
-      //   paginationIconFirstPage={null}
-      //   paginationIconLastPage={null}
+      progressPending={progressPending}
+      paginationServer={paginationServer}
       onChangePage={onChangePage}
       onChangeRowsPerPage={onChangeRowsPerPage}
+      noDataComponent={noDataComponent || (
+        <div className="p-4 text-center">No data available</div>
+      )}
     />
   );
 }
 
+export { BaseDataTable };
 export default React.memo(BaseDataTable);

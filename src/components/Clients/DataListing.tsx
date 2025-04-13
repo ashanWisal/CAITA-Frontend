@@ -1,83 +1,143 @@
-import ProfileImage from "@assets/Images/ProfileImage.png";
-import { ClientDataProps, CreateClientDto } from "./dtos/Client.dto";
-interface ClientTableProps {
-  handleEditClick: (client: CreateClientDto) => void;
-  navigate: (path: string) => void;
+import { ROUTE_CLIENTS_DETAILS } from "@routes/Constants";
+import { KeyIcon, PencilIcon, ActionDeleteIcon } from "@svg";
+import { NavigateFunction } from "react-router";
+
+interface DataListingProps {
+  handleEditClick: (row: any) => void;
+  handleResetPasswordClick: (row: any) => void;
+  handleDeleteClick: (row: any) => void;
+  navigate: NavigateFunction;
+  userRole: string;
 }
 
-export const DataListing = ({ handleEditClick,navigate }: ClientTableProps) => {
+export const DataListing = ({
+  handleEditClick,
+  handleResetPasswordClick,
+  handleDeleteClick,
+  navigate,
+  userRole
+}: DataListingProps) => {
+  const handleRowClick = (row: any) => {
+    navigate(`${ROUTE_CLIENTS_DETAILS}/${row.id}`);
+  };
+
   return [
     {
-      name: "Client Name",
-      selector: (row: ClientDataProps) => (
-        <div className="flex gap-2 items-center">
-          <img 
-            src={row?.profilePicture || ProfileImage} 
-            alt={`${row.firstName} ${row.lastName}`} 
-            className="rounded-full w-[30px] h-[30px]"
-          />
-          <span>{row?.firstName}</span>
-          <span>{row?.lastName}</span>
+      name: "#",
+      cell: (row: any, index: number) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer text-center"
+        >
+          {index + 1}
         </div>
       ),
-      sortable: true,
+      width: "60px",
+    },
+    {
+      name: "Name",
+      selector: (row: any) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          {row.profilePicture ? (
+            <img
+              src={row.profilePicture}
+              alt="Profile"
+              className="w-8 h-8 rounded-full mr-2 object-cover"
+            />
+          ) : null}
+          <span>{`${row.firstName} ${row.lastName}`}</span>
+        </div>
+      ),
     },
     {
       name: "Email",
-      minWidth: "300px",
-      grow: 0,
-      selector: (row: ClientDataProps) => row.email, 
-      sortable: true,
+      selector: (row: any) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer"
+        >
+          {row.email}
+        </div>
+      ),
     },
     {
-      name: "Phone Number",
-      selector: (row: ClientDataProps) => row.phoneNumber,
-      sortable: true,
-    },
-    {
-      name: "Date of Birth",
-      selector: (row: ClientDataProps) => row.dob,
-      sortable: true,
+      name: "Phone",
+      selector: (row: any) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer"
+        >
+          {row.phoneNumber}
+        </div>
+      ),
     },
     {
       name: "Gender",
-      selector: (row: ClientDataProps) => row?.gender,
-      sortable: true,
-    },
-    // Note: Exposing passwords in a table is a significant security risk
-    // {
-    //   name: "Password",
-    //   selector: (row: CreateClientDto) => row?.password,
-    //   sortable: true,
-    // },
-    // {
-    //   name: "Confirm Password",
-    //   selector: (row: CreateClientDto) => row?.confirmPassword,
-    //   sortable: true,
-    // },
-    {
-      name: "Profile Picture",
-      selector: (row: ClientDataProps) => row?.profilePicture,
-      sortable: true,
-    },
-
-    {
-      name: "Actions",
-      cell: (row: CreateClientDto) => (
-        <div className="flex gap-2">
-          <button 
-            onClick={() => handleEditClick(row)}
-            className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600"
-          >
-            Edit
-          </button>
-          {/* Add other action buttons as needed */}
+      selector: (row: any) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer"
+        >
+          {row.gender ? row.gender.charAt(0).toUpperCase() + row.gender.slice(1) : "N/A"}
         </div>
       ),
-      ignoreRowClick: true,
-      allowOverflow: true,
-      button: true,
     },
-    
+    {
+      name: "Date of Birth",
+      selector: (row: any) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer"
+        >
+          {row.dob ? new Date(row.dob).toLocaleDateString() : "N/A"}
+        </div>
+      ),
+    },
+    {
+      name: "Actions",
+      cell: (row: any) => (
+        <div className="flex gap-2 items-center">
+          {userRole === "CLINICAL" && (
+            <>
+              <div
+                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleEditClick(row);
+                }}
+                title="Edit Client"
+              >
+                <PencilIcon />
+              </div>
+              <div
+                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleResetPasswordClick(row);
+                }}
+                title="Reset Password"
+              >
+                <KeyIcon />
+              </div>
+              <div
+                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleDeleteClick(row);
+                }}
+                title="Delete Client"
+              >
+                <ActionDeleteIcon />
+              </div>
+            </>
+          )}
+        </div>
+      ),
+      width: "180px",
+      right: true,
+    },
   ];
 };

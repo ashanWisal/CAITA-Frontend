@@ -37,6 +37,7 @@ import {
   ROUTE_VACATION_MODE,
   ROUTE_WHY_CAITA,
 } from "./Constants";
+import ClientProfile from "@components/Clients/ClientProfile";
 
 export const AppRoutes = () => {
   return (
@@ -158,6 +159,14 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <Profile />
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path={`${ROUTE_CLIENTS_DETAILS}/:id`}
+          element={
+            <DashboardLayout>
+              <ClientProfile />
             </DashboardLayout>
           }
         />
