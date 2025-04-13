@@ -14,6 +14,7 @@ import {
   ROUTE_LOGIN,
   ROUTE_PROFILE,
   ROUTE_CLIENTS_DETAILS,
+  ROUTE_PRACTITIONERS_DETAILS,
 } from "@routes/Constants";
 
 interface HeaderProps {
@@ -41,6 +42,12 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
     if (userRole === "CLIENT") {
       if (userId) {
         navigate(`${ROUTE_CLIENTS_DETAILS}/${userId}`);
+      } else {
+        toast.error("User ID not found.");
+      }
+    } else if (userRole === "PRACTITIONER") {
+      if (userId) {
+        navigate(`${ROUTE_PRACTITIONERS_DETAILS}/${userId}`);
       } else {
         toast.error("User ID not found.");
       }
@@ -74,7 +81,11 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             >
-              <img src={ProfileImage} alt="Profile" />
+              <img 
+                src={user?.profilePicture || ProfileImage} 
+                alt="Profile" 
+                className="w-8 h-8 rounded-full object-cover"
+              />
               <p className="text-[#6a6c6ee1]">{userName}</p>
             </div>
 

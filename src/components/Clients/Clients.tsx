@@ -64,10 +64,10 @@ const Clients = () => {
         // Transform the data to match your expected format
         const formattedClients = mapBackendToClientProps(response.data.items);
         setClients(formattedClients);
-        
+
         // FIX: Use response.data.total instead of totalItems
         setTotalRows(response.data.total || 0);
-        
+
         console.log('Total rows:', response.data.total);
         console.log('Current page:', page);
         console.log('Total pages:', response.data.totalPages);
@@ -85,11 +85,11 @@ const Clients = () => {
     return backendData.map(client => {
       // Here we're explicitly casting the gender to the expected type
       const typedGender = client.gender as "male" | "female" | "other";
-      
+
       // Convert isActive to boolean
       let isActive: boolean = true;
       if (client.isActive !== undefined) {
-        isActive = typeof client.isActive === 'string' 
+        isActive = typeof client.isActive === 'string'
           ? client.isActive.toLowerCase() === 'true'
           : Boolean(client.isActive);
       }
@@ -219,7 +219,7 @@ const Clients = () => {
             )}
           </div>
         </div>
-        
+
         {/* DataTable component with integrated TypeScript fixes */}
         <BaseDataTable
           customStyles={{

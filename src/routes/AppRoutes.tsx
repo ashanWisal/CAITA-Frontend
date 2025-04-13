@@ -4,9 +4,10 @@ import BaseLayout from "@layouts/BaseLayout";
 import DashboardLayout from "@layouts/DashboardLayout";
 
 import { Clients } from "@components/Clients";
+import ClientProfile from "@components/Clients/ClientProfile";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
 import { Dashboard } from "@components/Dashboard";
-import { Practitioner } from "@components/Practitioner";
+
 import { CaitaChat } from "@components/caita-chat";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
@@ -31,13 +32,15 @@ import {
   ROUTE_LOGIN,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_PRACTITIONER,
+  ROUTE_PRACTITIONERS_DETAILS,
   ROUTE_PRICING,
   ROUTE_PROFILE,
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
   ROUTE_WHY_CAITA,
 } from "./Constants";
-import ClientProfile from "@components/Clients/ClientProfile";
+import Practitioners from "@components/Practitioner/Practitioner";
+import PractitionerProfile from "@components/Practitioner/PractitionerProfile";
 
 export const AppRoutes = () => {
   return (
@@ -122,6 +125,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
           path={ROUTE_CLIENTS}
           element={
@@ -130,6 +134,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
           path={ROUTE_CLIENTS_DETAILS}
           element={
@@ -138,14 +143,16 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
           path={ROUTE_PRACTITIONER}
           element={
             <DashboardLayout>
-              <Practitioner />
+              <Practitioners />
             </DashboardLayout>
           }
         />
+
         <Route
           path={ROUTE_NOTIFICATION_SETTING}
           element={
@@ -154,6 +161,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
           path={ROUTE_PROFILE}
           element={
@@ -162,6 +170,7 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
           path={`${ROUTE_CLIENTS_DETAILS}/:id`}
           element={
@@ -170,6 +179,16 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
+        <Route
+          path={`${ROUTE_PRACTITIONERS_DETAILS}/:id`}
+          element={
+            <DashboardLayout>
+              <PractitionerProfile />
+            </DashboardLayout>
+          }
+        />
+
         <Route
           path={ROUTE_CAITA_CHAT}
           element={
