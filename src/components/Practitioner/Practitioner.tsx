@@ -8,6 +8,7 @@ import { BaseDataTable } from "@components/BaseDataTable";
 import { PractitionerDummyData } from "@data/data";
 import { PractitionerModel } from "@components/Modals/PractitionerModel";
 import { DataListing } from "./DataListing";
+import { PractitionerDto } from "@dto/Practitioner.dto";
 
 
 const Practitioner = () => {
@@ -85,8 +86,9 @@ const Practitioner = () => {
         isOpen={isAddNewClientModelOpen}
         onClose={BaseAssignModel}
         heading={""}
-        text={""}
-      />
+        text={""} onSubmit={function (values: PractitionerDto): void {
+          throw new Error("Function not implemented.");
+        } }      />
     </div>
   );
 };
