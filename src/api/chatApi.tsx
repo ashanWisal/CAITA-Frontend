@@ -27,6 +27,7 @@ export interface MessageResponse {
 }
 
 export interface PaginatedResponse<T> {
+  totalPages: number;
   items: T[];
   meta: {
     totalItems: number;

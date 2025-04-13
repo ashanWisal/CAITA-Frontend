@@ -1,9 +1,14 @@
-import { Header } from "@components/Header";
 import { useState, useEffect, useRef } from "react";
-import { ArrowUpicon, FileupLoadIcon, LockIcon, PlusIcon,EditIcon } from "@svg";
-import ChatApi from "@api/chatApi";
 import { useSelector } from "react-redux";
-// import { ArrowUpicon, FileupLoadIcon } from "@svg";
+import { Header } from "@components/Header";
+import {
+  ArrowUpicon,
+  FileupLoadIcon,
+  LockIcon,
+  PlusIcon,
+  // EditIcon,
+} from "@svg";
+import ChatApi from "@api/chatApi";
 
 interface Chat {
   _id: string;
@@ -19,9 +24,9 @@ interface Message {
   text: string;
   sender: "user" | "bot";
   timestamp: Date;
-  isTyping?: boolean; 
-  fullText?: string; 
-  isWaiting?: boolean; 
+  isTyping?: boolean;
+  fullText?: string;
+  isWaiting?: boolean;
 }
 
 interface ChatGroup {
@@ -52,166 +57,156 @@ const LoadingSpinner = () => (
 );
 
 const ChatUI = () => {
-  const [activeChat, setActiveChat] = useState<string | null>(null);
-  const [message, setMessage] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
-  const [chats, setChats] = useState<Chat[]>([]);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [messageLoading, setMessageLoading] = useState<boolean>(false);
-  const [page, setPage] = useState<number>(1);
-  const [hasMore, setHasMore] = useState<boolean>(true);
-  const [showEditNameInput, setShowEditNameInput] = useState<boolean>(false);
-  const [newChatName, setNewChatName] = useState<string>("");
-  const [messageCount, setMessageCount] = useState<number>(0);
+  const [currentChat, setCurrentChat] = useState<string | null>(null);
+  const [messageInput, setMessageInput] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [chatList, setChatList] = useState<Chat[]>([]);
+  const [messageHistory, setMessageHistory] = useState<Message[]>([]);
+  const [isMessagesLoading, setIsMessagesLoading] = useState<boolean>(false);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [hasMoreMessages, setHasMoreMessages] = useState<boolean>(true);
+  const [showNameEditor, setShowNameEditor] = useState<boolean>(false);
+  const [updatedChatName, setUpdatedChatName] = useState<string>("");
+  const [totalMessages, setTotalMessages] = useState<number>(0);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const chatApi = new ChatApi();
-  const user = useSelector((state: UserState) => state.user_store?.user_info);
-
+  const chatApiInstance = new ChatApi();
+  const userData = useSelector(
+    (state: UserState) => state.user_store?.user_info
+  );
 
   useEffect(() => {
+    const typingMsg = messageHistory.find(
+      (msg) => msg.isTyping && msg.fullText
+    );
 
-    const typingMessage = messages.find((msg) => msg.isTyping && msg.fullText);
-
-    if (
-      typingMessage &&
-      typingMessage.text.length < typingMessage.fullText!.length
-    ) {
-  
+    if (typingMsg && typingMsg.text.length < typingMsg.fullText!.length) {
       const timer = setTimeout(() => {
-        setMessages(
-          messages.map((msg) =>
-            msg === typingMessage
+        setMessageHistory(
+          messageHistory.map((msg) =>
+            msg === typingMsg
               ? {
                   ...msg,
-                  text: typingMessage.fullText!.substring(
+                  text: typingMsg.fullText!.substring(
                     0,
-                    typingMessage.text.length + 3
+                    typingMsg.text.length + 3
                   ),
                 }
               : msg
           )
         );
         scrollToBottom();
-      }, 5); 
+      }, 5);
 
       return () => clearTimeout(timer);
     } else if (
-      typingMessage &&
-      typingMessage.text.length === typingMessage.fullText!.length
+      typingMsg &&
+      typingMsg.text.length === typingMsg.fullText!.length
     ) {
-     
-      setMessages(
-        messages.map((msg) =>
-          msg === typingMessage ? { ...msg, isTyping: false } : msg
+      setMessageHistory(
+        messageHistory.map((msg) =>
+          msg === typingMsg ? { ...msg, isTyping: false } : msg
         )
       );
     }
-  }, [messages]);
+  }, [messageHistory]);
 
+  const organizeChatsByDate = (chats: Chat[]): ChatGroup[] => {
+    const groupedChats: ChatGroup[] = [];
+    const dateGroups: { [key: string]: Chat[] } = {};
 
-  const groupChatsByDate = (chatList: Chat[]): ChatGroup[] => {
-    const grouped: ChatGroup[] = [];
-    const dateMap: { [key: string]: Chat[] } = {};
-
-  
-    chatList.forEach((chat) => {
-      const date = new Date(chat.lastActivityAt || chat.createdAt);
-      const dateString = date.toLocaleDateString("en-US", {
+    chats.forEach((chat) => {
+      const dateObj = new Date(chat.lastActivityAt || chat.createdAt);
+      const formattedDate = dateObj.toLocaleDateString("en-US", {
         day: "numeric",
         month: "long",
         year: "numeric",
       });
 
-      if (!dateMap[dateString]) {
-        dateMap[dateString] = [];
+      if (!dateGroups[formattedDate]) {
+        dateGroups[formattedDate] = [];
       }
-      dateMap[dateString].push(chat);
+      dateGroups[formattedDate].push(chat);
     });
 
-  
-    Object.keys(dateMap)
+    Object.keys(dateGroups)
       .sort((a, b) => new Date(b).getTime() - new Date(a).getTime())
       .forEach((date) => {
-        grouped.push({
+        groupedChats.push({
           date,
-          messages: dateMap[date].map((chat) => ({
+          messages: dateGroups[date].map((chat) => ({
             id: chat._id,
             title: chat.name,
-            highlighted: chat._id === activeChat,
+            highlighted: chat._id === currentChat,
           })),
         });
       });
 
-    return grouped;
+    return groupedChats;
   };
 
-  
-  const loadChats = async (): Promise<void> => {
+  const fetchChats = async (): Promise<void> => {
     try {
-      setLoading(true);
-      const response = await chatApi.getChats();
+      setIsLoading(true);
+      const response = await chatApiInstance.getChats();
       if (response?.data?.items) {
         const sortedChats = response.data.items.sort(
           (a: Chat, b: Chat) =>
             new Date(b.lastActivityAt).getTime() -
             new Date(a.lastActivityAt).getTime()
         );
-        setChats(sortedChats);
+        setChatList(sortedChats);
       }
     } catch (error) {
-      console.error("Error loading chats:", error);
+      console.error("Error fetching chats:", error);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
- 
-  const loadMessages = async (
+  const fetchMessages = async (
     chatId: string,
-    resetPage = false
+    resetPagination = false
   ): Promise<void> => {
     try {
-      
       if (chatId.startsWith("temp-")) {
         return;
       }
 
-      setMessageLoading(true);
-      const currentPage = resetPage ? 1 : page;
-      const response = await chatApi.getChatMessages(chatId, currentPage);
+      setIsMessagesLoading(true);
+      const pageToLoad = resetPagination ? 1 : currentPage;
+      const response = await chatApiInstance.getChatMessages(
+        chatId,
+        pageToLoad
+      );
 
       if (response?.success && response.data) {
-        
-        const items = response.data.items || [];
-        const totalPages =
+        const messages = response.data.items || [];
+        const pages =
           response.data.totalPages || response.data.meta?.totalPages || 1;
-        const total = response.data.total || 0;
-        if (resetPage) {
-          setMessageCount(total);
+        const count = response.data.total || 0;
+        if (resetPagination) {
+          setTotalMessages(count);
         }
 
-        const newMessages = items
+        const formattedMessages = messages
           .map((msg: { content: string; role: string; createdAt: string }) => ({
             text: msg.content,
             sender: msg.role === "user" ? "user" : "bot",
             timestamp: new Date(msg.createdAt),
           }))
-          .reverse(); 
+          .reverse();
 
-        const filteredMessages = newMessages.filter(
-          (msg: Message, index: number, array: Message[]) => {
-           
+        const filteredMsgs = formattedMessages.filter(
+          (msg: Message, idx: number, arr: Message[]) => {
             if (
-              index === 0 &&
+              idx === 0 &&
               msg.text === "Hello, I'd like to start a new conversation."
             ) {
-              
               return false;
             }
-            
             if (
-              index === 1 &&
-              array[0]?.text === "Hello, I'd like to start a new conversation."
+              idx === 1 &&
+              arr[0]?.text === "Hello, I'd like to start a new conversation."
             ) {
               return false;
             }
@@ -219,76 +214,70 @@ const ChatUI = () => {
           }
         );
 
-        if (resetPage) {
-          setMessages(filteredMessages);
-          setPage(1);
+        if (resetPagination) {
+          setMessageHistory(filteredMsgs);
+          setCurrentPage(1);
         } else {
-          setMessages((prev) => [...filteredMessages, ...prev]);
+          setMessageHistory((prev) => [...filteredMsgs, ...prev]);
         }
 
-        setHasMore(currentPage < totalPages);
+        setHasMoreMessages(pageToLoad < pages);
       } else {
-        
-        if (resetPage) {
-          setMessages([]);
+        if (resetPagination) {
+          setMessageHistory([]);
         }
-        setHasMore(false);
+        setHasMoreMessages(false);
       }
     } catch (error) {
-      console.error("Error loading messages:", error);
-      
-      if (resetPage) {
-        setMessages([]);
+      console.error("Error fetching messages:", error);
+      if (resetPagination) {
+        setMessageHistory([]);
       }
-      setHasMore(false);
+      setHasMoreMessages(false);
     } finally {
-      setMessageLoading(false);
+      setIsMessagesLoading(false);
     }
   };
 
-  
-  const createNewChat = async (customName?: string): Promise<void> => {
+  const handleNewChat = async (customName?: string): Promise<void> => {
     try {
-     
-      const tempChatId = `temp-${Date.now()}`;
-      const newChat: Chat = {
-        _id: tempChatId,
-        name: customName || "New conversation",
-        description: "Starting a new conversation...",
-        lastActivityAt: new Date().toISOString(),
-        createdAt: new Date().toISOString(),
-        messageCount: 0,
-      };
-  
-      setChats((prev) => [newChat, ...prev]);
-      setActiveChat(tempChatId);
-      setMessages([]);
- 
-      const initialMessage = "Hello, I'd like to start a new conversation.";
-      const response = await chatApi.createChat({
-        initialMessage,
+      const tempId = `temp-${Date.now()}`;
+      // const newChatData: Chat = {
+      //   _id: tempId,
+      //   name: customName || "New conversation",
+      //   description: "Starting a new conversation...",
+      //   lastActivityAt: new Date().toISOString(),
+      //   createdAt: new Date().toISOString(),
+      //   messageCount: 0,
+      // };
+
+      // setChatList((prev) => [newChatData, ...prev]);
+      setCurrentChat(tempId);
+      setMessageHistory([]);
+
+      const firstMessage = "Hello, I'd like to start a new conversation.";
+      const response = await chatApiInstance.createChat({
+        initialMessage: firstMessage,
         name: customName,
       });
- 
+
       if (response?.data?.chat) {
-        const chatData = response.data.chat;
-        setActiveChat(chatData._id); 
- 
-        await loadChatsOnce(); 
- 
-        setChats((prev) =>
+        const chatInfo = response.data.chat;
+        setCurrentChat(chatInfo._id);
+
+        await loadInitialChats();
+
+        setChatList((prev) =>
           prev.map((chat) =>
-            chat._id === tempChatId
-              ? { ...chat, _id: chatData._id, name: chatData.name } 
+            chat._id === tempId
+              ? { ...chat, _id: chatInfo._id, name: chatInfo.name }
               : chat
           )
         );
- 
       }
     } catch (error) {
-      console.error("Error creating new chat:", error);
-     
-      setMessages((prev) => [
+      console.error("Error creating chat:", error);
+      setMessageHistory((prev) => [
         ...prev,
         {
           text: "Sorry, there was an error creating a new chat. Please try again.",
@@ -297,59 +286,51 @@ const ChatUI = () => {
         },
       ]);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
- 
-  const sendMessage = async (): Promise<void> => {
-    if (!message.trim() || !activeChat) return;
+  const postMessage = async (): Promise<void> => {
+    if (!messageInput.trim() || !currentChat) return;
 
-    const userMessageText = message.trim();
-    setMessage(""); 
+    const userMsg = messageInput.trim();
+    setMessageInput("");
 
     try {
- 
       const userMessage: Message = {
-        text: userMessageText,
+        text: userMsg,
         sender: "user",
         timestamp: new Date(),
       };
-      setMessages((prev) => [...prev, userMessage]);
+      setMessageHistory((prev) => [...prev, userMessage]);
 
-
-      const waitingIndicator: Message = {
+      const waitingMsg: Message = {
         text: "Waiting for response...",
         sender: "bot",
         timestamp: new Date(),
         isWaiting: true,
       };
-      setMessages((prev) => [...prev, waitingIndicator]);
+      setMessageHistory((prev) => [...prev, waitingMsg]);
 
       scrollToBottom();
 
-      
-      if (activeChat.startsWith("temp-")) {
-      
+      if (currentChat.startsWith("temp-")) {
         setTimeout(() => {
-            
-          setMessages((prev) => prev.filter((m) => !m.isWaiting));
+          setMessageHistory((prev) => prev.filter((m) => !m.isWaiting));
 
-            
-          const botResponse =
+          const botReply =
             "I'm here to help! What would you like to discuss today?";
-          const botMessage: Message = {
+          const botMsg: Message = {
             text: "",
-            fullText: botResponse,
+            fullText: botReply,
             sender: "bot",
             timestamp: new Date(),
             isTyping: true,
           };
-          setMessages((prev) => [...prev, botMessage]);
+          setMessageHistory((prev) => [...prev, botMsg]);
 
-            
-          if (messages.length >= 3) {
-            generateChatName();
+          if (messageHistory.length >= 3) {
+            createChatTitle();
           }
 
           scrollToBottom();
@@ -357,244 +338,217 @@ const ChatUI = () => {
         return;
       }
 
-  
-      const response = await chatApi.sendMessage({
-        chatId: activeChat,
-        content: userMessageText,
+      const response = await chatApiInstance.sendMessage({
+        chatId: currentChat,
+        content: userMsg,
       });
 
-    
-      setMessages((prev) => prev.filter((m) => !m.isWaiting));
+      setMessageHistory((prev) => prev.filter((m) => !m.isWaiting));
 
       if (response?.data?.assistantMessage) {
-      
-        const responseText = response.data.assistantMessage.content;
-        const botMessage: Message = {
+        const reply = response.data.assistantMessage.content;
+        const botMsg: Message = {
           text: "",
-          fullText: responseText,
+          fullText: reply,
           sender: "bot",
           timestamp: new Date(response.data.assistantMessage.createdAt),
           isTyping: true,
         };
-        setMessages((prev) => [...prev, botMessage]);
+        setMessageHistory((prev) => [...prev, botMsg]);
 
-        setMessageCount((prev) => prev + 2);  
+        setTotalMessages((prev) => prev + 2);
 
-        if (messageCount === 0 || messageCount === 2) {
-          generateChatName();
+        if (totalMessages === 0 || totalMessages === 2) {
+          createChatTitle();
         }
       } else {
-          
-        const errorMessage: Message = {
+        const errorMsg: Message = {
           text: "Sorry, I couldn't process your message. Please try again.",
           sender: "bot",
           timestamp: new Date(),
         };
-        setMessages((prev) => [...prev, errorMessage]);
+        setMessageHistory((prev) => [...prev, errorMsg]);
       }
     } catch (error) {
       console.error("Error sending message:", error);
-        
-      setMessages((prev) => prev.filter((m) => !m.isWaiting));
-      
-      const errorMessage: Message = {
+      setMessageHistory((prev) => prev.filter((m) => !m.isWaiting));
+      const errorMsg: Message = {
         text: "Sorry, I couldn't send your message. Please check your connection and try again.",
         sender: "bot",
         timestamp: new Date(),
       };
-      setMessages((prev) => [...prev, errorMessage]);
+      setMessageHistory((prev) => [...prev, errorMsg]);
     } finally {
       scrollToBottom();
     }
   };
 
-  const generateChatName = async (): Promise<void> => {
-      
-    if (!activeChat || activeChat.startsWith("temp-")) return;
+  const createChatTitle = async (): Promise<void> => {
+    if (!currentChat || currentChat.startsWith("temp-")) return;
 
     try {
-        
-      const conversationText = messages
-        .slice(0, 4)  
+      const conversation = messageHistory
+        .slice(0, 4)
         .map((msg) => msg.text)
         .join(" ");
 
-        
-      const response = await chatApi.generateChatTitle(
-        activeChat,
-        conversationText
+      const response = await chatApiInstance.generateChatTitle(
+        currentChat,
+        conversation
       );
 
       if (response?.success && response.data) {
-        
-        setChats((prevChats) =>
-          prevChats.map((chat) =>
-            chat._id === activeChat
+        setChatList((prev) =>
+          prev.map((chat) =>
+            chat._id === currentChat
               ? { ...chat, name: response.data.name }
               : chat
           )
         );
       }
     } catch (error) {
-      console.error("Error generating chat name:", error);
+      console.error("Error generating title:", error);
     }
   };
 
-  const handleChatSelect = (chatId: string): void => {
-    if (chatId !== activeChat) {
-      setActiveChat(chatId);
+  const selectChat = (chatId: string): void => {
+    if (chatId !== currentChat) {
+      setCurrentChat(chatId);
 
-        
       if (chatId.startsWith("temp-")) {
         return;
       }
 
-        
-      loadMessages(chatId, true);
+      fetchMessages(chatId, true);
     }
   };
 
-
-  const handleSaveChatName = async (): Promise<void> => {
-    if (!activeChat || !newChatName.trim()) {
-      setShowEditNameInput(false);
+  const saveChatName = async (): Promise<void> => {
+    if (!currentChat || !updatedChatName.trim()) {
+      setShowNameEditor(false);
       return;
     }
 
     try {
-      
-      if (activeChat.startsWith("temp-")) {
-        setChats((prevChats) =>
-          prevChats.map((chat) =>
-            chat._id === activeChat ? { ...chat, name: newChatName } : chat
+      if (currentChat.startsWith("temp-")) {
+        setChatList((prev) =>
+          prev.map((chat) =>
+            chat._id === currentChat ? { ...chat, name: updatedChatName } : chat
           )
         );
       } else {
-          
-        const response = await chatApi.updateChat(activeChat, newChatName);
+        const response = await chatApiInstance.updateChat(
+          currentChat,
+          updatedChatName
+        );
 
         if (response?.success) {
-          setChats((prevChats) =>
-            prevChats.map((chat) =>
-              chat._id === activeChat ? { ...chat, name: newChatName } : chat
+          setChatList((prev) =>
+            prev.map((chat) =>
+              chat._id === currentChat
+                ? { ...chat, name: updatedChatName }
+                : chat
             )
           );
         }
       }
     } catch (error) {
-      console.error("Error updating chat name:", error);
+      console.error("Error updating name:", error);
     } finally {
-      setShowEditNameInput(false);
-      setNewChatName("");
+      setShowNameEditor(false);
+      setUpdatedChatName("");
     }
   };
 
-  const loadMoreMessages = (): void => {
-    if (activeChat && hasMore && !messageLoading) {
-      setPage((prev) => prev + 1);
-      loadMessages(activeChat);
+  const loadPreviousMessages = (): void => {
+    if (currentChat && hasMoreMessages && !isMessagesLoading) {
+      setCurrentPage((prev) => prev + 1);
+      fetchMessages(currentChat);
     }
   };
 
-    const scrollToBottom = (): void => {
+  const scrollToBottom = (): void => {
     setTimeout(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 50); // Faster scroll
+    }, 50);
   };
- 
-    
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>): void => {
+
+  const handleEnterKey = (e: React.KeyboardEvent<HTMLInputElement>): void => {
     if (e.key === "Enter") {
-      sendMessage();
+      postMessage();
     }
   };
- 
-  
-  const handleNameKeyPress = (
+
+  const handleNameEditKey = (
     e: React.KeyboardEvent<HTMLInputElement>
   ): void => {
     if (e.key === "Enter") {
-      handleSaveChatName();
+      saveChatName();
     } else if (e.key === "Escape") {
-      setShowEditNameInput(false);
-      setNewChatName("");
+      setShowNameEditor(false);
+      setUpdatedChatName("");
     }
   };
 
-  const startEditingChatName = (): void => {
-    const currentChat = chats.find((chat) => chat._id === activeChat);
-    if (currentChat) {
-      setNewChatName(currentChat.name);
-      setShowEditNameInput(true);
-    }
-  };
-
+  // const editChatName = (): void => {
+  //   const chat = chatList.find((c) => c._id === currentChat);
+  //   if (chat) {
+  //     setUpdatedChatName(chat.name);
+  //     setShowNameEditor(true);
+  //   }
+  // };
 
   useEffect(() => {
-      
-    if (activeChat?.startsWith("temp-") && messages.length >= 3) {
-    
-      const conversationContent = messages
+    if (currentChat?.startsWith("temp-") && messageHistory.length >= 3) {
+      const content = messageHistory
         .map((msg) => msg.text)
         .join(" ")
         .substring(0, 100);
 
-    
-      const suggestedNames = [
-        "Discussing " +
-          conversationContent.split(" ").slice(0, 3).join(" ") +
-          "...",
-        conversationContent.split(" ").slice(0, 5).join(" ") + "...",
-        "Conversation about " + conversationContent.split(" ")[0] + "...",
+      const names = [
+        "Discussing " + content.split(" ").slice(0, 3).join(" ") + "...",
+        content.split(" ").slice(0, 5).join(" ") + "...",
+        "Conversation about " + content.split(" ")[0] + "...",
       ];
 
-      // Pick a name randomly from the suggestions
-      const newName =
-        suggestedNames[Math.floor(Math.random() * suggestedNames.length)];
+      const newName = names[Math.floor(Math.random() * names.length)];
 
-      // Update the temporary chat with a better name
-      setChats((prevChats) =>
-        prevChats.map((chat) =>
-          chat._id === activeChat ? { ...chat, name: newName } : chat
+      setChatList((prev) =>
+        prev.map((chat) =>
+          chat._id === currentChat ? { ...chat, name: newName } : chat
         )
       );
     }
-  }, [activeChat, messages]);
+  }, [currentChat, messageHistory]);
 
-  // Initial load
   useEffect(() => {
-    if (user?.tokens?.access?.token) {
-      loadChats();
+    if (userData?.tokens?.access?.token) {
+      fetchChats();
     }
-  }, [user]);
+  }, [userData]);
 
+  const [initialLoadComplete, setInitialLoadComplete] = useState(false);
 
-  const [initialLoadDone, setInitialLoadDone] = useState(false);
-
-
-  const loadChatsOnce = async (): Promise<void> => {
-    if (!initialLoadDone) {
-      await loadChats();
-      setInitialLoadDone(true);
+  const loadInitialChats = async (): Promise<void> => {
+    if (!initialLoadComplete) {
+      await fetchChats();
+      setInitialLoadComplete(true);
     }
   };
 
-
   useEffect(() => {
-    if (messages.length > 0) {
+    if (messageHistory.length > 0) {
       scrollToBottom();
     }
-  }, [messages]);
+  }, [messageHistory]);
 
-
-  const formatMessageTime = (date: Date): string => {
+  const formatTime = (date: Date): string => {
     return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   };
 
+  const organizedChats = organizeChatsByDate(chatList);
 
-  const groupedChats = groupChatsByDate(chats);
-
-  const WaveLoadingDots = () => (
+  const LoadingDots = () => (
     <div className="flex space-x-2 justify-center items-center h-6">
       <div
         className="w-2 h-2 bg-[#3C2998] rounded-full animate-[wave_1s_ease-in-out_infinite]"
@@ -618,12 +572,11 @@ const ChatUI = () => {
       </div>
 
       <div className="flex flex-col lg:flex-row h-[calc(100vh-72px)]">
-
         <div className="w-full lg:w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">Chats</h2>
             <button
-              onClick={() => createNewChat()}
+              onClick={() => handleNewChat()}
               className="p-2 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full transition-colors"
               title="New Chat"
             >
@@ -631,27 +584,27 @@ const ChatUI = () => {
             </button>
           </div>
 
-          {loading ? (
+          {isLoading ? (
             <LoadingSpinner />
-          ) : groupedChats.length === 0 ? (
+          ) : organizedChats.length === 0 ? (
             <div className="text-center text-gray-500 my-8">
               No chats yet. Start a new conversation!
             </div>
           ) : (
-            groupedChats.map((section, index) => (
-              <div key={index} className="mb-4">
+            organizedChats.map((group, idx) => (
+              <div key={idx} className="mb-4">
                 <h3 className="text-[14px] text-[#111827] font-medium mb-3">
-                  {section?.date}
+                  {group?.date}
                 </h3>
-                {section?.messages?.map((chat: { id: string; title: string; highlighted: boolean }, idx: number) => (
+                {group?.messages?.map((chat, i) => (
                   <div
-                    key={idx}
+                    key={i}
                     className={`p-2 rounded-lg cursor-pointer truncate ${
-                      chat.id === activeChat
+                      chat.id === currentChat
                         ? "bg-[linear-gradient(124deg,rgba(106,13,173,0.1)_0%,rgba(178,34,34,0.1)_100%)] text-[#B22222]"
                         : "hover:bg-gray-100"
                     }`}
-                    onClick={() => handleChatSelect(chat.id)}
+                    onClick={() => selectChat(chat.id)}
                   >
                     {chat?.title}
                   </div>
@@ -672,101 +625,107 @@ const ChatUI = () => {
             </p>
           </div>
 
-
-          {activeChat && (
+          {currentChat && (
             <div className="px-6 my-2">
-              {showEditNameInput ? (
+              {showNameEditor ? (
                 <div className="flex items-center">
                   <input
                     type="text"
-                    value={newChatName}
-                    onChange={(e) => setNewChatName(e.target.value)}
-                    onKeyDown={handleNameKeyPress}
+                    value={updatedChatName}
+                    onChange={(e) => setUpdatedChatName(e.target.value)}
+                    onKeyDown={handleNameEditKey}
                     className="flex-1 p-2 border border-[#3C2998] rounded-lg focus:outline-none"
                     autoFocus
                   />
                   <button
-                    onClick={handleSaveChatName}
+                    onClick={saveChatName}
                     className="ml-2 px-3 py-2 bg-[#3C2998] text-white rounded-lg"
                   >
                     Save
                   </button>
                   <button
-                    onClick={() => setShowEditNameInput(false)}
+                    onClick={() => setShowNameEditor(false)}
                     className="ml-2 px-3 py-2 bg-gray-200 text-gray-700 rounded-lg"
                   >
                     Cancel
                   </button>
                 </div>
-              ) : (
+              ) 
+              : (
                 <div className="flex items-center">
                   <h2 className="text-xl font-medium text-[#3C2998]">
-                    {chats.find((c) => c._id === activeChat)?.name || "Chat"}
+                    {/* {chatList.find((c) => c._id === currentChat)?.name ||
+                      "Chat"} */}
                   </h2>
-                  <button
-                    onClick={startEditingChatName}
+                  {/* <button
+                    onClick={editChatName}
                     className="ml-2 p-1 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full"
                     title="Edit chat name"
                   >
                     <EditIcon />
-                  </button>
+                  </button> */}
                 </div>
-              )}
+              )
+              }
             </div>
           )}
 
           <div className="px-4 flex-1 overflow-y-auto">
             <div className="bg-white mt-2 px-4 sm:px-8 lg:px-16 rounded-xl h-[calc(100vh-248px)] flex flex-col">
-              {activeChat ? (
+              {currentChat ? (
                 <div className="flex-1 overflow-y-auto py-4">
-                  {messageLoading && page === 1 ? (
+                  {isMessagesLoading && currentPage === 1 ? (
                     <LoadingSpinner />
                   ) : (
                     <>
-                      {hasMore && (
+                      {hasMoreMessages && (
                         <div className="text-center my-2">
                           <button
-                            onClick={loadMoreMessages}
+                            onClick={loadPreviousMessages}
                             className="text-[#3C2998] text-sm hover:underline"
-                            disabled={messageLoading}
+                            disabled={isMessagesLoading}
                           >
-                            {messageLoading
+                            {isMessagesLoading
                               ? "Loading..."
                               : "Load earlier messages"}
                           </button>
                         </div>
                       )}
 
-                      {messages.length === 0 ? (
+                      {messageHistory.length === 0 ? (
                         <div className="text-center text-gray-500 my-8">
                           No messages yet. Start the conversation!
                         </div>
                       ) : (
-                        messages.map((message, index) => (
+                        messageHistory.map((msg, idx) => (
                           <div
-                            key={index}
+                            key={idx}
                             className={`flex ${
-                              message?.sender === "user"
+                              msg?.sender === "user"
                                 ? "justify-end"
                                 : "justify-start"
                             } mb-4`}
                           >
-                            <div className="flex flex-col">
+                            <div className="flex flex-col max-w-[80%]">
                               <div
-                                className={`text-[#141B34] font-normal text-[12px] md:text-[16px] rounded-xl p-6 ${
-                                  message?.sender === "user"
-                                    ? "bg-[#3C29980A] self-end max-w-[80%]"
-                                    : "bg-[#FFFCFC] self-start max-w-[80%]"
-                                }`}
+                                className={`text-[#141B34] font-normal text-[12px] md:text-[16px] rounded-xl p-4 ${
+                                  msg?.sender === "user"
+                                    ? "bg-[#3C29980A]"
+                                    : "bg-[#FFFCFC]"
+                                } whitespace-normal break-words`}
+                                style={{
+                                  wordSpacing: "0.1em",
+                                  lineHeight: "1.5",
+                                }}
                               >
-                                {message.isWaiting ? (
+                                {msg.isWaiting ? (
                                   <div className="flex items-center">
-                                    <WaveLoadingDots />
+                                    <LoadingDots />
                                   </div>
                                 ) : (
                                   <>
-                                    {message.text}
-                                    {message.isTyping && (
+                                    {msg.text}
+                                    {msg.isTyping && (
                                       <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
                                     )}
                                   </>
@@ -775,13 +734,12 @@ const ChatUI = () => {
 
                               <div
                                 className={`text-gray-400 text-xs mt-1 ${
-                                  message?.sender === "user"
-                                    ? "text-right self-end"
-                                    : "text-left self-start"
+                                  msg?.sender === "user"
+                                    ? "text-right"
+                                    : "text-left"
                                 }`}
                               >
-                                {message.timestamp &&
-                                  formatMessageTime(message.timestamp)}
+                                {msg.timestamp && formatTime(msg.timestamp)}
                               </div>
                             </div>
                           </div>
@@ -798,11 +756,11 @@ const ChatUI = () => {
                     <p className="mb-6">
                       Start a new conversation or select an existing chat from
                       the sidebar
-                    </p>
+                    </p>   
                     <button
-                      onClick={() => createNewChat()}
+                      onClick={() => handleNewChat()} 
                       className="px-6 py-3 bg-[#3C2998] text-white rounded-lg hover:bg-opacity-90 transition-all"
-                    >
+                    > 
                       <span className="flex items-center justify-center">
                         <PlusIcon />
                         <span className="ml-2">Start New Chat</span>
@@ -812,8 +770,7 @@ const ChatUI = () => {
                 </div>
               )}
 
-            
-              {activeChat && (
+              {currentChat && (
                 <>
                   <div className="p-3 flex items-center mt-4 mb-2">
                     <div className="relative flex-1">
@@ -821,10 +778,10 @@ const ChatUI = () => {
                         type="text"
                         placeholder="Message..."
                         className="w-full p-2 pl-12 pr-12 rounded-full h-[64px] shadow-lg focus:outline-none"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        onKeyPress={handleKeyPress}
-                        disabled={messageLoading && page === 1}
+                        value={messageInput}
+                        onChange={(e) => setMessageInput(e.target.value)}
+                        onKeyPress={handleEnterKey}
+                        disabled={isMessagesLoading && currentPage === 1}
                       />
                       <label className="absolute left-4 top-1/2 transform -translate-y-1/2 cursor-pointer">
                         <FileupLoadIcon />
@@ -832,15 +789,15 @@ const ChatUI = () => {
                       </label>
                       <span
                         className={`absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer ${
-                          !message.trim() ? "opacity-50" : ""
+                          !messageInput.trim() ? "opacity-50" : ""
                         }`}
-                        onClick={sendMessage}
+                        onClick={postMessage}
                       >
                         <ArrowUpicon />
                       </span>
                     </div>
                   </div>
-                        
+
                   <p className="text-center text-[14px] text-[#475569] my-2 pb-4">
                     Bot can make mistakes{" "}
                     <a href="#" className="text-[#3C2998]">
