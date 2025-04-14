@@ -1,12 +1,12 @@
-import { Route, Routes } from "react-router-dom";
-import BaseLayout from "@layouts/BaseLayout";
-import DashboardLayout from "@layouts/DashboardLayout";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
+import { Clinicians } from "@components/Clinicians";
 import { Dashboard } from "@components/Dashboard";
 import { CaitaChat } from "@components/caita-chat";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
 import { VactionMode } from "@components/vactionMode";
+import BaseLayout from "@layouts/BaseLayout";
+import DashboardLayout from "@layouts/DashboardLayout";
 import { About } from "@pages/About";
 import ContactUs from "@pages/Contact_Us/ContactUs";
 import Features from "@pages/Features/Features";
@@ -15,11 +15,17 @@ import Login from "@pages/Login/Login";
 import { Pricing } from "@pages/Pricing";
 import { SignUp } from "@pages/SignUp";
 import WhyCaita from "@pages/Why-caita/WhyCaita";
+import Clients from "@pages/clients/Clients";
+import ClientProfile from "@pages/clients/components/ClientProfile";
+import Practitioners from "@pages/practitioners/Practitioner";
+import PractitionerProfile from "@pages/practitioners/components/PractitionerProfile";
+import { Route, Routes } from "react-router-dom";
 import {
   ROUTE_ABOUT,
   ROUTE_CAITA_CHAT,
   ROUTE_CLIENTS,
   ROUTE_CLIENTS_DETAILS,
+  ROUTE_CLINICIANS,
   ROUTE_CONTACT_US,
   ROUTE_DASHBOARD,
   ROUTE_FEATURES,
@@ -34,10 +40,6 @@ import {
   ROUTE_VACATION_MODE,
   ROUTE_WHY_CAITA,
 } from "./Constants";
-import Practitioners from "@pages/practitioners/Practitioner";
-import PractitionerProfile from "@pages/practitioners/components/PractitionerProfile";
-import Clients from "@pages/clients/Clients";
-import ClientProfile from "@pages/clients/components/ClientProfile";
 
 export const AppRoutes = () => {
   return (
@@ -200,6 +202,14 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <VactionMode />
+            </DashboardLayout>
+          }
+        />
+           <Route
+          path={ROUTE_CLINICIANS}
+          element={
+            <DashboardLayout>
+              <Clinicians />
             </DashboardLayout>
           }
         />
