@@ -1,7 +1,7 @@
 import ProfileImage from "@assets/Images/ProfileImage.png";
 import { Header } from "@components/Header";
-import { PractitionerModel } from "@components/Modals/PractitionerModel";
-import PractitionerChangePasswordModal from "@components/Modals/PractitionerChangePasswordModal/PractitionerChangePasswordModal";
+// import { PractitionerModel } from "@components/Modals/PractitionerModel";
+// import PractitionerChangePasswordModal from "@components/Modals/PractitionerChangePasswordModal/PractitionerChangePasswordModal";
 import { RootState } from "@redux/store";
 import { PencilIcon } from "@svg";
 import { useEffect, useState } from "react";
@@ -10,6 +10,9 @@ import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import ResetPractitionerPasswordModal from "@components/Modals/ResetPractitionerPasswordModal/ResetPractitionerPasswordModal";
+// import { PractitionerApi } from "@api/practitonerApi";
+import PractitionerChangePasswordModal from "../PractitionerChangePasswordModal/PractitionerChangePasswordModal";
+import { PractitionerModel } from "../PractitionerModel";
 import { PractitionerApi } from "@api/practitonerApi";
 
 const PractitionerProfile = () => {

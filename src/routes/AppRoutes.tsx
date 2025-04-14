@@ -39,8 +39,8 @@ import {
   ROUTE_VACATION_MODE,
   ROUTE_WHY_CAITA,
 } from "./Constants";
-import Practitioners from "@components/Practitioner/Practitioner";
-import PractitionerProfile from "@components/Practitioner/PractitionerProfile";
+import Practitioners from "@pages/practitioners/Practitioner";
+import PractitionerProfile from "@pages/practitioners/components/PractitionerProfile";
 
 export const AppRoutes = () => {
   return (
