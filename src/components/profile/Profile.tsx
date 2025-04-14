@@ -5,7 +5,8 @@ import { Header } from "@components/Header";
 import { useEffect, useState } from "react";
 import ClinicianModal from "./ClinicianModal";
 import LicenseDetailsModal from "./LicenseDetailsModal";
-import ChangePasswordModal from "./ChangePasswordModal";
+import { ChangePasswordModal } from "@pages/clients/modals/ChangePasswordModal";
+// import ChangePasswordModal from "./ChangePasswordModal";
 
 const ClinicianInfo = () => {
   const [clinicianInformation, setClinicianInformation] = useState(0);
