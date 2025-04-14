@@ -3,7 +3,6 @@ import { Clinicians } from "@components/Clinicians";
 import { CaitaChat } from "@components/caita-chat";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
-import { VactionMode } from "@components/vactionMode";
 import BaseLayout from "@layouts/BaseLayout";
 import DashboardLayout from "@layouts/DashboardLayout";
 import { About } from "@pages/About";
@@ -40,6 +39,7 @@ import {
   ROUTE_VACATION_MODE,
   ROUTE_WHY_CAITA,
 } from "./Constants";
+import { VactionMode } from "@pages/vactionMode";
 
 export const AppRoutes = () => {
   return (

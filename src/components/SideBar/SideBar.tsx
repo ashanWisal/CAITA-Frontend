@@ -104,7 +104,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         link: ROUTE_NOTIFICATION_SETTING,
         icon: NotificationSettingsIcon,   
     }] : []),
-    ...(userRole !== "CLIENT" ? [{  
+    ...(userRole === "ADMIN" ? [{  
       id: "clinical",
       label: "Clinicians",
       link: ROUTE_CLINICIANS,
