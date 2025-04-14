@@ -249,10 +249,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter First Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.firstName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.firstName && formik.errors.firstName ? formik.errors.firstName : undefined}
+              formik={formik}
+              // value={formik.values.firstName}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.firstName && formik.errors.firstName ? formik.errors.firstName : undefined}
               required
             />
 
@@ -263,10 +264,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter Last Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.lastName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.lastName && formik.errors.lastName ? formik.errors.lastName : undefined}
+              formik={formik}
+              // value={formik.values.lastName}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.lastName && formik.errors.lastName ? formik.errors.lastName : undefined}
               required
             />
 
@@ -277,10 +279,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter Practice Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.practice_name}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.practice_name && formik.errors.practice_name ? formik.errors.practice_name : undefined}
+              formik={formik}
+              // value={formik.values.practice_name}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.practice_name && formik.errors.practice_name ? formik.errors.practice_name : undefined}
               required
             />
 
@@ -291,10 +294,11 @@ const PractitionerModel = ({
               type="email"
               placeholder="Enter Email"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.email && formik.errors.email ? formik.errors.email : undefined}
+              formik={formik}
+              // value={formik.values.email}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.email && formik.errors.email ? formik.errors.email : undefined}
               disabled={edit}
               required
             />
@@ -306,10 +310,11 @@ const PractitionerModel = ({
               type="tel"
               placeholder="Enter Phone Number"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.phoneNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.phoneNumber && formik.errors.phoneNumber ? formik.errors.phoneNumber : undefined}
+              formik={formik}
+              // value={formik.values.phoneNumber}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.phoneNumber && formik.errors.phoneNumber ? formik.errors.phoneNumber : undefined}
               required
             />
 
@@ -319,9 +324,10 @@ const PractitionerModel = ({
               name="dob"
               type="date"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.dob}
-              onChange={formik.handleChange}
-              error={formik.touched.dob && formik.errors.dob ? formik.errors.dob : undefined}
+              formik={formik}
+              // value={formik.values.dob}
+              // onChange={formik.handleChange}
+              // error={formik.touched.dob && formik.errors.dob ? formik.errors.dob : undefined}
               required
             />
 
@@ -329,9 +335,10 @@ const PractitionerModel = ({
               name="gender"
               className="block w-full p-2 rounded-md border-gray-300"
               labelText="Gender"
-              value={formik.values.gender}
-              onChange={formik.handleChange}
-              error={formik.touched.gender && formik.errors.gender ? formik.errors.gender : undefined}
+              formik={formik}
+              // value={formik.values.gender}
+              // onChange={formik.handleChange}
+              // error={formik.touched.gender && formik.errors.gender ? formik.errors.gender : undefined}
               options={[
                 { value: "", label: "Select Gender" },
                 { value: "male", label: "Male" },
@@ -348,10 +355,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter Practice Address"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.practice_street_address}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.practice_street_address && formik.errors.practice_street_address ? formik.errors.practice_street_address : undefined}
+              formik={formik}
+              // value={formik.values.practice_street_address}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.practice_street_address && formik.errors.practice_street_address ? formik.errors.practice_street_address : undefined}
               required
             />
 
@@ -362,10 +370,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter City"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.city}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.city && formik.errors.city ? formik.errors.city : undefined}
+              formik={formik}
+              // value={formik.values.city}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.city && formik.errors.city ? formik.errors.city : undefined}
               required
             />
 
@@ -376,10 +385,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter State"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.state}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.state && formik.errors.state ? formik.errors.state : undefined}
+              formik={formik}
+              // value={formik.values.state}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.state && formik.errors.state ? formik.errors.state : undefined}
               required
             />
 
@@ -390,10 +400,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter Zip Code"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.zip_code}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.zip_code && formik.errors.zip_code ? formik.errors.zip_code : undefined}
+              formik={formik}
+              // value={formik.values.zip_code}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.zip_code && formik.errors.zip_code ? formik.errors.zip_code : undefined}
               required
             />
 
@@ -404,10 +415,11 @@ const PractitionerModel = ({
               type="text"
               placeholder="Enter License Number"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.license_number}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.license_number && formik.errors.license_number ? formik.errors.license_number : undefined}
+              formik={formik}
+              // value={formik.values.license_number}
+              // onChange={formik.handleChange}
+              // onBlur={formik.handleBlur}
+              // error={formik.touched.license_number && formik.errors.license_number ? formik.errors.license_number : undefined}
               required
             />
 
@@ -415,9 +427,10 @@ const PractitionerModel = ({
               name="license_type"
               className="block w-full p-2 rounded-md border-gray-300"
               labelText="License Type"
-              value={formik.values.license_type}
-              onChange={formik.handleChange}
-              error={formik.touched.license_type && formik.errors.license_type ? formik.errors.license_type : undefined}
+              formik={formik}
+              // value={formik.values.license_type}
+              // onChange={formik.handleChange}
+              // error={formik.touched.license_type && formik.errors.license_type ? formik.errors.license_type : undefined}
               options={[
                 { value: "", label: "Select License Type" },
                 { value: "MD", label: "Medical Doctor (MD)" },
@@ -442,10 +455,11 @@ const PractitionerModel = ({
                   type="password"
                   placeholder="Enter Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.password}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={formik.touched.password && formik.errors.password ? formik.errors.password : undefined}
+                  formik={formik}
+                  // value={formik.values.password}
+                  // onChange={formik.handleChange}
+                  // onBlur={formik.handleBlur}
+                  // error={formik.touched.password && formik.errors.password ? formik.errors.password : undefined}
                   required
                 />
 
@@ -456,14 +470,15 @@ const PractitionerModel = ({
                   type="password"
                   placeholder="Confirm Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.confirmPassword}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.confirmPassword && formik.errors.confirmPassword
-                      ? formik.errors.confirmPassword
-                      : undefined
-                  }
+                  formik={formik}
+                  // value={formik.values.confirmPassword}
+                  // onChange={formik.handleChange}
+                  // onBlur={formik.handleBlur}
+                  // error={
+                  //   formik.touched.confirmPassword && formik.errors.confirmPassword
+                  //     ? formik.errors.confirmPassword
+                  //     : undefined
+                  // }
                   required
                 />
               </>

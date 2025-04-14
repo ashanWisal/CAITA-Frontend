@@ -54,7 +54,7 @@ export const AddNewClientModel = ({
       profilePicture: null,
       isActive: true,
     },
-    validationSchema: ClientValidationSchema,
+    validationSchema: ClientValidationSchema,    
     onSubmit: async (values) => {
       try {
         setIsSubmitting(true);
@@ -171,6 +171,10 @@ export const AddNewClientModel = ({
       reader.readAsDataURL(file);
     }
   };
+  useEffect(() => {
+    console.log("Form errors:", formik.errors);
+    console.log("Touched fields:", formik.touched);
+  }, [formik.errors, formik.touched]);
 
   if (!isOpen) return null;
 
@@ -272,14 +276,7 @@ export const AddNewClientModel = ({
               type="text"
               placeholder="Enter First Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.firstName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.firstName && formik.errors.firstName
-                  ? formik.errors.firstName
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
@@ -290,14 +287,7 @@ export const AddNewClientModel = ({
               type="text"
               placeholder="Enter Last Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.lastName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.lastName && formik.errors.lastName
-                  ? formik.errors.lastName
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
@@ -308,14 +298,8 @@ export const AddNewClientModel = ({
               type="email"
               placeholder="Enter Email"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.email && formik.errors.email
-                  ? formik.errors.email
-                  : undefined
-              }
+              formik={formik}
+
               disabled={edit}
               required
             />
@@ -327,14 +311,7 @@ export const AddNewClientModel = ({
               type="tel"
               placeholder="Enter Phone Number"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.phoneNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.phoneNumber && formik.errors.phoneNumber
-                  ? formik.errors.phoneNumber
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
@@ -344,13 +321,7 @@ export const AddNewClientModel = ({
               name="dob"
               type="date"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.dob}
-              onChange={formik.handleChange}
-              error={
-                formik.touched.dob && formik.errors.dob
-                  ? formik.errors.dob
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
@@ -358,13 +329,8 @@ export const AddNewClientModel = ({
               name="gender"
               className="block w-full p-2 rounded-md border-gray-300"
               labelText="Gender"
-              value={formik.values.gender}
-              onChange={formik.handleChange}
-              error={
-                formik.touched.gender && formik.errors.gender
-                  ? formik.errors.gender
-                  : undefined
-              }
+              formik={formik}
+              // onBlur={formik.handleBlur}
               options={[
                 { value: "", label: "Select Gender" },
                 { value: "male", label: "Male" },
@@ -383,8 +349,7 @@ export const AddNewClientModel = ({
                   type="password"
                   placeholder="Enter Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.password}
-                  onChange={formik.handleChange}
+                  formik={formik}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.password && formik.errors.password
@@ -401,9 +366,10 @@ export const AddNewClientModel = ({
                   type="password"
                   placeholder="Confirm Password"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   value={formik.values.confirmPassword}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
+                  // onChange={formik.handleChange}
+                  // onBlur={formik.handleBlur}
                   error={
                     formik.touched.confirmPassword &&
                     formik.errors.confirmPassword
@@ -429,7 +395,7 @@ export const AddNewClientModel = ({
                 : "Add Client"}
             </Button>
             <Button
-              type="button"
+              type="submit"
               className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
               onClick={onClose}
             >

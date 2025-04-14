@@ -1,6 +1,5 @@
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
 import { Clinicians } from "@components/Clinicians";
-import { Dashboard } from "@components/Dashboard";
 import { CaitaChat } from "@components/caita-chat";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
@@ -9,6 +8,7 @@ import BaseLayout from "@layouts/BaseLayout";
 import DashboardLayout from "@layouts/DashboardLayout";
 import { About } from "@pages/About";
 import ContactUs from "@pages/Contact_Us/ContactUs";
+import { Dashboard } from "@pages/Dashboard";
 import Features from "@pages/Features/Features";
 import Home from "@pages/Home/Home";
 import Login from "@pages/Login/Login";
