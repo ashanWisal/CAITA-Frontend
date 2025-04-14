@@ -10,7 +10,7 @@ import { CreatePractitionerDto } from "@dto/Practitioner.dto";
 import { RootState } from "@redux/store";
 import { FilterIcon, PractitionerWhiteIcon } from "@svg";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { DataListing } from "./DataListing";
@@ -51,6 +51,8 @@ const Practitioners = () => {
   const [selectedPractitioner, setSelectedPractitioner] = useState<CreatePractitionerDto | null>(null);
   const [editMode, setEditMode] = useState(false);
   const [selectedPractitionersForDelete, setSelectedPractitionersForDelete] = useState<string[]>([]);
+
+  const dispatch = useDispatch();
 
   // Get current user data from Redux store
   const currentUser = useSelector((state: RootState) => state.user_store?.user_info);

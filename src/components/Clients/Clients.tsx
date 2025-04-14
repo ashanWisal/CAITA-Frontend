@@ -213,6 +213,7 @@ const Clients = () => {
                 Icon={<ClientWhiteIcon />}
                 className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
                 onClick={toggleAddClientModal}
+                type="submit"
               >
                 Add New Client
               </Button>

@@ -1,6 +1,9 @@
 import { ClientApi } from "@api/clientApi";
 import FileApi from "@api/fileApi";
-import { ClientValidationSchema, CreateClientDto } from "@components/Clients/dtos/Client.dto";
+import {
+  ClientValidationSchema,
+  CreateClientDto,
+} from "@components/Clients/dtos/Client.dto";
 import { Button, Input, Select } from "@components/common";
 import { update } from "@redux/slices/userSlice";
 import { RootState } from "@redux/store";
@@ -10,7 +13,6 @@ import { useEffect, useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
-
 
 interface AddNewClientModelProps {
   isOpen: boolean;
@@ -37,8 +39,9 @@ const AddNewClientModel = ({
   const fileApi = new FileApi();
   const dispatch = useDispatch();
 
-
-  const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
+  const currentUser = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const userRole = currentUser?.role;
 
   const formik = useFormik<CreateClientDto>({
@@ -54,7 +57,7 @@ const AddNewClientModel = ({
       profilePicture: null,
       isActive: true,
     },
-    validationSchema: ClientValidationSchema,
+    validationSchema: ClientValidationSchema,    
     onSubmit: async (values) => {
       try {
         setIsSubmitting(true);
@@ -62,17 +65,27 @@ const AddNewClientModel = ({
 
         let profilePictureUrl = values.profilePicture;
 
-        if (values.profilePicture && typeof values.profilePicture !== "string") {
+        if (
+          values.profilePicture &&
+          typeof values.profilePicture !== "string"
+        ) {
           const formData = new FormData();
           formData.append("file", values.profilePicture);
           const result = await fileApi.UploadFile(formData);
           profilePictureUrl = result.url || result.location;
 
-          if (edit && clientData?.profilePicture && typeof clientData.profilePicture === "string") {
+          if (
+            edit &&
+            clientData?.profilePicture &&
+            typeof clientData.profilePicture === "string"
+          ) {
             try {
               await fileApi.DeleteFile(clientData.profilePicture);
             } catch (error) {
-              console.error("Failed to delete previous profile picture:", error);
+              console.error(
+                "Failed to delete previous profile picture:",
+                error
+              );
             }
           }
         }
@@ -112,8 +125,8 @@ const AddNewClientModel = ({
           (Array.isArray(error.response?.data?.errors)
             ? error.response?.data?.errors.join(", ")
             : edit
-              ? "Failed to update client"
-              : "Failed to create client");
+            ? "Failed to update client"
+            : "Failed to create client");
 
         setServerError(errorMessage);
         toast.error(errorMessage);
@@ -138,7 +151,10 @@ const AddNewClientModel = ({
         isActive: clientData.isActive ?? true,
       });
 
-      if (clientData.profilePicture && typeof clientData.profilePicture === "string") {
+      if (
+        clientData.profilePicture &&
+        typeof clientData.profilePicture === "string"
+      ) {
         setImagePreview(clientData.profilePicture);
       }
     } else {
@@ -158,17 +174,30 @@ const AddNewClientModel = ({
       reader.readAsDataURL(file);
     }
   };
+  useEffect(() => {
+    console.log("Form errors:", formik.errors);
+    console.log("Touched fields:", formik.touched);
+  }, [formik.errors, formik.touched]);
 
   if (!isOpen) return null;
 
   if (userRole !== "CLINICAL" && userRole !== "CLIENT") {
     return (
-      <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50" onClick={onClose}>
-        <div className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full" onClick={(e) => e?.stopPropagation()}>
+      <div
+        className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+        onClick={onClose}
+      >
+        <div
+          className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full"
+          onClick={(e) => e?.stopPropagation()}
+        >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
             <h2 className="font-semibold !text-lg">Access Denied</h2>
             <span className="cursor-pointer" onClick={onClose}>
-              <FaTimes className="cursor-pointer text-gray-400 hover:text-gray-500" size={18} />
+              <FaTimes
+                className="cursor-pointer text-gray-400 hover:text-gray-500"
+                size={18}
+              />
             </span>
           </div>
           <div className="text-center py-6">
@@ -189,18 +218,31 @@ const AddNewClientModel = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50" onClick={onClose}>
+    <div
+      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+      onClick={onClose}
+    >
       <form onSubmit={formik.handleSubmit}>
-        <div className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full" onClick={(e) => e?.stopPropagation()}>
+        <div
+          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
+          onClick={(e) => e?.stopPropagation()}
+        >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">{edit ? "Edit Client" : "Add New Client"}</h2>
+            <h2 className="font-semibold !text-lg">
+              {edit ? "Edit Client" : "Add New Client"}
+            </h2>
             <span className="cursor-pointer" onClick={onClose}>
-              <FaTimes className="cursor-pointer text-gray-400 hover:text-gray-500" size={18} />
+              <FaTimes
+                className="cursor-pointer text-gray-400 hover:text-gray-500"
+                size={18}
+              />
             </span>
           </div>
 
           {serverError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">{serverError}</div>
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+              {serverError}
+            </div>
           )}
 
           <div className="flex flex-col items-center mt-5">
@@ -237,10 +279,7 @@ const AddNewClientModel = ({
               type="text"
               placeholder="Enter First Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.firstName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.firstName && formik.errors.firstName ? formik.errors.firstName : undefined}
+              formik={formik}
               required
             />
 
@@ -251,10 +290,7 @@ const AddNewClientModel = ({
               type="text"
               placeholder="Enter Last Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.lastName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.lastName && formik.errors.lastName ? formik.errors.lastName : undefined}
+              formik={formik}
               required
             />
 
@@ -265,10 +301,8 @@ const AddNewClientModel = ({
               type="email"
               placeholder="Enter Email"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.email && formik.errors.email ? formik.errors.email : undefined}
+              formik={formik}
+
               disabled={edit}
               required
             />
@@ -280,10 +314,7 @@ const AddNewClientModel = ({
               type="tel"
               placeholder="Enter Phone Number"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.phoneNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.phoneNumber && formik.errors.phoneNumber ? formik.errors.phoneNumber : undefined}
+              formik={formik}
               required
             />
 
@@ -293,9 +324,7 @@ const AddNewClientModel = ({
               name="dob"
               type="date"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.dob}
-              onChange={formik.handleChange}
-              error={formik.touched.dob && formik.errors.dob ? formik.errors.dob : undefined}
+              formik={formik}
               required
             />
 
@@ -303,9 +332,8 @@ const AddNewClientModel = ({
               name="gender"
               className="block w-full p-2 rounded-md border-gray-300"
               labelText="Gender"
-              value={formik.values.gender}
-              onChange={formik.handleChange}
-              error={formik.touched.gender && formik.errors.gender ? formik.errors.gender : undefined}
+              formik={formik}
+              // onBlur={formik.handleBlur}
               options={[
                 { value: "", label: "Select Gender" },
                 { value: "male", label: "Male" },
@@ -324,10 +352,13 @@ const AddNewClientModel = ({
                   type="password"
                   placeholder="Enter Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.password}
-                  onChange={formik.handleChange}
+                  formik={formik}
                   onBlur={formik.handleBlur}
-                  error={formik.touched.password && formik.errors.password ? formik.errors.password : undefined}
+                  error={
+                    formik.touched.password && formik.errors.password
+                      ? formik.errors.password
+                      : undefined
+                  }
                   required
                 />
 
@@ -338,11 +369,13 @@ const AddNewClientModel = ({
                   type="password"
                   placeholder="Confirm Password"
                   className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
                   value={formik.values.confirmPassword}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
+                  // onChange={formik.handleChange}
+                  // onBlur={formik.handleBlur}
                   error={
-                    formik.touched.confirmPassword && formik.errors.confirmPassword
+                    formik.touched.confirmPassword &&
+                    formik.errors.confirmPassword
                       ? formik.errors.confirmPassword
                       : undefined
                   }
@@ -358,10 +391,14 @@ const AddNewClientModel = ({
               className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Processing..." : edit ? "Update Client" : "Add Client"}
+              {isSubmitting
+                ? "Processing..."
+                : edit
+                ? "Update Client"
+                : "Add Client"}
             </Button>
             <Button
-              type="button"
+              type="submit"
               className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
               onClick={onClose}
             >
