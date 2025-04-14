@@ -15,7 +15,7 @@ export const DataListing = ({
   handleResetPasswordClick,
   handleDeleteClick,
   navigate,
-  userRole
+  userRole,
 }: DataListingProps) => {
   const handleRowClick = (row: any) => {
     navigate(`${ROUTE_CLIENTS_DETAILS}/${row.id}`);
@@ -55,10 +55,7 @@ export const DataListing = ({
     {
       name: "Email",
       selector: (row: any) => (
-        <div
-          onClick={() => handleRowClick(row)}
-          className="cursor-pointer"
-        >
+        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
           {row.email}
         </div>
       ),
@@ -66,10 +63,7 @@ export const DataListing = ({
     {
       name: "Phone",
       selector: (row: any) => (
-        <div
-          onClick={() => handleRowClick(row)}
-          className="cursor-pointer"
-        >
+        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
           {row.phoneNumber}
         </div>
       ),
@@ -77,21 +71,17 @@ export const DataListing = ({
     {
       name: "Gender",
       selector: (row: any) => (
-        <div
-          onClick={() => handleRowClick(row)}
-          className="cursor-pointer"
-        >
-          {row.gender ? row.gender.charAt(0).toUpperCase() + row.gender.slice(1) : "N/A"}
+        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+          {row.gender
+            ? row.gender.charAt(0).toUpperCase() + row.gender.slice(1)
+            : "N/A"}
         </div>
       ),
     },
     {
       name: "Date of Birth",
       selector: (row: any) => (
-        <div
-          onClick={() => handleRowClick(row)}
-          className="cursor-pointer"
-        >
+        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
           {row.dob ? new Date(row.dob).toLocaleDateString() : "N/A"}
         </div>
       ),

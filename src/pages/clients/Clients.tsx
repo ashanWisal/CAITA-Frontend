@@ -1,19 +1,20 @@
-import { ClientApi } from "@api/clientApi";
+import { ClientApi } from "@pages/clients/api/clientApi";
 import { BaseDataTable } from "@components/BaseDataTable";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { Button } from "@components/common";
 import { Header } from "@components/Header/";
-import { AddNewClientModel } from "@components/Modals/AddNewClient";
 import { ConfirmModal } from "@components/Modals/ConfirmModal/ConfirmModal";
-import ResetClientPasswordModal from "@components/Modals/ResetClientPassword/ResetClientPasswordModal";
 import { RootState } from "@redux/store";
 import { ClientWhiteIcon, FilterIcon } from "@svg";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { DataListing } from "./DataListing";
-import { CreateClientDto } from "./dtos/Client.dto"; // Import from the correct path
+import { DataListing } from "./components/DataListing";
+import { CreateClientDto } from "./dtos/Client.dto"; 
+import { AddNewClientModel } from "./modals/AddClientModal";
+import ResetClientPasswordModal from "./modals/ResetClientPasswordModal";
+
 
 // Define the interface for backend client data
 interface BackendClientData {
