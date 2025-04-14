@@ -41,20 +41,28 @@ export const AddNewClientModel = ({
   );
   const userRole = currentUser?.role;
 
+  // Setup initial values based on edit mode
+  const initialValues: CreateClientDto = {
+    firstName: clientData?.firstName || "",
+    lastName: clientData?.lastName || "",
+    email: clientData?.email || "",
+    phoneNumber: clientData?.phoneNumber || "",
+    dob: clientData?.dob || "",
+    gender: clientData?.gender || "male",
+    password: "",
+    confirmPassword: "",
+    profilePicture: clientData?.profilePicture || null,
+    isActive: clientData?.isActive ?? true,
+  };
+
+  // If in edit mode, add the id to the initial values
+  if (edit && clientData && clientData.id) {
+    initialValues.id = clientData.id;
+  }
+
   const formik = useFormik<CreateClientDto>({
-    initialValues: clientData || {
-      firstName: "",
-      lastName: "",
-      email: "",
-      phoneNumber: "",
-      dob: "",
-      gender: "male",
-      password: "",
-      confirmPassword: "",
-      profilePicture: null,
-      isActive: true,
-    },
-    validationSchema: ClientValidationSchema,    
+    initialValues,
+    validationSchema: ClientValidationSchema,
     onSubmit: async (values) => {
       try {
         setIsSubmitting(true);
@@ -94,14 +102,14 @@ export const AddNewClientModel = ({
           isActive: values.isActive ?? true,
         };
 
-        if (edit && clientData) {
+        if (edit && clientData?.id) {
           const updatedClient = await clientApi.updateClient({
             _id: clientData.id,
             ...dataToSubmit,
           });
           toast.success("Client updated successfully!");
 
-          // ✅ If the logged-in user is CLIENT, update Redux state
+          // If the logged-in user is CLIENT, update Redux state
           if (userRole === "CLIENT") {
             dispatch(update(updatedClient));
           }
@@ -122,8 +130,8 @@ export const AddNewClientModel = ({
           (Array.isArray(error.response?.data?.errors)
             ? error.response?.data?.errors.join(", ")
             : edit
-            ? "Failed to update client"
-            : "Failed to create client");
+              ? "Failed to update client"
+              : "Failed to create client");
 
         setServerError(errorMessage);
         toast.error(errorMessage);
@@ -135,7 +143,9 @@ export const AddNewClientModel = ({
 
   useEffect(() => {
     if (edit && clientData) {
+      // Make sure to include the id in the form values for edit mode
       formik.setValues({
+        id: clientData.id,
         firstName: clientData.firstName || "",
         lastName: clientData.lastName || "",
         email: clientData.email || "",
@@ -155,7 +165,21 @@ export const AddNewClientModel = ({
         setImagePreview(clientData.profilePicture);
       }
     } else {
-      formik.resetForm();
+      // Clear id for new client mode
+      formik.resetForm({
+        values: {
+          firstName: "",
+          lastName: "",
+          email: "",
+          phoneNumber: "",
+          dob: "",
+          gender: "male",
+          password: "",
+          confirmPassword: "",
+          profilePicture: null,
+          isActive: true,
+        }
+      });
       setImagePreview(null);
     }
   }, [edit, clientData, isOpen]);
@@ -171,10 +195,13 @@ export const AddNewClientModel = ({
       reader.readAsDataURL(file);
     }
   };
+
   useEffect(() => {
     console.log("Form errors:", formik.errors);
     console.log("Touched fields:", formik.touched);
-  }, [formik.errors, formik.touched]);
+    console.log("Form values:", formik.values);
+    console.log("Edit mode:", edit);
+  }, [formik.errors, formik.touched, formik.values, edit]);
 
   if (!isOpen) return null;
 
@@ -299,7 +326,6 @@ export const AddNewClientModel = ({
               placeholder="Enter Email"
               className="block w-full p-2 rounded-md border-gray-300"
               formik={formik}
-
               disabled={edit}
               required
             />
@@ -330,7 +356,6 @@ export const AddNewClientModel = ({
               className="block w-full p-2 rounded-md border-gray-300"
               labelText="Gender"
               formik={formik}
-              // onBlur={formik.handleBlur}
               options={[
                 { value: "", label: "Select Gender" },
                 { value: "male", label: "Male" },
@@ -350,6 +375,8 @@ export const AddNewClientModel = ({
                   placeholder="Enter Password"
                   className="block w-full p-2 rounded-md border-gray-300"
                   formik={formik}
+                  value={formik.values.password}
+                  onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.password && formik.errors.password
@@ -368,11 +395,11 @@ export const AddNewClientModel = ({
                   className="block w-full p-2 rounded-md border-gray-300"
                   formik={formik}
                   value={formik.values.confirmPassword}
-                  // onChange={formik.handleChange}
-                  // onBlur={formik.handleBlur}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
                   error={
                     formik.touched.confirmPassword &&
-                    formik.errors.confirmPassword
+                      formik.errors.confirmPassword
                       ? formik.errors.confirmPassword
                       : undefined
                   }
@@ -391,11 +418,11 @@ export const AddNewClientModel = ({
               {isSubmitting
                 ? "Processing..."
                 : edit
-                ? "Update Client"
-                : "Add Client"}
+                  ? "Update Client"
+                  : "Add Client"}
             </Button>
             <Button
-              type="submit"
+              type="button"
               className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
               onClick={onClose}
             >
