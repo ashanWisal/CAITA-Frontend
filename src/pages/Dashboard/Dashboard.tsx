@@ -1,5 +1,5 @@
 //  import { CrisisAlertCard } from '@components/CrisisAlertCard';
-import { DashboardCard } from '@components/DasboardCard';
+import { DashboardCard } from '@pages/DasboardCard';
 import { Header } from '@components/Header';
 import { LineChart } from '@components/LineChart';
  

@@ -6,7 +6,7 @@ import DashboardLayout from "@layouts/DashboardLayout";
 import { Clients } from "@components/Clients";
 import ClientProfile from "@components/Clients/ClientProfile";
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
-import { Dashboard } from "@components/Dashboard";
+import { Dashboard } from "@pages/Dashboard";
 
 import { CaitaChat } from "@components/caita-chat";
 import NotificationsSettings from "@components/notification-setting/NotificationSetting";
