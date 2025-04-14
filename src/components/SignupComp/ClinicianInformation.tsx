@@ -16,7 +16,7 @@ import { useDispatch } from "react-redux";
 import { updateLoader } from "@redux/slices/loaderSlice";
 import { toast } from "react-toastify";
 import { useMutation } from "@tanstack/react-query";
- 
+
 const steps = [
   "Clinician Information",
   "License Verification",
@@ -28,13 +28,13 @@ const ClinicianInformation: React.FC = () => {
   const dispatch = useDispatch();
   const clinicalApi = new ClinicalApi();
 
-  const Clinical = async (values: ClinicianInformationDto) => {    
+  const Clinical = async (values: ClinicianInformationDto) => {
     try {
       dispatch(updateLoader(true));
       const res = await clinicalApi.CreateClinical(values);
-      dispatch(updateLoader(false));      
+      dispatch(updateLoader(false));
       return res;
-    } catch (error) {      
+    } catch (error) {
       dispatch(updateLoader(false));
       throw error;
     }
@@ -43,12 +43,11 @@ const ClinicianInformation: React.FC = () => {
   const { mutateAsync } = useMutation({
     mutationFn: Clinical,
     onSuccess: (res) => {
-       toast.success("Clinical created successfully!");
+      toast.success("Clinical created successfully!");
     },
     onError: (error) => {
-      toast.error("An error occurred while creating clinical data.");      
+      toast.error("An error occurred while creating clinical data.");
       dispatch(updateLoader(false));
-
     },
   });
 
@@ -66,7 +65,7 @@ const ClinicianInformation: React.FC = () => {
 
   const handleButtonClick = async () => {
     try {
-       if (currentStep === 0) {
+      if (currentStep === 0) {
         const fields = [
           "prefix",
           "full_name",
@@ -89,14 +88,11 @@ const ClinicianInformation: React.FC = () => {
         if (!hasErrors) {
           setCurrentStep((prevStep) => prevStep + 1);
         }
-      } 
-       else if (currentStep === 1) {
-
+      } else if (currentStep === 1) {
         const fields = [
           "license_number",
           "supervisor_name",
-          "supervisors_email_address"
-        
+          "supervisors_email_address",
         ];
 
         fields.forEach((field) => form.setFieldTouched(field, true));
@@ -106,15 +102,13 @@ const ClinicianInformation: React.FC = () => {
           (field) => errors[field as keyof ClinicianInformationDto]
         );
 
-       if (!errors.license_number) {
-           const values = form.values;
-           await mutateAsync(values); 
+        if (!errors.license_number) {
+          const values = form.values;
+          await mutateAsync(values);
 
-          setCurrentStep((prevStep) => prevStep + 1); 
-        } 
-        
-      } 
-       else if (currentStep === 2) {
+          setCurrentStep((prevStep) => prevStep + 1);
+        }
+      } else if (currentStep === 2) {
         const fields = ["supervisor_name", "emailAddress"];
         fields.forEach((field) => form.setFieldTouched(field, true));
 
@@ -124,8 +118,8 @@ const ClinicianInformation: React.FC = () => {
         );
 
         if (!hasErrors) {
-           const values = form.values;
-           await mutateAsync(values); 
+          const values = form.values;
+          await mutateAsync(values);
         }
       }
     } catch (error) {
@@ -134,7 +128,6 @@ const ClinicianInformation: React.FC = () => {
     }
   };
 
-  
   return (
     <div className="relative w-full">
       <div className="relative w-full h-[231px] flex justify-center items-center">
@@ -200,35 +193,34 @@ const ClinicianInformation: React.FC = () => {
           {currentStep === 1 && <StepTwo form={form} />}
 
           {currentStep === 2 && (
-  <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">
-    <div className="flex justify-center">
-      <Image
-        src={verification_icon}
-        alt="verification_icon"
-        className="w-[80px] sm:w-[100px] md:w-[120px]"
-      />
-    </div>
-    <p className="text-center font-bold text-lg sm:text-3xl md:text-4xl lg:text-[40px] text-transparent bg-clip-text bg-gradient-to-r from-[#6A0DAD] to-[#B22222]">
-      Verification in Progress
-    </p>
-    <p className="text-center text-sm sm:text-base md:text-lg lg:text-[18px] font-normal text-[#111827] px-4 sm:px-12 md:px-24 lg:px-48 xl:px-76">
-      Your verification process is currently underway. Our system is
-      reviewing your details to ensure a secure and seamless
-      experience with CAITA.
-    </p>
-  </div>
-)}
+            <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">
+              <div className="flex justify-center">
+                <Image
+                  src={verification_icon}
+                  alt="verification_icon"
+                  className="w-[80px] sm:w-[100px] md:w-[120px]"
+                />
+              </div>
+              <p className="text-center font-bold text-lg sm:text-3xl md:text-4xl lg:text-[40px] text-transparent bg-clip-text bg-gradient-to-r from-[#6A0DAD] to-[#B22222]">
+                Verification in Progress
+              </p>
+              <p className="text-center text-sm sm:text-base md:text-lg lg:text-[18px] font-normal text-[#111827] px-4 sm:px-12 md:px-24 lg:px-48 xl:px-76">
+                Your verification process is currently underway. Our system is
+                reviewing your details to ensure a secure and seamless
+                experience with CAITA.
+              </p>
+            </div>
+          )}
 
           <div className="mt-6 flex md:justify-end">
             {currentStep < steps.length - 1 ? (
-             <Button
-             className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
-             onClick={handleButtonClick} 
-             type="submit"
-           >
-            {currentStep === 0 ? "Next" : "Submit"} 
-           </Button>
-           
+              <Button
+                className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
+                onClick={handleButtonClick}
+                type="submit"
+              >
+                {currentStep === 0 ? "Next" : "Submit"}
+              </Button>
             ) : (
               ""
             )}

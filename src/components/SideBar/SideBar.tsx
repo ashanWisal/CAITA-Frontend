@@ -10,11 +10,13 @@ import {
   ROUTE_PRACTITIONER,
   ROUTE_PROFILE,
   ROUTE_CAITA_CHAT,
+  ROUTE_CLINICIANS,
 } from "../../routes/Constants";
 import {
   CaitaChat,
   // ClientInterventionsIcon,
   ClientsIcon,
+  ClinicainIcon,
   // CrisisAlertsIcon,
   DashBoardIcon,
   Logo,
@@ -101,8 +103,13 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         label: "Notification Setting",
         link: ROUTE_NOTIFICATION_SETTING,
         icon: NotificationSettingsIcon,   
-    }] : [])
- 
+    }] : []),
+    ...(userRole !== "CLIENT" ? [{  
+      id: "clinical",
+      label: "Clinicians",
+      link: ROUTE_CLINICIANS,
+      icon: ClinicainIcon,   
+  }] : [])
    
     // {
     //   id: "subscription-billing",

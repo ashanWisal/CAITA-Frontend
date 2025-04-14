@@ -34,7 +34,7 @@ const Login = () => {
   const { mutateAsync } = useMutation({
     mutationFn: LoginUser,
     onSuccess: (res: any) => {
-      toast.success("Login Successfull!");
+      toast.success("Login Successfully!");
       dispatch(login({ ...res }));
       navigate(ROUTE_DASHBOARD);
     },

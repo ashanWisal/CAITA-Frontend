@@ -25,6 +25,7 @@ import {
   ROUTE_CAITA_CHAT,
   ROUTE_CLIENTS,
   ROUTE_CLIENTS_DETAILS,
+  ROUTE_CLINICIANS,
   ROUTE_CONTACT_US,
   ROUTE_DASHBOARD,
   ROUTE_FEATURES,
@@ -41,6 +42,7 @@ import {
 } from "./Constants";
 import Practitioners from "@components/Practitioner/Practitioner";
 import PractitionerProfile from "@components/Practitioner/PractitionerProfile";
+import { Clinicians } from "@components/Clinicians";
 
 export const AppRoutes = () => {
   return (
@@ -203,6 +205,14 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <VactionMode />
+            </DashboardLayout>
+          }
+        />
+           <Route
+          path={ROUTE_CLINICIANS}
+          element={
+            <DashboardLayout>
+              <Clinicians />
             </DashboardLayout>
           }
         />
