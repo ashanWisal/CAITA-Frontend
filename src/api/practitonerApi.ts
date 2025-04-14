@@ -84,6 +84,20 @@ export class PractitionerApi extends BaseApi {
     const { data } = await this.post(`${this.baseUrl}/reset-password`, resetData);
     return data;
   }
+
+  // async getAllPractitioner(filters = {}, page = 1, pageSize = 10) {
+  //   const queryParams = new URLSearchParams({
+  //     ...filters,
+  //     page: page.toString(),
+  //     pageSize: pageSize.toString(),
+  //   });
+
+  //   const { data } = await this.get(`${this.baseUrl}?${queryParams}`);
+  //   return data;
+  // }
+
+
+
 }
 
 // Export as a singleton instance

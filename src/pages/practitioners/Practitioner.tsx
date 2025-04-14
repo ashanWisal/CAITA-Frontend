@@ -1,11 +1,13 @@
-import { PractitionerApi } from "@api/practitonerApi";
+// import { PractitionerApi } from "@api/practitonerApi";
+import {PractitionerApi} from "../../api/practitonerApi"
 import { BaseDataTable } from "@components/BaseDataTable";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { Button } from "@components/common";
 import { Header } from "@components/Header/";
 import { ConfirmModal } from "@components/Modals/ConfirmModal/ConfirmModal";
-import { PractitionerModel } from "@components/Modals/PractitionerModel";
+// import { PractitionerModel } from "@components/Modals/PractitionerModel";
 import ResetPractitionerPasswordModal from "@components/Modals/ResetPractitionerPasswordModal/ResetPractitionerPasswordModal";
+// import { DataListing } from "@components/Practitioner/DataListing";
 import { CreatePractitionerDto } from "@dto/Practitioner.dto";
 import { RootState } from "@redux/store";
 import { FilterIcon, PractitionerWhiteIcon } from "@svg";
@@ -13,7 +15,9 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { DataListing } from "./DataListing";
+import { DataListing } from "./components/DataListing";
+import { PractitionerModel } from "./PractitionerModel";
+// import { DataListing } from "../../";
 
 // Define the interface for backend practitioner data
 interface BackendPractitionerData {
@@ -56,6 +60,22 @@ const Practitioners = () => {
   const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
   const userRole = currentUser?.role;
 
+
+  // console.log("kkk", practitionerData);
+
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       const api = new PractitionerApi();
+  //       const data = await api.getAllPractitioner();
+  //       setPractitionerData(data);
+  //     } catch (error) {
+  //       console.log("error is ", error);
+  //     }
+  //   };
+
+  //   fetchData();
+  // }, []);
   const navigate = useNavigate();
   const practitionerApi = new PractitionerApi();
 
