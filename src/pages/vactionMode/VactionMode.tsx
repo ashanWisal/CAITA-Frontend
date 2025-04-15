@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import { toast } from "react-toastify";
-import { EditorContent, useEditor } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import { VacationModeApi, VacationModeSettings } from "./api/vacationModeApi";
 import VacationIcon from "./icons/vacationIcon";
 
@@ -16,20 +14,12 @@ export default function VacationModeToggle() {
   const [returnDate, setReturnDate] = useState(formatDate(addDays(new Date(), 7)));
   const [receiveNotifications, setReceiveNotifications] = useState(false);
   const [preSetMessage, setPreSetMessage] = useState(false);
-  const [editorContent, setEditorContent] = useState("");
+  const [messageContent, setMessageContent] = useState("");
   const vacationModeApi = new VacationModeApi();
 
   // Get current user data from Redux store
   const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
   const clinicalId = currentUser?.user?._id;
-
-  const editor = useEditor({
-    extensions: [StarterKit],
-    content: editorContent,
-    onUpdate: ({ editor }) => {
-      setEditorContent(editor.getHTML());
-    },
-  });
 
   useEffect(() => {
     if (clinicalId) {
@@ -52,9 +42,8 @@ export default function VacationModeToggle() {
         setReceiveNotifications(settings.receiveNotifications);
         setPreSetMessage(settings.preSetMessage);
 
-        if (settings.message && editor) {
-          editor.commands.setContent(settings.message);
-          setEditorContent(settings.message);
+        if (settings.message) {
+          setMessageContent(settings.message);
         }
       }
     } catch (error) {
@@ -97,7 +86,7 @@ export default function VacationModeToggle() {
         returnDate,
         receiveNotifications,
         preSetMessage,
-        message: editorContent
+        message: messageContent
       };
 
       const response = await vacationModeApi.updateVacationModeSettings(settings);
@@ -220,7 +209,13 @@ export default function VacationModeToggle() {
 
           {preSetMessage && (
             <div className="border rounded-md p-3 min-h-[150px] mb-6">
-              {editor && <EditorContent editor={editor} />}
+              <textarea
+                value={messageContent}
+                onChange={(e) => setMessageContent(e.target.value)}
+                className="w-full h-[150px] focus:outline-none resize-none"
+                placeholder="Enter your vacation message here..."
+                disabled={loading}
+              />
             </div>
           )}
 
