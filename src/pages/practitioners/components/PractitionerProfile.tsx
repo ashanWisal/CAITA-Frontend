@@ -11,9 +11,13 @@ import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import ResetPractitionerPasswordModal from "@components/Modals/ResetPractitionerPasswordModal/ResetPractitionerPasswordModal";
 // import { PractitionerApi } from "@api/practitonerApi";
-import PractitionerChangePasswordModal from "../PractitionerChangePasswordModal/PractitionerChangePasswordModal";
-import { PractitionerModel } from "../PractitionerModel";
-import { PractitionerApi } from "@api/practitonerApi";
+// import PractitionerChangePasswordModal from "../PractitionerChangePasswordModal/PractitionerChangePasswordModal";
+// import { PractitionerModel } from "../PractitionerModel";
+// import { PractitionerApi } from "@api/practitonerApi";
+// import  PractitionerModel  from "../modals/PractitionerModel";
+import PractitionerChangePasswordModal from "../modals/PractitionerChangePasswordModal";
+import { PractitionerModel } from "../modals";
+import { PractitionerApi } from "./practitonerApi";
 
 const PractitionerProfile = () => {
     const { id } = useParams<{ id: string }>();

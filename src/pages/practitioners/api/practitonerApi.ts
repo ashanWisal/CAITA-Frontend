@@ -1,5 +1,6 @@
+import BaseApi from "@api/baseApi";
 import { CreatePractitionerDto } from "@dto/Practitioner.dto";
-import BaseApi from "./baseApi";
+// import BaseApi from "./baseApi";
 
 export class PractitionerApi extends BaseApi {
   private baseUrl: string = "practitioners";

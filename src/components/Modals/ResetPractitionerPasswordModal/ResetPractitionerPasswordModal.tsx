@@ -4,7 +4,8 @@ import { FaTimes } from "react-icons/fa";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import * as Yup from 'yup';
-import { PractitionerApi } from "@api/practitonerApi";
+import { PractitionerApi } from "@pages/practitioners/api/practitonerApi";
+
 
 interface ResetPractitionerPasswordModalProps {
     isOpen: boolean;
