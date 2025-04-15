@@ -14,7 +14,7 @@ import { BsEye } from "react-icons/bs";
 import { LoginDto } from "@dto/Login.dto";
 import { Button } from "@components/common";
 import { useNavigate } from "react-router";
-import { ROUTE_DASHBOARD, ROUTE_HOME } from "@routes/Constants";
+import { ROUTE_CAITA_CHAT, ROUTE_DASHBOARD, ROUTE_HOME } from "@routes/Constants";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 
@@ -36,7 +36,13 @@ const Login = () => {
     onSuccess: (res: any) => {
       toast.success("Login Successfully!");
       dispatch(login({ ...res }));
-      navigate(ROUTE_DASHBOARD);
+    
+      const userRole = res?.role?.toUpperCase?.();      
+      if (userRole === "CLIENT") {
+        navigate(ROUTE_CAITA_CHAT);
+      } else {
+        navigate(ROUTE_DASHBOARD);
+      }
     },
     onError: (error) => {
       toast.error("Login failed");
