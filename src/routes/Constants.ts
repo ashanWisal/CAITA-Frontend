@@ -18,9 +18,9 @@ export const ROUTE_PRACTITIONERS_DETAILS = '/practitioners/:id';
 export const ROUTE_VACATION_MODE = '/vacationmode';
 export const ROUTE_NOTIFICATION_SETTING = '/notificationsetting';
 export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
-export const ROUTE_PROFILE='/profile'
-export const ROUTE_CAITA_CHAT="/caita-chat"
-export const ROUTE_CLINICIANS="/clinicians"
+export const ROUTE_PROFILE='/profile/:id';
+export const ROUTE_CAITA_CHAT="/caita-chat";
+export const ROUTE_CLINICIANS="/clinicians/:id";
 
 
 
