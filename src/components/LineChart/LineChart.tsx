@@ -1,6 +1,19 @@
- import ApexCharts from "react-apexcharts";
+import ApexCharts from "react-apexcharts";
 
-const LineChart = () => {
+interface LineChartProps {
+  categories?: string[];
+  series?: { name: string; data: number[] }[];
+}
+
+const LineChart: React.FC<LineChartProps> = ({ 
+  categories = ["28 Feb", "01 Mar", "02 Mar", "03 Mar", "04 Mar", "05 Mar", "06 Mar"],
+  series = [
+    {
+      name: "CIATA Usage",
+      data: [5, 10, 12, 8, 6, 7, 9],
+    }
+  ]
+}) => {
    const options = {
     chart: {
       id: "ciata-usage-chart",
@@ -20,7 +33,7 @@ const LineChart = () => {
     fill: {
       type: "gradient" as const, 
       gradient: {
-         type: "linear" as const,
+        type: "linear" as const,
         shadeIntensity: 8,
         gradientToColors: ["#B22222"],
         inverseColors: false,
@@ -39,12 +52,11 @@ const LineChart = () => {
       },
     },
     xaxis: {
-      categories: ["28 Feb", "01 Mar", "02 Mar", "03 Mar", "04 Mar", "05 Mar", "06 Mar"],
-      
+      categories: categories,
     },
     yaxis: {
       min: 0,
-      max: 12,
+      max: Math.max(...series[0].data) * 1.2, // Dynamically set max
     },
     tooltip: {
       shared: true,
@@ -52,16 +64,14 @@ const LineChart = () => {
     },
   };
 
-   const series = [
-    {
-      name: "CIATA Usage",
-      data: [5, 10, 12, 8, 6, 7, 9],
-    },
-  ];
-
    return (
     <div className="bg-white shadow-md p-6 border border-[#E5E5E5] rounded-2xl">
-      <ApexCharts options={options} series={series} type="line" height={450} />
+      <ApexCharts 
+        options={options} 
+        series={series} 
+        type="line" 
+        height={450} 
+      />
     </div>
   );
 };
