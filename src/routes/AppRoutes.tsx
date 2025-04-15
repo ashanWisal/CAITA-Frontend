@@ -1,7 +1,7 @@
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
 import { Clinicians } from "@components/Clinicians";
 import { CaitaChat } from "@pages/Client_Chat";
-import NotificationsSettings from "@components/notification-setting/NotificationSetting";
+import NotificationsSettings from "@pages/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
 import BaseLayout from "@layouts/BaseLayout";
 import DashboardLayout from "@layouts/DashboardLayout";
