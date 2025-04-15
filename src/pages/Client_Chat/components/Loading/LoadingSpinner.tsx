@@ -1,0 +1,7 @@
+const LoadingSpinner = () => (
+    <div className="flex justify-center my-4">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3C2998]"></div>
+    </div>
+  );
+  
+  export default LoadingSpinner;

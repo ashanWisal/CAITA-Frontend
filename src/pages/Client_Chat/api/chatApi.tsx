@@ -1,5 +1,5 @@
 // api/chatApi.ts
-import BaseApi from "./baseApi";
+import BaseApi from "@api/baseApi";
 
 // Response interfaces
 export interface ChatResponse {
