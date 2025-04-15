@@ -16,6 +16,7 @@ import { useDispatch } from "react-redux";
 import { updateLoader } from "@redux/slices/loaderSlice";
 import { toast } from "react-toastify";
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "react-router";
 
 const steps = [
   "Clinician Information",
@@ -209,8 +210,10 @@ const ClinicianInformation: React.FC = () => {
                 reviewing your details to ensure a secure and seamless
                 experience with CAITA.
               </p>
+        
             </div>
           )}
+          
 
           <div className="mt-6 flex md:justify-end">
             {currentStep < steps.length - 1 ? (
@@ -225,6 +228,7 @@ const ClinicianInformation: React.FC = () => {
               ""
             )}
           </div>
+          
 
           {currentStep === 0 && (
             <div className="flex md:justify-center mt-4">

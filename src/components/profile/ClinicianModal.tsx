@@ -2,7 +2,8 @@ import { Button, Input, Select } from "@components/common";
 import { FaTimes } from "react-icons/fa";
 import { useFormik } from "formik";
 import { ClinicianDto } from "@dto/Clinician.dto";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { statesAndCities } from "@data/data";
 
 interface AddNPractitionerModelProps {
   isOpen: number;
@@ -21,6 +22,18 @@ const ClinicianModal = ({
   edit,
 }: AddNPractitionerModelProps) => {
   const [licenseDetailsModal, setLicenseDetailsModal] = useState(false);
+  const [availableCities, setAvailableCities] = useState<
+    { value: string; label: string }[]
+  >([]);
+
+  // Create an array of state options for the select dropdown
+  const stateOptions = [
+    { value: "", label: "Select State" },
+    ...Object.keys(statesAndCities).map((state) => ({
+      value: state,
+      label: state.charAt(0).toUpperCase() + state.slice(1).replace(/-/g, " "),
+    })),
+  ];
 
   const formik = useFormik({
     initialValues: new ClinicianDto(),
@@ -35,7 +48,24 @@ const ClinicianModal = ({
     },
   });
 
+  // Update available cities when state selection changes
+  useEffect(() => {
+    const selectedState = formik.values.state;
+    if (selectedState && statesAndCities[selectedState]) {
+      setAvailableCities([
+        { value: "", label: "Select City" },
+        ...statesAndCities[selectedState],
+      ]);
+
+      // Reset city selection when state changes
+      formik.setFieldValue("city", "");
+    } else {
+      setAvailableCities([{ value: "", label: "Select City" }]);
+    }
+  }, [formik.values.state]);
+
   if (isOpen !== 1) return null;
+
   const handleModalClick = (e: React.MouseEvent) => {
     e.stopPropagation();
   };
@@ -124,38 +154,6 @@ const ClinicianModal = ({
                   required
                 />
 
-                <div>
-                  <Select
-                    name="city"
-                    className="block w-full p-2 rounded-md border-gray-300"
-                    labelText="City"
-                    options={[
-                      { value: "", label: "Select City" },
-                      { value: "new-york", label: "New York" },
-                      { value: "los-angeles", label: "Los Angeles" },
-                      { value: "chicago", label: "Chicago" },
-                    ]}
-                    formik={formik}
-                    required
-                  />
-                </div>
-
-                <div>
-                  <Select
-                    name="state"
-                    className="block w-full p-2 rounded-md border-gray-300"
-                    labelText="State"
-                    options={[
-                      { value: "", label: "Select State" },
-                      { value: "california", label: "California" },
-                      { value: "texas", label: "Texas" },
-                      { value: "florida", label: "Florida" },
-                    ]}
-                    formik={formik}
-                    required
-                  />
-                </div>
-
                 <Input
                   labelText="Zip Code"
                   labelClass="block text-sm font-medium text-gray-700"
@@ -166,6 +164,38 @@ const ClinicianModal = ({
                   formik={formik}
                   required
                 />
+                <div>
+                  <Select
+                    name="state"
+                    className="block w-full p-2 rounded-md border-gray-300"
+                    labelText="State"
+                    options={stateOptions}
+                    formik={formik}
+                    required
+                  />
+                </div>
+                <div>
+                  <Select
+                    name="city"
+                    className="block w-full p-2 rounded-md border-gray-300"
+                    labelText="City"
+                    options={availableCities}
+                    formik={formik}
+                    required
+                    disabled={!formik.values.state}
+                  />
+                </div>
+
+                {/* <Input
+                  labelText="Zip Code"
+                  labelClass="block text-sm font-medium text-gray-700"
+                  name="zipCode"
+                  type="text"
+                  placeholder="000000"
+                  className="block w-full p-2 rounded-md border-gray-300"
+                  formik={formik}
+                  required
+                /> */}
               </div>
 
               <div className="flex space-x-2 justify-end h-[46px]">
@@ -173,7 +203,7 @@ const ClinicianModal = ({
                   type="submit"
                   className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
                 >
-                  Update Changes
+                  {edit ? "Update Changes" : "Save Changes"}
                 </Button>
               </div>
             </form>
