@@ -1,41 +1,18 @@
-// First, let's add type definitions to properly handle the statesAndCities structure
-import FileApi from "@api/fileApi";
 import { Button, Input, Select } from "@components/common";
+import { CityOption, statesAndCities } from "@data/data";
 import {
-  CreatePractitionerDto,
+  PractitionerDto,
+  PractitionerModelProps,
   PractitionerValidationSchema,
 } from "@dto/Practitioner.dto";
 import { update } from "@redux/slices/userSlice";
 import { RootState } from "@redux/store";
-import { AddPractitionerIcon } from "@svg";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { PractitionerApi } from "../api/practitonerApi";
-import { statesAndCities } from "@data/data";
-
-// Add these type definitions for the statesAndCities structure
-type CityOption = {
-  value: string;
-  label: string;
-};
-
-type StatesAndCities = {
-  [key: string]: CityOption[];
-};
-
-interface PractitionerModelProps {
-  isOpen: boolean;
-  text?: string;
-  placeholder?: string;
-  imagePreview?: string | null;
-  edit?: boolean;
-  practitionerData?: CreatePractitionerDto | null;
-  onClose: () => void;
-  onSuccess: () => void;
-}
 
 const PractitionerModel = ({
   isOpen,
@@ -45,12 +22,10 @@ const PractitionerModel = ({
   onSuccess,
 }: PractitionerModelProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [selectedState, setSelectedState] = useState<string>("");
 
   const practitionerApi = new PractitionerApi();
-  const fileApi = new FileApi();
   const dispatch = useDispatch();
 
   const currentUser = useSelector(
@@ -58,62 +33,30 @@ const PractitionerModel = ({
   );
   const userRole = currentUser?.role;
 
-  const formik = useFormik<CreatePractitionerDto>({
-    initialValues: practitionerData || {
-      firstName: "",
-      lastName: "",
-      practice_name: "",
-      email: "",
-      phoneNumber: "",
-      practice_street_address: "",
-      city: "",
-      state: "",
-      zip_code: "",
-      license_number: "",
-      license_type: "",
-      dob: "",
-      gender: "male",
+  // Initialize formik
+  const formik = useFormik<PractitionerDto>({
+    initialValues: {
+      practice_name: practitionerData?.practice_name || "",
+      email: practitionerData?.email || "",
+      phoneNumber: practitionerData?.phoneNumber || "",
+      practice_street_address: practitionerData?.practice_street_address || "",
+      city: practitionerData?.city || "",
+      state: practitionerData?.state || "",
+      zip_code: practitionerData?.zip_code || "",
       password: "",
       confirmPassword: "",
-      profilePicture: null,
-      isActive: true,
+      id: practitionerData?.id,
+      isActive: practitionerData?.isActive ?? true,
     },
     validationSchema: PractitionerValidationSchema,
+    enableReinitialize: true,
     onSubmit: async (values) => {
       try {
         setIsSubmitting(true);
         setServerError(null);
 
-        let profilePictureUrl = values.profilePicture;
-
-        if (
-          values.profilePicture &&
-          typeof values.profilePicture !== "string"
-        ) {
-          const formData = new FormData();
-          formData.append("file", values.profilePicture);
-          const result = await fileApi.UploadFile(formData);
-          profilePictureUrl = result.url || result.location;
-
-          if (
-            edit &&
-            practitionerData?.profilePicture &&
-            typeof practitionerData.profilePicture === "string"
-          ) {
-            try {
-              await fileApi.DeleteFile(practitionerData.profilePicture);
-            } catch (error) {
-              console.error(
-                "Failed to delete previous profile picture:",
-                error
-              );
-            }
-          }
-        }
-
         const dataToSubmit = {
           ...values,
-          profilePicture: profilePictureUrl,
           clinicalId: currentUser?._id,
           isActive: values.isActive ?? true,
         };
@@ -158,89 +101,57 @@ const PractitionerModel = ({
   });
 
   useEffect(() => {
-    if (edit && practitionerData) {
-      formik.setValues({
-        firstName: practitionerData.firstName || "",
-        lastName: practitionerData.lastName || "",
-        practice_name: practitionerData.practice_name || "",
-        email: practitionerData.email || "",
-        phoneNumber: practitionerData.phoneNumber || "",
-        practice_street_address: practitionerData.practice_street_address || "",
-        city: practitionerData.city || "",
-        state: practitionerData.state || "",
-        zip_code: practitionerData.zip_code || "",
-        license_number: practitionerData.license_number || "",
-        license_type: practitionerData.license_type || "",
-        dob: practitionerData.dob || "",
-        gender: practitionerData.gender || "male",
-        password: "",
-        confirmPassword: "",
-        profilePicture: practitionerData.profilePicture || null,
-        isActive: practitionerData.isActive ?? true,
-      });
-
-      // Set the selected state for city dropdown
-      if (practitionerData.state) {
-        setSelectedState(practitionerData.state);
-      }
-
-      if (
-        practitionerData.profilePicture &&
-        typeof practitionerData.profilePicture === "string"
-      ) {
-        setImagePreview(practitionerData.profilePicture);
-      }
+    if (edit && practitionerData && practitionerData.state) {
+      setSelectedState(practitionerData.state);
     } else {
-      formik.resetForm();
-      setImagePreview(null);
       setSelectedState("");
     }
   }, [edit, practitionerData, isOpen]);
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      formik.setFieldValue("profilePicture", file);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  // This handles the case where statesAndCities might contain either strings or objects
-  const getCityOptions = () => {
+  // Handle the city options based on selected state
+  const getCityOptions = (): CityOption[] => {
     if (!selectedState || !statesAndCities[selectedState]) {
       return [];
     }
 
     const cities = statesAndCities[selectedState];
 
-    // Check if cities array contains objects or strings
-    if (cities.length > 0) {
-      if (typeof cities[0] === "string") {
-        // If cities are strings, convert them to option objects
-        return cities
-          .filter((city): city is string => typeof city === "string")
-          .map((city) => ({
-            value: city.toLowerCase(),
-            label: city,
-          }));
-      } else {
-        // If cities are already option objects, return as is
-        return cities.map((city) => ({
-          value: city.value.toLowerCase(),
-          label: city.label,
-        }));
-      }
+    if (cities.length === 0) {
+      return [];
     }
 
-    return [];
+    // Handle both string arrays and object arrays
+    return cities
+      .map((city: string | CityOption) => {
+        if (typeof city === "string") {
+          return {
+            value: city.toLowerCase(),
+            label: city,
+          };
+        } else if (
+          typeof city === "object" &&
+          city !== null &&
+          "value" in city &&
+          "label" in city
+        ) {
+          return {
+            value: (city as CityOption).value.toLowerCase(),
+            label: (city as CityOption).label,
+          };
+        }
+
+        // Fallback case, should not typically happen
+        return {
+          value: "",
+          label: "",
+        };
+      })
+      .filter((city) => city.value !== "");
   };
 
   if (!isOpen) return null;
 
+  // Access control check
   if (userRole !== "CLINICAL" && userRole !== "PRACTITIONER") {
     return (
       <div
@@ -284,7 +195,7 @@ const PractitionerModel = ({
     >
       <form onSubmit={formik.handleSubmit}>
         <div
-          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
+          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full max-h-[90vh] overflow-y-auto"
           onClick={(e) => e?.stopPropagation()}
         >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
@@ -305,229 +216,128 @@ const PractitionerModel = ({
             </div>
           )}
 
-          {/* <div className="flex flex-col items-center mt-5">
-            <label htmlFor="file-upload" className="cursor-pointer relative">
-              {imagePreview ? (
-                <img
-                  src={imagePreview}
-                  alt="Selected preview"
-                  className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
-                />
-              ) : (
-                <div className="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center">
-                  <AddPractitionerIcon />
-                </div>
-              )}
-            </label>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
             <Input
-              type="file"
-              id="file-upload"
-              className="hidden"
-              wrapperClass="!border-0"
-              onChange={handleFileChange}
-              name="profilePicture"
-              accept="image/*"
-            />
-          </div> */}
-
-          <div className="grid grid-cols-2 gap-4 my-5">
-            <Input
-              labelText="Practice Name"
+              labelText="Practice Name*"
               labelClass="block text-sm font-medium text-gray-700"
               name="practice_name"
               type="text"
               placeholder="Enter Practice Name"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.practice_name}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.practice_name && formik.errors.practice_name
-                  ? formik.errors.practice_name
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
             <Input
-              labelText="Email"
+              labelText="Email*"
               labelClass="block text-sm font-medium text-gray-700"
               name="email"
               type="email"
               placeholder="Enter Email"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.email}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.email && formik.errors.email
-                  ? formik.errors.email
-                  : undefined
-              }
-              disabled={edit}
+              formik={formik}
+              disabled={edit} // Email is disabled in edit mode
               required
             />
 
             <Input
-              labelText="Phone Number"
+              labelText="Phone Number*"
               labelClass="block text-sm font-medium text-gray-700"
               name="phoneNumber"
               type="tel"
               placeholder="+61"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.phoneNumber}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.phoneNumber && formik.errors.phoneNumber
-                  ? formik.errors.phoneNumber
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
             <Input
-              labelText="Practice Street Address"
+              labelText="Practice Street Address*"
               labelClass="block text-sm font-medium text-gray-700"
               name="practice_street_address"
               type="text"
               placeholder="Enter Street Address"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.practice_street_address}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.practice_street_address &&
-                formik.errors.practice_street_address
-                  ? formik.errors.practice_street_address
-                  : undefined
-              }
+              formik={formik}
               required
             />
 
             <Input
-              labelText="Zip Code"
+              labelText="Zip Code*"
               labelClass="block text-sm font-medium text-gray-700"
               name="zip_code"
               type="text"
               placeholder="0000"
               className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.zip_code}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.touched.zip_code && formik.errors.zip_code
-                  ? formik.errors.zip_code
-                  : undefined
-              }
+              formik={formik}
               required
             />
-            <div></div>
-            <div className="flex flex-col md:flex-row gap-4">
-              {/* State Dropdown */}
-              <div className="w-full ">
-                <Select
-                  labelText="State"
-                  placeholder="Select State"
-                  name="state"
-                  className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.state}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    setSelectedState(value);
-                    formik.setFieldValue("state", value);
-                    formik.setFieldValue("city", ""); // Reset city when state changes
-                  }}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.state && formik.errors.state
-                      ? formik.errors.state
-                      : undefined
-                  }
-                  options={[
-                    { value: "", label: "Select State" },
-                    ...Object.keys(statesAndCities).map((state: string) => {
-                      const formattedState = state
-                        .split("-")
-                        .map(
-                          (word) => word.charAt(0).toUpperCase() + word.slice(1)
-                        )
-                        .join(" ");
 
-                      return {
-                        label: formattedState,
-                        value: state.toLowerCase(),
-                      };
-                    }),
-                  ]}
-                  required
-                />
-              </div>
+            <Select
+              labelText="State*"
+              placeholder="Select State"
+              name="state"
+              className="block w-full p-2 rounded-md border-gray-300"
+              formik={formik}
+              value={formik.values.state}
+              onChange={(e) => {
+                const value = e.target.value;
+                setSelectedState(value);
+                formik.setFieldValue("state", value);
+                formik.setFieldValue("city", ""); // Reset city when state changes
+              }}
+              options={[
+                { value: "", label: "Select State" },
+                ...Object.keys(statesAndCities).map((state: string) => {
+                  const formattedState = state
+                    .split("-")
+                    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(" ");
 
-              {/* City Dropdown */}
-             
-            </div>
-            <div className="w-full ">
-                <Select
-                  labelText="City"
-                  placeholder="Select City"
-                  name="city"
-                  className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.city}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.city && formik.errors.city
-                      ? formik.errors.city
-                      : undefined
-                  }
-                  options={[
-                    { value: "", label: "Select City" },
-                    ...getCityOptions(),
-                  ]}
-                  disabled={!selectedState} // Disable if no state selected
-                  required
-                />
-              </div>
-         
+                  return {
+                    label: formattedState,
+                    value: state.toLowerCase(),
+                  };
+                }),
+              ]}
+              required
+            />
 
+            <Select
+              labelText="City*"
+              placeholder="Select City"
+              name="city"
+              className="block w-full p-2 rounded-md border-gray-300"
+              formik={formik}
+              options={[
+                ...getCityOptions(),
+              ]}
+              disabled={!selectedState} // Disable if no state selected
+              required
+            />
+
+            {/* Show password fields only in create mode, not in edit mode */}
             {!edit && (
               <>
                 <Input
-                  labelText="Password"
+                  labelText="Password*"
                   labelClass="block text-sm font-medium text-gray-700"
                   name="password"
                   type="password"
                   placeholder="Enter Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.password}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.password && formik.errors.password
-                      ? formik.errors.password
-                      : undefined
-                  }
+                  formik={formik}
                   required
                 />
 
                 <Input
-                  labelText="Confirm Password"
+                  labelText="Confirm Password*"
                   labelClass="block text-sm font-medium text-gray-700"
                   name="confirmPassword"
                   type="password"
                   placeholder="Confirm Password"
                   className="block w-full p-2 rounded-md border-gray-300"
-                  value={formik.values.confirmPassword}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={
-                    formik.touched.confirmPassword &&
-                    formik.errors.confirmPassword
-                      ? formik.errors.confirmPassword
-                      : undefined
-                  }
+                  formik={formik}
                   required
                 />
               </>
