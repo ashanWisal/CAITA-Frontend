@@ -54,7 +54,7 @@ function Select<FormValues>({
 }: SelectProps<FormValues>) {
   const selectBaseClasses = `d-block px-[16px] text-primaryBlue-200 bg-primaryBlue-500 py-[12px]  w-full font-poppins text-base  text-black-700  outline-0  border-primaryBlue-400	rounded-md  ${styles.CustomSelect} `;
   const labelBaseClass = `text-[#1F1F1F] font-normal text-base leading-6 mb-2 font-sans`;
-  const baseOptionClass = "font-poppins font-normal text-sm bg-[#FFFFFF] ";
+  const baseOptionClass = "font-poppins font-normal text-sm bg-[#FFFFFF]  ";
 
   if (formik && name) {
     /**
@@ -120,13 +120,14 @@ function Select<FormValues>({
             {required && <span className="text-red-500">*</span>}
           </div>
         )}
-        <div className="w-full border-gray-300 border bg-[#FFFFFF] rounded-md  focus:outline-none flex items-center">
+        <div className="w-full border-gray-300 border bg-[#FFFFFF] rounded-md  focus:outline-none flex items-center ">
           <select
             value={value}
             onChange={onChangeProxy}
             name={name}
             className={cn(selectBaseClasses, className)}
             {...rest}
+            
           >
             {placeholder && (
               <option

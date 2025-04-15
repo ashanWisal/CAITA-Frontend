@@ -4,9 +4,12 @@ import { Toggle } from "@components/toggle";
 
 import { RadioBtn } from "@components/radiubtn";
 import { Header } from "@components/Header";
+import { useState } from "react";
 
 
 const NotificationsSettings = () => {
+
+  const [isChecked,setIsChecked]=useState(false)
  
 
   return (
@@ -23,7 +26,7 @@ const NotificationsSettings = () => {
           <h2 className="text-lg font-medium text-[#474747] ">Notifications</h2>
         </div>
         <div>
-          <Toggle />
+          <Toggle checked={isChecked}  onChange={(val)=>setIsChecked(val)}/>
         </div>
       </div>
 

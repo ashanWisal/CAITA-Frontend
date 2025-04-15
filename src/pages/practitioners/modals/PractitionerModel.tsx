@@ -1,6 +1,10 @@
+// First, let's add type definitions to properly handle the statesAndCities structure
 import FileApi from "@api/fileApi";
 import { Button, Input, Select } from "@components/common";
-import { CreatePractitionerDto, PractitionerValidationSchema } from "@dto/Practitioner.dto";
+import {
+  CreatePractitionerDto,
+  PractitionerValidationSchema,
+} from "@dto/Practitioner.dto";
 import { update } from "@redux/slices/userSlice";
 import { RootState } from "@redux/store";
 import { AddPractitionerIcon } from "@svg";
@@ -10,7 +14,17 @@ import { FaTimes } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { PractitionerApi } from "../api/practitonerApi";
+import { statesAndCities } from "@data/data";
 
+// Add these type definitions for the statesAndCities structure
+type CityOption = {
+  value: string;
+  label: string;
+};
+
+type StatesAndCities = {
+  [key: string]: CityOption[];
+};
 
 interface PractitionerModelProps {
   isOpen: boolean;
@@ -33,11 +47,15 @@ const PractitionerModel = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [selectedState, setSelectedState] = useState<string>("");
+
   const practitionerApi = new PractitionerApi();
   const fileApi = new FileApi();
   const dispatch = useDispatch();
 
-  const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
+  const currentUser = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const userRole = currentUser?.role;
 
   const formik = useFormik<CreatePractitionerDto>({
@@ -68,17 +86,27 @@ const PractitionerModel = ({
 
         let profilePictureUrl = values.profilePicture;
 
-        if (values.profilePicture && typeof values.profilePicture !== "string") {
+        if (
+          values.profilePicture &&
+          typeof values.profilePicture !== "string"
+        ) {
           const formData = new FormData();
           formData.append("file", values.profilePicture);
           const result = await fileApi.UploadFile(formData);
           profilePictureUrl = result.url || result.location;
 
-          if (edit && practitionerData?.profilePicture && typeof practitionerData.profilePicture === "string") {
+          if (
+            edit &&
+            practitionerData?.profilePicture &&
+            typeof practitionerData.profilePicture === "string"
+          ) {
             try {
               await fileApi.DeleteFile(practitionerData.profilePicture);
             } catch (error) {
-              console.error("Failed to delete previous profile picture:", error);
+              console.error(
+                "Failed to delete previous profile picture:",
+                error
+              );
             }
           }
         }
@@ -97,7 +125,7 @@ const PractitionerModel = ({
           });
           toast.success("Practitioner updated successfully!");
 
-          // ✅ If the logged-in user is PRACTITIONER, update Redux state
+          // If the logged-in user is PRACTITIONER, update Redux state
           if (userRole === "PRACTITIONER") {
             dispatch(update(updatedPractitioner));
           }
@@ -118,8 +146,8 @@ const PractitionerModel = ({
           (Array.isArray(error.response?.data?.errors)
             ? error.response?.data?.errors.join(", ")
             : edit
-              ? "Failed to update practitioner"
-              : "Failed to create practitioner");
+            ? "Failed to update practitioner"
+            : "Failed to create practitioner");
 
         setServerError(errorMessage);
         toast.error(errorMessage);
@@ -151,12 +179,21 @@ const PractitionerModel = ({
         isActive: practitionerData.isActive ?? true,
       });
 
-      if (practitionerData.profilePicture && typeof practitionerData.profilePicture === "string") {
+      // Set the selected state for city dropdown
+      if (practitionerData.state) {
+        setSelectedState(practitionerData.state);
+      }
+
+      if (
+        practitionerData.profilePicture &&
+        typeof practitionerData.profilePicture === "string"
+      ) {
         setImagePreview(practitionerData.profilePicture);
       }
     } else {
       formik.resetForm();
       setImagePreview(null);
+      setSelectedState("");
     }
   }, [edit, practitionerData, isOpen]);
 
@@ -172,16 +209,55 @@ const PractitionerModel = ({
     }
   };
 
+  // This handles the case where statesAndCities might contain either strings or objects
+  const getCityOptions = () => {
+    if (!selectedState || !statesAndCities[selectedState]) {
+      return [];
+    }
+
+    const cities = statesAndCities[selectedState];
+
+    // Check if cities array contains objects or strings
+    if (cities.length > 0) {
+      if (typeof cities[0] === "string") {
+        // If cities are strings, convert them to option objects
+        return cities
+          .filter((city): city is string => typeof city === "string")
+          .map((city) => ({
+            value: city.toLowerCase(),
+            label: city,
+          }));
+      } else {
+        // If cities are already option objects, return as is
+        return cities.map((city) => ({
+          value: city.value.toLowerCase(),
+          label: city.label,
+        }));
+      }
+    }
+
+    return [];
+  };
+
   if (!isOpen) return null;
 
   if (userRole !== "CLINICAL" && userRole !== "PRACTITIONER") {
     return (
-      <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50" onClick={onClose}>
-        <div className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full" onClick={(e) => e?.stopPropagation()}>
+      <div
+        className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+        onClick={onClose}
+      >
+        <div
+          className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full"
+          onClick={(e) => e?.stopPropagation()}
+        >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
             <h2 className="font-semibold !text-lg">Access Denied</h2>
             <span className="cursor-pointer" onClick={onClose}>
-              <FaTimes className="cursor-pointer text-gray-400 hover:text-gray-500" size={18} />
+              <FaTimes
+                className="cursor-pointer text-gray-400 hover:text-gray-500"
+                size={18}
+              />
             </span>
           </div>
           <div className="text-center py-6">
@@ -202,21 +278,34 @@ const PractitionerModel = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50" onClick={onClose}>
+    <div
+      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+      onClick={onClose}
+    >
       <form onSubmit={formik.handleSubmit}>
-        <div className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full" onClick={(e) => e?.stopPropagation()}>
+        <div
+          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
+          onClick={(e) => e?.stopPropagation()}
+        >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">{edit ? "Edit Practitioner" : "Add New Practitioner"}</h2>
+            <h2 className="font-semibold !text-lg">
+              {edit ? "Edit Practitioner" : "Add New Practitioner"}
+            </h2>
             <span className="cursor-pointer" onClick={onClose}>
-              <FaTimes className="cursor-pointer text-gray-400 hover:text-gray-500" size={18} />
+              <FaTimes
+                className="cursor-pointer text-gray-400 hover:text-gray-500"
+                size={18}
+              />
             </span>
           </div>
 
           {serverError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">{serverError}</div>
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+              {serverError}
+            </div>
           )}
 
-          <div className="flex flex-col items-center mt-5">
+          {/* <div className="flex flex-col items-center mt-5">
             <label htmlFor="file-upload" className="cursor-pointer relative">
               {imagePreview ? (
                 <img
@@ -240,37 +329,9 @@ const PractitionerModel = ({
               name="profilePicture"
               accept="image/*"
             />
-          </div>
+          </div> */}
 
           <div className="grid grid-cols-2 gap-4 my-5">
-            <Input
-              labelText="First Name"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="firstName"
-              type="text"
-              placeholder="Enter First Name"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.firstName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.firstName && formik.errors.firstName ? formik.errors.firstName : undefined}
-              required
-            />
-
-            <Input
-              labelText="Last Name"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="lastName"
-              type="text"
-              placeholder="Enter Last Name"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.lastName}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.lastName && formik.errors.lastName ? formik.errors.lastName : undefined}
-              required
-            />
-
             <Input
               labelText="Practice Name"
               labelClass="block text-sm font-medium text-gray-700"
@@ -281,7 +342,11 @@ const PractitionerModel = ({
               value={formik.values.practice_name}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.practice_name && formik.errors.practice_name ? formik.errors.practice_name : undefined}
+              error={
+                formik.touched.practice_name && formik.errors.practice_name
+                  ? formik.errors.practice_name
+                  : undefined
+              }
               required
             />
 
@@ -295,7 +360,11 @@ const PractitionerModel = ({
               value={formik.values.email}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.email && formik.errors.email ? formik.errors.email : undefined}
+              error={
+                formik.touched.email && formik.errors.email
+                  ? formik.errors.email
+                  : undefined
+              }
               disabled={edit}
               required
             />
@@ -305,82 +374,35 @@ const PractitionerModel = ({
               labelClass="block text-sm font-medium text-gray-700"
               name="phoneNumber"
               type="tel"
-              placeholder="Enter Phone Number"
+              placeholder="+61"
               className="block w-full p-2 rounded-md border-gray-300"
               value={formik.values.phoneNumber}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.phoneNumber && formik.errors.phoneNumber ? formik.errors.phoneNumber : undefined}
+              error={
+                formik.touched.phoneNumber && formik.errors.phoneNumber
+                  ? formik.errors.phoneNumber
+                  : undefined
+              }
               required
             />
 
             <Input
-              labelText="Date of Birth"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="dob"
-              type="date"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.dob}
-              onChange={formik.handleChange}
-              error={formik.touched.dob && formik.errors.dob ? formik.errors.dob : undefined}
-              required
-            />
-
-            <Select
-              name="gender"
-              className="block w-full p-2 rounded-md border-gray-300"
-              labelText="Gender"
-              value={formik.values.gender}
-              onChange={formik.handleChange}
-              error={formik.touched.gender && formik.errors.gender ? formik.errors.gender : undefined}
-              options={[
-                { value: "", label: "Select Gender" },
-                { value: "male", label: "Male" },
-                { value: "female", label: "Female" },
-                { value: "other", label: "Other" },
-              ]}
-              required
-            />
-
-            <Input
-              labelText="Practice Address"
+              labelText="Practice Street Address"
               labelClass="block text-sm font-medium text-gray-700"
               name="practice_street_address"
               type="text"
-              placeholder="Enter Practice Address"
+              placeholder="Enter Street Address"
               className="block w-full p-2 rounded-md border-gray-300"
               value={formik.values.practice_street_address}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.practice_street_address && formik.errors.practice_street_address ? formik.errors.practice_street_address : undefined}
-              required
-            />
-
-            <Input
-              labelText="City"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="city"
-              type="text"
-              placeholder="Enter City"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.city}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.city && formik.errors.city ? formik.errors.city : undefined}
-              required
-            />
-
-            <Input
-              labelText="State"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="state"
-              type="text"
-              placeholder="Enter State"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.state}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.state && formik.errors.state ? formik.errors.state : undefined}
+              error={
+                formik.touched.practice_street_address &&
+                formik.errors.practice_street_address
+                  ? formik.errors.practice_street_address
+                  : undefined
+              }
               required
             />
 
@@ -389,50 +411,86 @@ const PractitionerModel = ({
               labelClass="block text-sm font-medium text-gray-700"
               name="zip_code"
               type="text"
-              placeholder="Enter Zip Code"
+              placeholder="0000"
               className="block w-full p-2 rounded-md border-gray-300"
               value={formik.values.zip_code}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.zip_code && formik.errors.zip_code ? formik.errors.zip_code : undefined}
+              error={
+                formik.touched.zip_code && formik.errors.zip_code
+                  ? formik.errors.zip_code
+                  : undefined
+              }
               required
             />
+            <div></div>
+            <div className="flex flex-col md:flex-row gap-4">
+              {/* State Dropdown */}
+              <div className="w-full ">
+                <Select
+                  labelText="State"
+                  placeholder="Select State"
+                  name="state"
+                  className="block w-full p-2 rounded-md border-gray-300"
+                  value={formik.values.state}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setSelectedState(value);
+                    formik.setFieldValue("state", value);
+                    formik.setFieldValue("city", ""); // Reset city when state changes
+                  }}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.state && formik.errors.state
+                      ? formik.errors.state
+                      : undefined
+                  }
+                  options={[
+                    { value: "", label: "Select State" },
+                    ...Object.keys(statesAndCities).map((state: string) => {
+                      const formattedState = state
+                        .split("-")
+                        .map(
+                          (word) => word.charAt(0).toUpperCase() + word.slice(1)
+                        )
+                        .join(" ");
 
-            <Input
-              labelText="License Number"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="license_number"
-              type="text"
-              placeholder="Enter License Number"
-              className="block w-full p-2 rounded-md border-gray-300"
-              value={formik.values.license_number}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={formik.touched.license_number && formik.errors.license_number ? formik.errors.license_number : undefined}
-              required
-            />
+                      return {
+                        label: formattedState,
+                        value: state.toLowerCase(),
+                      };
+                    }),
+                  ]}
+                  required
+                />
+              </div>
 
-            <Select
-              name="license_type"
-              className="block w-full p-2 rounded-md border-gray-300"
-              labelText="License Type"
-              value={formik.values.license_type}
-              onChange={formik.handleChange}
-              error={formik.touched.license_type && formik.errors.license_type ? formik.errors.license_type : undefined}
-              options={[
-                { value: "", label: "Select License Type" },
-                { value: "MD", label: "Medical Doctor (MD)" },
-                { value: "DO", label: "Doctor of Osteopathy (DO)" },
-                { value: "PHD", label: "Doctor of Philosophy (PhD)" },
-                { value: "LCSW", label: "Licensed Clinical Social Worker (LCSW)" },
-                { value: "LPC", label: "Licensed Professional Counselor (LPC)" },
-                { value: "LMFT", label: "Licensed Marriage and Family Therapist (LMFT)" },
-                { value: "NP", label: "Nurse Practitioner (NP)" },
-                { value: "PA", label: "Physician Assistant (PA)" },
-                { value: "OTHER", label: "Other" }
-              ]}
-              required
-            />
+              {/* City Dropdown */}
+             
+            </div>
+            <div className="w-full ">
+                <Select
+                  labelText="City"
+                  placeholder="Select City"
+                  name="city"
+                  className="block w-full p-2 rounded-md border-gray-300"
+                  value={formik.values.city}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.city && formik.errors.city
+                      ? formik.errors.city
+                      : undefined
+                  }
+                  options={[
+                    { value: "", label: "Select City" },
+                    ...getCityOptions(),
+                  ]}
+                  disabled={!selectedState} // Disable if no state selected
+                  required
+                />
+              </div>
+         
 
             {!edit && (
               <>
@@ -446,7 +504,11 @@ const PractitionerModel = ({
                   value={formik.values.password}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
-                  error={formik.touched.password && formik.errors.password ? formik.errors.password : undefined}
+                  error={
+                    formik.touched.password && formik.errors.password
+                      ? formik.errors.password
+                      : undefined
+                  }
                   required
                 />
 
@@ -461,7 +523,8 @@ const PractitionerModel = ({
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   error={
-                    formik.touched.confirmPassword && formik.errors.confirmPassword
+                    formik.touched.confirmPassword &&
+                    formik.errors.confirmPassword
                       ? formik.errors.confirmPassword
                       : undefined
                   }
@@ -477,7 +540,11 @@ const PractitionerModel = ({
               className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Processing..." : edit ? "Update Practitioner" : "Add Practitioner"}
+              {isSubmitting
+                ? "Processing..."
+                : edit
+                ? "Update Practitioner"
+                : "Add Practitioner"}
             </Button>
             <Button
               type="button"

@@ -2,11 +2,12 @@ import { Input, Select } from "@components/common";
 import { useState } from "react";
 import { FiEyeOff } from "react-icons/fi";
 import { BsEye } from "react-icons/bs";
+import { statesAndCities } from "@data/data";
 
 const StepZero = ({ form }: any) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const states = ["California", "Texas", "Florida"];
+  const [selectedState, setSelectedState] = useState<string>("");
 
   return (
     <div className="">
@@ -80,37 +81,6 @@ const StepZero = ({ form }: any) => {
           />
         </div>
         <div className="w-full md:w-1/2">
-          <Select
-            labelText="City"
-            placeholder="Select City"
-            name="city"
-            formik={form}
-            options={[
-              { value: "new-york", label: "New York" },
-              { value: "los-angeles", label: "Los Angeles" },
-              { value: "chicago", label: "Chicago" },
-            ]}
-            className="pl-3"
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-col md:flex-row gap-4 mb-4">
-        <div className="w-full md:w-1/2">
-          <Select
-            labelText="State"
-            placeholder="Select State"
-            name="state"
-            formik={form}
-            options={states.map((state) => ({
-              label: state,
-              value: state.toLowerCase(), 
-            }))}
-            
-            required
-          />
-        </div>
-        <div className="w-full md:w-1/2">
           <Input
             labelText="Zip Code"
             name="zip_code"
@@ -118,6 +88,53 @@ const StepZero = ({ form }: any) => {
             formik={form}
             required
             className="pl-3 lg:pl-0"
+          />
+        </div>
+      </div>
+      {/* state and city dropdown */}
+
+      <div className="flex flex-col md:flex-row gap-4 mb-4">
+        {/* State Dropdown */}
+        <div className="w-full md:w-1/2">
+          <Select
+            labelText="State"
+            placeholder="Select State"
+            name="state"
+            formik={form}
+            required
+            options={Object.keys(statesAndCities).map((state: string) => {
+              const formattedState = state
+                .split("-")
+                .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(" ");
+
+              return {
+                label: formattedState,
+                value: state.toLowerCase(),
+              };
+            })}
+            className="ml-[2px]"
+            onChange={(e: any) => {
+              const value = e.target.value;
+              setSelectedState(value);
+              form.setFieldValue("state", value);
+              form.setFieldValue("city", "");
+            }}
+          />
+        </div>
+
+        {/* City Dropdown */}
+        <div className="w-full md:w-1/2">
+          <Select
+            labelText="City"
+            placeholder="Select City"
+            name="city"
+            formik={form}
+            options={selectedState ? statesAndCities[selectedState] || [] : []}
+            disabled={!selectedState} // This disables the dropdown if no state is selected
+            className={`ml-[2px] ${
+              !selectedState ? "opacity-50 cursor-not-allowed" : ""
+            }`}
           />
         </div>
       </div>
