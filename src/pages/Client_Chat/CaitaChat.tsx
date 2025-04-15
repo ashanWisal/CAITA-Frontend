@@ -6,9 +6,8 @@ import {
   FileupLoadIcon,
   LockIcon,
   PlusIcon,
-  // EditIcon,
 } from "@svg";
-import ChatApi from "@api/chatApi";
+import ChatApi from "./api/chatApi";
 
 interface Chat {
   _id: string;
