@@ -8,5 +8,9 @@ export default class clinicalApi extends BaseApi{
         const {data} = await this.post(`${this.baseUrl}`,dto);
         return data;   
     }
+    async getClinicalById(id: string) {
+        const { data } = await this.get(`${this.baseUrl}/${id}`);
+        return data;
+      }
 
 }

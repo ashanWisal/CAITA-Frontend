@@ -31,6 +31,8 @@ const ClientProfile = () => {
     try {
       setLoading(true);
       const response = await clientApi.getClientById(id || "");
+      console.log(response,"client data");
+      
       if (response.success && response.client) {
         setClient(response.client);
       } else {
