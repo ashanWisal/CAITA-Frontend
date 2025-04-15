@@ -1,5 +1,5 @@
 import FileApi from "@api/fileApi";
-import { PractitionerApi } from "@api/practitonerApi";
+// import { PractitionerApi } from "@api/practitonerApi";
 import { Button, Input, Select } from "@components/common";
 import { CreatePractitionerDto, PractitionerValidationSchema } from "@dto/Practitioner.dto";
 import { update } from "@redux/slices/userSlice";
@@ -10,6 +10,7 @@ import { useEffect, useState, useRef } from "react";
 import { FaTimes } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import { PractitionerApi } from "../api/practitonerApi";
 
 interface PractitionerModelProps {
   isOpen: boolean;

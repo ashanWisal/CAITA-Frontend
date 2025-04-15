@@ -4,7 +4,8 @@ import { FaTimes } from "react-icons/fa";
 import { useFormik } from "formik";
 import * as Yup from 'yup';
 import { toast } from "react-toastify";
-import { PractitionerApi } from "@api/practitonerApi";
+import { PractitionerApi } from "../api/practitonerApi";
+
 
 type PractitionerChangePasswordModalProps = {
     isOpen: boolean;

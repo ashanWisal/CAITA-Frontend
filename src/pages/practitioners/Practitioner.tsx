@@ -1,5 +1,5 @@
 // import { PractitionerApi } from "@api/practitonerApi";
-import {PractitionerApi} from "../../api/practitonerApi"
+// import {PractitionerApi} from "../../api/practitonerApi"
 import { BaseDataTable } from "@components/BaseDataTable";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { Button } from "@components/common";
@@ -16,7 +16,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { DataListing } from "./components/DataListing";
-import { PractitionerModel } from "./PractitionerModel";
+import { PractitionerModel } from "./modals";
+import { PractitionerApi } from "./api/practitonerApi";
+// import { PractitionerModel } from "./PractitionerModel";
 // import { DataListing } from "../../";
 
 // Define the interface for backend practitioner data
