@@ -1,23 +1,71 @@
-import BaseApi from "./baseApi";
 import { ClinicianInformationDto } from "@dto/ClinicianInformation.dto";
+import { DashboardStatsResponse } from "@pages/Dashboard/types/dashboard.types";
+import BaseApi from "./baseApi";
 
-export default class clinicalApi extends BaseApi{
-    private baseUrl: string = "clinical"
+export default class clinicalApi extends BaseApi {
+  private baseUrl: string = "clinical";
 
-    async CreateClinical(dto: ClinicianInformationDto){
-        const {data} = await this.post(`${this.baseUrl}`,dto);
-        return data;   
+  async CreateClinical(dto: ClinicianInformationDto) {
+    const { data } = await this.post(`${this.baseUrl}`, dto);
+    return data;
+  }
+
+  async getDashboardStats(): Promise<DashboardStatsResponse> {
+    try {
+      // Add a loading state indicator if needed
+      const { data } = await this.get(`${this.baseUrl}/dashboard`);
+      console.log("API getDashboardStats response:", data);
+
+      // Handle case where response doesn't have the expected structure
+      if (!data || !data.data) {
+        console.error("Invalid dashboard data structure received");
+        return {
+          success: false,
+          message: "Failed to fetch dashboard data",
+          data: {
+            totalClients: 0,
+            newClients: 0,
+            activeClients: 0,
+            caitaUsed: 0,
+            totalClientsPercentage: 0,
+            newClientsPercentage: 0,
+            activeClientsPercentage: 0,
+            caitaUsedPercentage: 0,
+            monthlyStats: [],
+            weeklyCAITAStats: [],
+          },
+        };
+      }
+
+      return data;
+    } catch (error: any) {
+      console.error("Error in getDashboardStats:", error);
+      // You might want to handle specific error cases differently
+      if (error.response && error.response.status === 401) {
+        // Handle unauthorized access
+        console.error("Unauthorized access to dashboard data");
+      }
+
+      // Return a structured error response with default values
+      return {
+        success: false,
+        message:
+          error.message || "An error occurred while fetching dashboard data",
+        data: {
+          totalClients: 0,
+          newClients: 0,
+          activeClients: 0,
+          caitaUsed: 0,
+          totalClientsPercentage: 0,
+          newClientsPercentage: 0,
+          activeClientsPercentage: 0,
+          caitaUsedPercentage: 0,
+          monthlyStats: [],
+          weeklyCAITAStats: [],
+        },
+      };
     }
+  }
 
-    async getDashboardStats() {
-        try {
-            const { data } = await this.get(`${this.baseUrl}/dashboard`);
-            console.log('API getDashboardStats response:', data);
-            return data;
-        } catch (error) {
-            console.error('Error in getDashboardStats:', error);
-            throw error;
-        }
-    }
-
+  // Add more methods for other clinical API endpoints as needed
 }

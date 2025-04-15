@@ -1,82 +1,68 @@
-import React, { useState, useEffect } from 'react';
-import { Header } from '@components/Header';
-import { LineChart } from '@components/LineChart';
-import clinicalApi from '@api/clinicalApi';
-import { DashboardCard } from '@pages/DasboardCard';
+import { useEffect, useState } from "react";
+import { DashboardCard } from "@pages/DasboardCard";
+import { Header } from "@components/Header";
+import { LineChart } from "@components/LineChart";
+import clinicalApi from "@api/clinicalApi";
 
-// Define interfaces for type safety
-interface DashboardStats {
-  totalClients: number;
-  newClients: number;
-  activeClients: number;
-  caitaUsed: number;
+// Define the weekly stats interface to share between components
+export interface WeeklyCAITAStats {
+  day: string;
+  usage: number;
 }
 
-interface MonthlyStat {
-  month: string;
-  value: number;
-}
-
-interface ApiResponse {
-  success: boolean;
-  data?: {
+const Dashboard = () => {
+  interface DashboardData {
+    caitaUsed: number;
     totalClients: number;
     newClients: number;
     activeClients: number;
-    caitaUsed: number;
-    monthlyStats?: Array<{
-      month: string;
-      clients: number;
-    }>;
-  };
-}
-
-const Dashboard: React.FC = () => {
-  const [dashboardStats, setDashboardStats] = useState<DashboardStats>({
+    caitaUsedPercentage: number;
+    totalClientsPercentage: number;
+    newClientsPercentage: number;
+    activeClientsPercentage: number;
+    monthlyStats: Array<{ month: string; clients: number }>;
+    weeklyCAITAStats: Array<WeeklyCAITAStats>;
+  }
+  
+  const [dashboardData, setDashboardData] = useState<DashboardData>({
+    caitaUsed: 0,
     totalClients: 0,
     newClients: 0,
     activeClients: 0,
-    caitaUsed: 0
+    caitaUsedPercentage: 0,
+    totalClientsPercentage: 0,
+    newClientsPercentage: 0,
+    activeClientsPercentage: 0,
+    monthlyStats: [],
+    weeklyCAITAStats: [],
   });
-
-  const [monthlyStats, setMonthlyStats] = useState<MonthlyStat[]>([
-    { month: "Jan", value: 0 },
-    { month: "Feb", value: 0 },
-    { month: "Mar", value: 0 },
-    { month: "Apr", value: 0 },
-    { month: "May", value: 0 },
-    { month: "Jun", value: 0 }
-  ]);
-
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchDashboardStats = async () => {
       try {
         setIsLoading(true);
         const api = new clinicalApi();
-        const response: ApiResponse = await api.getDashboardStats();
+        const response = await api.getDashboardStats();
         
-        if (response.success && response.data) {
-          // Update dashboard stats from backend
-          setDashboardStats({
-            totalClients: response.data.totalClients,
-            newClients: response.data.newClients,
-            activeClients: response.data.activeClients,
-            caitaUsed: response.data.caitaUsed
+        console.log("Dashboard data response:", response);
+        
+        if (response && response.success) {
+          setDashboardData({
+            caitaUsed: response.data.caitaUsed || 0,
+            totalClients: response.data.totalClients || 0,
+            newClients: response.data.newClients || 0,
+            activeClients: response.data.activeClients || 0,
+            caitaUsedPercentage: response.data.caitaUsedPercentage || 0,
+            totalClientsPercentage: response.data.totalClientsPercentage || 0,
+            newClientsPercentage: response.data.newClientsPercentage || 0,
+            activeClientsPercentage: response.data.activeClientsPercentage || 0,
+            monthlyStats: response.data.monthlyStats || [],
+            weeklyCAITAStats: response.data.weeklyCAITAStats || [],
           });
-
-          // Update monthly stats from backend
-          if (response.data.monthlyStats && response.data.monthlyStats.length > 0) {
-            setMonthlyStats(response.data.monthlyStats.map((stat) => ({
-              month: stat.month,
-              value: stat.clients
-            })));
-          }
         }
       } catch (error) {
-        console.error('Failed to fetch dashboard stats:', error);
-        // Optionally set some error state or show a notification
+        console.error("Error fetching dashboard stats:", error);
       } finally {
         setIsLoading(false);
       }
@@ -85,52 +71,44 @@ const Dashboard: React.FC = () => {
     fetchDashboardStats();
   }, []);
 
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="loader">Loading...</div>
-      </div>
-    );
-  }
-
   return (
     <>
-      <div className='p-2 border-b-[0.5px] border-[#111827]/10 bg-white'>
-        <Header title={'Dashboard'} isSearchBar={true} />
+      <div className="p-2 border-b-[0.5px] border-[#111827]/10 bg-white">
+        <Header title={"Dashboard"} isSearchBar={true} />
       </div>
-      
       <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-6">
         <DashboardCard
           label="CAITA Used"
-          value={dashboardStats.caitaUsed}
-          percentage={-0.03}
+          value={dashboardData.caitaUsed}
+          percentage={dashboardData.caitaUsedPercentage}
+          loading={isLoading}
         />
         <DashboardCard
           label="Total Clients"
-          value={dashboardStats.totalClients}
-          percentage={0.15}
+          value={dashboardData.totalClients}
+          percentage={dashboardData.totalClientsPercentage}
           iconSize={20}
+          loading={isLoading}
         />
         <DashboardCard
           label="New Clients"
-          value={dashboardStats.newClients}
-          percentage={-2.5}
+          value={dashboardData.newClients}
+          percentage={dashboardData.newClientsPercentage}
+          loading={isLoading}
         />
         <DashboardCard
           label="Active Clients"
-          value={dashboardStats.activeClients}
-          percentage={5}
+          value={dashboardData.activeClients}
+          percentage={dashboardData.activeClientsPercentage}
+          loading={isLoading}
         />
       </div>
 
-      <div className='flex gap-2 w-full p-6'>
-        <div className='w-full'>
-          <LineChart
-            categories={monthlyStats.map(stat => stat.month)}
-            series={[{
-              name: "Clients",
-              data: monthlyStats.map(stat => stat.value)
-            }]}
+      <div className="flex gap-2 w-full p-6">
+        <div className="w-full">
+          <LineChart 
+            weeklyStats={dashboardData.weeklyCAITAStats} 
+            loading={isLoading}
           />
         </div>
       </div>
