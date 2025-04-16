@@ -16,12 +16,13 @@ import { updateLoader } from "@redux/slices/loaderSlice";
 
 const ClinicianInfo = () => {
   const [clinicianInformation, setClinicianInformation] = useState<any>(null);
-  const [clinicianInformationmodal, setClinicianInformationmodal] = useState<any>(null);
+  const [clinicianInformationmodal, setClinicianInformationmodal] =
+    useState<any>(null);
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
   const clinicalApi = new ClinicalApi();
-  const { id } = useParams<{ id: string }>(); 
+  const { id } = useParams<{ id: string }>();
 
   const currentUser = useSelector(
     (state: RootState) => state.user_store?.user_info
@@ -29,9 +30,11 @@ const ClinicianInfo = () => {
 
   const fetchClinicianData = async () => {
     try {
-        dispatch(updateLoader(true)); 
-      const response = await clinicalApi.getClinicalById(currentUser?.user?._id || "");
-      dispatch(updateLoader(false)); 
+      dispatch(updateLoader(true));
+      const response = await clinicalApi.getClinicalById(
+        currentUser?.user?._id || ""
+      );
+      dispatch(updateLoader(false));
 
       if (response.success && response.clinical) {
         setClinicianInformation(response.clinical);
@@ -54,12 +57,12 @@ const ClinicianInfo = () => {
 
   const handleModalClose = (val: number) => {
     setClinicianInformationmodal(val === 1 ? 1 : null);
-    
+
     // Refresh clinician data if modal was closed (not opened)
     if (val !== 1) {
       fetchClinicianData();
     }
-  }
+  };
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -67,7 +70,6 @@ const ClinicianInfo = () => {
       </div>
 
       <div className="p-4 space-y-6 px-5">
-      
         <div className="bg-white shadow-md rounded-xl p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
             <p>Clinician Information</p>
@@ -84,54 +86,76 @@ const ClinicianInfo = () => {
             <div>
               <p className="font-normal text-[#474747] text-sm"> Full Name</p>
               <p className="text-[#111827] text-[18px] font-medium">
-              {clinicianInformation?.full_name}
+                {clinicianInformation?.full_name}
               </p>
             </div>
             <div>
-              <p className="font-normal text-[#474747] text-sm">Practice Name</p>
+              <p className="font-normal text-[#474747] text-sm">
+                Practice Name
+              </p>
               <p className="text-[#111827] text-[18px] font-medium">
-              {clinicianInformation?.practice_name}
+                {clinicianInformation?.practice_name}
               </p>
             </div>
             <div>
               <p className="font-normal text-[#474747] text-sm">Email</p>
               <p className="text-[#111827] text-[18px] font-medium">
-              {clinicianInformation?.email}
+                {clinicianInformation?.email}
               </p>
             </div>
             <div>
               <p className="font-normal text-[#474747] text-sm">Phone Number</p>
               <p className="text-[#111827] text-[18px] font-medium">
-              {clinicianInformation?.phone_number}
-
+                {clinicianInformation?.phone_number}
               </p>
             </div>
             <div>
-              <p className="font-normal text-[#474747] text-sm">Practice Street Address</p>
+              <p className="font-normal text-[#474747] text-sm">
+                Practice Street Address
+              </p>
               <p className="text-[#111827] text-[18px] font-medium">
-              {clinicianInformation?.practice_street_address}
+                {clinicianInformation?.practice_street_address}
               </p>
             </div>
             <div>
               <p className="font-normal text-[#474747] text-sm">City</p>
-              <p className="text-[#111827] text-[18px] font-medium"> {clinicianInformation?.city}</p>
+              <p className="text-[#111827] text-[18px] font-medium">
+                {" "}
+                {clinicianInformation?.city}
+              </p>
             </div>
             <div>
               <p className="font-normal text-[#474747] text-sm">State</p>
-              <p className="text-[#111827] text-[18px] font-medium"> {clinicianInformation?.state}</p>
+              <p className="text-[#111827] text-[18px] font-medium">
+                {" "}
+                {clinicianInformation?.state}
+              </p>
             </div>
             <div>
               <p className="font-normal text-[#474747] text-sm">Zip Code</p>
-              <p className="text-[#111827] text-[18px] font-medium">{clinicianInformation?.zip_code}</p>
+              <p className="text-[#111827] text-[18px] font-medium">
+                {clinicianInformation?.zip_code}
+              </p>
             </div>
           </div>
         </div>
 
-  
         <div className="bg-white shadow-md rounded-xl p-5 flex justify-between items-center flex-wrap">
           <div>
-            <p className="font-bold text-[#111827] text-[20px]">Change Password</p>
-            <p className="text-sm text-gray-500">Last Update 5/5/2025</p>
+            <p className="font-bold text-[#111827] text-[20px]">
+              Change Password
+            </p>
+            <p className="text-sm text-gray-500">
+              Last Update{" "}
+              {clinicianInformation?.updatedAt &&
+                new Date(clinicianInformation.updatedAt).toLocaleString(
+                  "en-US",
+                  {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  }
+                )}
+            </p>
           </div>
 
           <Button
@@ -142,7 +166,6 @@ const ClinicianInfo = () => {
           </Button>
         </div>
 
-   
         <div className="bg-white shadow-md rounded-lg p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
             <p>License Details</p>
@@ -158,16 +181,22 @@ const ClinicianInfo = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 text-sm">
             <div>
               <p className="text-sm text-gray-500">State of Licensure</p>
-              <p className="text-[#111827] font-semibold text-[18px]"> {clinicianInformation?.state_of_license}</p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {" "}
+                {clinicianInformation?.state_of_license}
+              </p>
             </div>
             <div>
               <p className="text-sm text-gray-500">License Number</p>
-              <p className="text-[#111827] font-semibold text-[18px]">  {clinicianInformation?.license_number}</p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {" "}
+                {clinicianInformation?.license_number}
+              </p>
             </div>
             <div>
               <p className="text-sm text-gray-500">License Type</p>
               <p className="text-[#111827] font-semibold text-[18px]">
-              {clinicianInformation?.license_type}
+                {clinicianInformation?.license_type}
               </p>
             </div>
           </div>
@@ -176,19 +205,37 @@ const ClinicianInfo = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 text-sm mt-2">
             <div>
               <p className="text-sm text-gray-500">Supervisor's Name</p>
-              <p className="text-[#111827] font-semibold text-[18px]"> {clinicianInformation?.supervisor_name || "N/A"}</p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {" "}
+                {clinicianInformation?.supervisor_name || "N/A"}
+              </p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">Supervisor's License Number</p>
-              <p className="text-[#111827] font-semibold text-[18px]"> {clinicianInformation?.supervisor_license_number || "N/A"}</p>
+              <p className="text-sm text-gray-500">
+                Supervisor's License Number
+              </p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {" "}
+                {clinicianInformation?.supervisor_license_number || "N/A"}
+              </p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">State of Supervisor's Active License</p>
-              <p className="text-[#111827] font-semibold text-[18px]"> {clinicianInformation?.state_of_supervisor_active_license || "N/A"}</p>
+              <p className="text-sm text-gray-500">
+                State of Supervisor's Active License
+              </p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {" "}
+                {clinicianInformation?.state_of_supervisor_active_license ||
+                  "N/A"}
+              </p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">Supervisor's Email Address</p>
-              <p className="text-[#111827] font-semibold text-[18px]">{clinicianInformation?.supervisors_email_address || "N/A"}</p>
+              <p className="text-sm text-gray-500">
+                Supervisor's Email Address
+              </p>
+              <p className="text-[#111827] font-semibold text-[18px]">
+                {clinicianInformation?.supervisors_email_address || "N/A"}
+              </p>
             </div>
           </div>
 
@@ -198,7 +245,6 @@ const ClinicianInfo = () => {
           </div>
         </div>
 
-       
         {clinicianInformationmodal === 1 && (
           <ClinicianModal
             isOpen={clinicianInformationmodal}
@@ -215,14 +261,14 @@ const ClinicianInfo = () => {
             onClose={handleModalClose}
             heading={""}
             text={""}
-            clinicianData={clinicianInformation}             
+            clinicianData={clinicianInformation}
           />
         )}
 
         {clinicianInformationmodal === 3 && (
           <ChangePasswordModal
             isOpen={clinicianInformationmodal === 3}
-            onClose={() => setClinicianInformationmodal(0)}
+            onClose={() => handleModalClose(0)}
             heading={""}
           />
         )}
