@@ -1,30 +1,33 @@
-import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import { store } from "@redux/store";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
+import axiosInstance from "./axiosInstance";
 
 export default class BaseApi {
   // Merge request configuration with base URL and headers
   private mergeRequestConfig(config?: AxiosRequestConfig): AxiosRequestConfig {
-
-   
-
     if (!config) config = {};
 
-    if (!config.baseURL) config.baseURL = import.meta.env.VITE_BACKEND_BASE_URL;  
+    if (!config.baseURL) config.baseURL = import.meta.env.VITE_BACKEND_BASE_URL;
 
-    const user = store.getState().user_store?.user_info as any ;
+    const user = store.getState().user_store?.user_info as any;
 
-    if (!config.headers) config.headers = {
-      Authorization: `Bearer ${user?.tokens?.access?.token}`
-    };
+    if (!config.headers)
+      config.headers = {
+        Authorization: `Bearer ${user?.tokens?.access?.token}`,
+      };
 
     return config;
   }
 
   // POST request
-  async post(url: string, body: any, config?: AxiosRequestConfig): Promise<AxiosResponse>{
+  async post(
+    url: string,
+    body: any,
+    config?: AxiosRequestConfig
+  ): Promise<AxiosResponse> {
     config = this.mergeRequestConfig(config);
 
-    const response = await axios.post(url, body, config);
+    const response = await axiosInstance.post(url, body, config);
     console.log("the response is", response);
     return response;
   }
@@ -32,27 +35,39 @@ export default class BaseApi {
   // GET request
   async get(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse> {
     config = this.mergeRequestConfig(config);
-    return axios.get(url, config);
+    return axiosInstance.get(url, config);
   }
 
   // PATCH request
-  async patch(url: string, body: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
+  async patch(
+    url: string,
+    body: any,
+    config?: AxiosRequestConfig
+  ): Promise<AxiosResponse> {
     config = this.mergeRequestConfig(config);
-    return axios.patch(url, body, config);
+    return axiosInstance.patch(url, body, config);
   }
 
   // PUT request
-  async put(url: string, body: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
+  async put(
+    url: string,
+    body: any,
+    config?: AxiosRequestConfig
+  ): Promise<AxiosResponse> {
     config = this.mergeRequestConfig(config);
-    return axios.put(url, body, config);
+    return axiosInstance.put(url, body, config);
   }
 
   // DELETE request
-  async delete(url: string, body?: any, config?: AxiosRequestConfig): Promise<AxiosResponse> {
+  async delete(
+    url: string,
+    body?: any,
+    config?: AxiosRequestConfig
+  ): Promise<AxiosResponse> {
     config = this.mergeRequestConfig(config);
     if (body) config.data = body;
 
-    return axios.delete(url, config);
+    return axiosInstance.delete(url, config);
   }
 
   // Helper function to build the full URL with query parameters
@@ -67,7 +82,7 @@ export default class BaseApi {
 
     if (params) {
       qs = Object.entries(params)
-        .filter(([ value]) => value != null)
+        .filter(([value]) => value != null)
         .map(([key, value]) => {
           switch (typeof value) {
             case "undefined":
