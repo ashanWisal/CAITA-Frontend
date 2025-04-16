@@ -1,5 +1,5 @@
 import { ROUTE_PRACTITIONERS_DETAILS } from "@routes/Constants";
-import { PencilIcon, ActionDeleteIcon } from "@svg";
+import { PencilIcon, ActionDeleteIcon, EditPasswordIcon } from "@svg";
 import { NavigateFunction } from "react-router";
 import { RiLockPasswordLine } from "react-icons/ri";
 
@@ -108,7 +108,7 @@ export const DataListing = ({
                 title="Reset Password"
               >
                 <div>
-                  <RiLockPasswordLine size={20} />
+                  <EditPasswordIcon/>
                 </div>
               </div>
               <div

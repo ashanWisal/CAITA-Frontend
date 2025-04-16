@@ -85,7 +85,7 @@ const ResetClientPasswordModal = ({
           onClick={(e) => e?.stopPropagation()}
         >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">Reset Client Password</h2>
+            <h2 className="font-semibold !text-lg">Update Client Password</h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"

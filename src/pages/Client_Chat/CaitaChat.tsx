@@ -8,6 +8,7 @@ import {
   PlusIcon,
 } from "@svg";
 import ChatApi from "./api/chatApi";
+import { Link } from "react-router";
 
 interface Chat {
   _id: string;
@@ -576,7 +577,7 @@ const ChatUI = () => {
             <h2 className="text-lg font-semibold">Chats</h2>
             <button
               onClick={() => handleNewChat()}
-              className="p-2 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full transition-colors"
+              className="p-2 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full transition-colors cursor-pointer"
               title="New Chat"
             >
               <PlusIcon />
@@ -758,7 +759,7 @@ const ChatUI = () => {
                     </p>   
                     <button
                       onClick={() => handleNewChat()} 
-                      className="px-6 py-3 bg-[#3C2998] text-white rounded-lg hover:bg-opacity-90 transition-all"
+                      className="px-6 py-3 bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] text cursor-pointer text-black font-medium rounded-lg hover:bg-opacity-90 transition-all"
                     > 
                       <span className="flex items-center justify-center">
                         <PlusIcon />
@@ -799,9 +800,9 @@ const ChatUI = () => {
 
                   <p className="text-center text-[14px] text-[#475569] my-2 pb-4">
                     Bot can make mistakes{" "}
-                    <a href="#" className="text-[#3C2998]">
+                    <Link to='/about' className="text-[#3C2998]">
                       Terms & Conditions
-                    </a>
+                    </Link>
                     .
                   </p>
                 </>

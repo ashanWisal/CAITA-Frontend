@@ -1,5 +1,6 @@
 import BaseApi from "@api/baseApi";
-import { AlertSensitivity } from "./notification-settings.types";
+import { AlertSensitivity } from "../types/notification-settings.type";
+// import { AlertSensitivity } from "./notification-settings.types";
 
 export interface NotificationSettingsDto {
   enabled?: boolean;
