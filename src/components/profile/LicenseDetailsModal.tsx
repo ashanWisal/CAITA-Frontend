@@ -50,13 +50,13 @@ const LicenseDetailsModal = ({
 
         const payload = {
           ...clinicianData,
-          state_of_license: values.stateOfLicensure,
-          license_number: values.licenseNumber,
-          license_type: values.licenseType,
-          supervisor_name: values.supervisorName,
-          supervisor_license_number: values.supervisorLicenseNumber,
-          state_of_supervisor_active_license: values.supervisorLicenseState,
-          supervisors_email_address: values.supervisorEmail,
+          state_of_license: values?.stateOfLicensure,
+          license_number: values?.licenseNumber,
+          license_type: values?.licenseType,
+          supervisor_name: values?.supervisorName,
+          supervisor_license_number: values?.supervisorLicenseNumber,
+          state_of_supervisor_active_license: values?.supervisorLicenseState,
+          supervisors_email_address: values?.supervisorEmail,
           is_active: Boolean(clinicianData?.is_active),
           
         };

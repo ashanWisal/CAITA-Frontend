@@ -38,14 +38,14 @@ const ClinicianModal = ({
   ];
   const initialValues = clinicianData
     ? {
-        fullName: clinicianData.full_name || "",
-        practiceName: clinicianData.practice_name || "",
-        email: clinicianData.email || "",
-        phoneNumber: clinicianData.phone_number || "",
-        practiceStreetAddress: clinicianData.practice_street_address || "",
-        zipCode: clinicianData.zip_code || "",
-        state: clinicianData.state || "",
-        city: clinicianData.city || "",
+        fullName: clinicianData?.full_name || "",
+        practiceName: clinicianData?.practice_name || "",
+        email: clinicianData?.email || "",
+        phoneNumber: clinicianData?.phone_number || "",
+        practiceStreetAddress: clinicianData?.practice_street_address || "",
+        zipCode: clinicianData?.zip_code || "",
+        state: clinicianData?.state || "",
+        city: clinicianData?.city || "",
       }
     : new ClinicianDto();
 
@@ -62,17 +62,17 @@ const ClinicianModal = ({
 
         const updatedData = {
           ...clinicianData,
-          full_name: values.fullName,
-          practice_name: values.practiceName,
-          email: values.email,
-          phone_number: values.phoneNumber,
-          practice_street_address: values.practiceStreetAddress,
-          city: values.city,
-          state: values.state,
-          zip_code: values.zipCode,
+          full_name: values?.fullName,
+          practice_name: values?.practiceName,
+          email: values?.email,
+          phone_number: values?.phoneNumber,
+          practice_street_address: values?.practiceStreetAddress,
+          city: values?.city,
+          state: values?.state,
+          zip_code: values?.zipCode,
           is_active:
-            typeof clinicianData.is_active === "boolean"
-              ? clinicianData.is_active
+            typeof clinicianData?.is_active === "boolean"
+              ? clinicianData?.is_active
               : true,
         };
         const response = await clinicalApi.updateClinician(updatedData);
@@ -104,15 +104,15 @@ const ClinicianModal = ({
   }, [formik.values.state]);
 
   useEffect(() => {
-    if (clinicianData && clinicianData.state && clinicianData.city) {
-      if (statesAndCities[clinicianData.state]) {
-        const citiesList = statesAndCities[clinicianData.state];
+    if (clinicianData && clinicianData?.state && clinicianData?.city) {
+      if (statesAndCities[clinicianData?.state]) {
+        const citiesList = statesAndCities[clinicianData?.state];
         setAvailableCities([
           { value: "", label: "Select City" },
           ...citiesList,
         ]);
 
-        formik.setFieldValue("city", clinicianData.city);
+        formik.setFieldValue("city", clinicianData?.city);
       }
     }
   }, [clinicianData]);
@@ -235,7 +235,7 @@ const ClinicianModal = ({
                     options={availableCities}
                     formik={formik}
                     required
-                    disabled={!formik.values.state}
+                    disabled={!formik?.values?.state}
                   />
                 </div>
               </div>

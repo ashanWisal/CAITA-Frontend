@@ -54,15 +54,15 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         setServerError(null);
         if (userRole === "CLIENT") {
           await clientApi.updateMyPassword({
-            oldPassword: values.oldPassword,
-            newPassword: values.newPassword,
-            confirmNewPassword: values.confirmNewPassword,
+            oldPassword: values?.oldPassword,
+            newPassword: values?.newPassword,
+            confirmNewPassword: values?.confirmNewPassword,
           });
         } else {
           await clinicalApi.updateClinicalPassword({
-            oldPassword: values.oldPassword,
-            newPassword: values.newPassword,
-            confirmNewPassword: values.confirmNewPassword,
+            oldPassword: values?.oldPassword,
+            newPassword: values?.newPassword,
+            confirmNewPassword: values?.confirmNewPassword,
           });
         }
 
@@ -72,8 +72,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
       } catch (error: any) {
         console.error("Error changing password:", error);
 
-        // Extract the error message from the server response if available
-        const errorMessage =
+         const errorMessage =
           error.response?.data?.message ||
           (Array.isArray(error.response?.data?.errors)
             ? error.response?.data?.errors.join(", ")
