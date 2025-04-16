@@ -2,9 +2,12 @@ import React, { useState } from "react";
 import { Button, Input } from "@components/common";
 import { FaTimes } from "react-icons/fa";
 import { useFormik } from "formik";
-import * as Yup from 'yup';
+import * as Yup from "yup";
 import { toast } from "react-toastify";
 import { ClientApi } from "../api/clientApi";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/store";
+import ClinicalApi from "@api/clinicalApi";
 
 type ChangePasswordModalProps = {
   isOpen: boolean;
@@ -17,40 +20,51 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   isOpen,
   onClose,
   heading = "",
-  onSuccess
+  onSuccess,
 }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const userRole = useSelector(
+    (state: RootState) => state.user_store?.user_info.role
+  );
   const clientApi = new ClientApi();
+  const clinicalApi = new ClinicalApi();
 
   const validationSchema = Yup.object({
-    oldPassword: Yup.string()
-      .required('Current password is required'),
+    oldPassword: Yup.string().required("Current password is required"),
     newPassword: Yup.string()
-      .min(8, 'New password must be at least 8 characters')
-      .required('New password is required'),
+      .min(8, "New password must be at least 8 characters")
+      .required("New password is required"),
     confirmNewPassword: Yup.string()
-      .oneOf([Yup.ref('newPassword')], 'Passwords must match')
-      .required('Confirm password is required'),
+      .oneOf([Yup.ref("newPassword")], "Passwords must match")
+      .required("Confirm password is required"),
   });
 
   const formik = useFormik({
     initialValues: {
-      oldPassword: '',
-      newPassword: '',
-      confirmNewPassword: '',
+      oldPassword: "",
+      newPassword: "",
+      confirmNewPassword: "",
     },
     validationSchema,
     onSubmit: async (values) => {
       try {
         setIsSubmitting(true);
         setServerError(null);
-
-        await clientApi.updateMyPassword({
-          oldPassword: values.oldPassword,
-          newPassword: values.newPassword,
-          confirmNewPassword: values.confirmNewPassword,
-        });
+        if (userRole === "CLIENT") {
+          await clientApi.updateMyPassword({
+            oldPassword: values.oldPassword,
+            newPassword: values.newPassword,
+            confirmNewPassword: values.confirmNewPassword,
+          });
+        } else {
+          await clinicalApi.updateClinicalPassword({
+            oldPassword: values.oldPassword,
+            newPassword: values.newPassword,
+            confirmNewPassword: values.confirmNewPassword,
+          });
+        }
 
         toast.success("Password changed successfully!");
         if (onSuccess) onSuccess();
@@ -158,7 +172,8 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               error={
-                formik.touched.confirmNewPassword && formik.errors.confirmNewPassword
+                formik.touched.confirmNewPassword &&
+                formik.errors.confirmNewPassword
                   ? formik.errors.confirmNewPassword
                   : undefined
               }
@@ -177,15 +192,17 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           </Button>
           <Button
             type="submit"
-            className={`text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-[10px] ${!formik.isValid || isSubmitting ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
-              }`}
+            className={`text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-[10px] ${
+              !formik.isValid || isSubmitting
+                ? "opacity-50 cursor-not-allowed"
+                : "cursor-pointer"
+            }`}
             disabled={!formik.isValid || isSubmitting}
           >
-            {isSubmitting ? 'Updating...' : 'Update Password'}
+            {isSubmitting ? "Updating..." : "Update Password"}
           </Button>
         </div>
       </form>
     </div>
   );
 };
-

@@ -4,6 +4,8 @@ import { useFormik } from "formik";
 import { ClinicianDto } from "@dto/Clinician.dto";
 import { useState, useEffect } from "react";
 import { statesAndCities } from "@data/data";
+import { toast } from "react-toastify";
+import ClinicalApi from "@api/clinicalApi";
 
 interface AddNPractitionerModelProps {
   isOpen: number;
@@ -13,6 +15,7 @@ interface AddNPractitionerModelProps {
   imagePreview?: string | null;
   edit?: boolean;
   onClose: (val: number) => void;
+  clinicianData?: any;
 }
 
 const ClinicianModal = ({
@@ -20,13 +23,12 @@ const ClinicianModal = ({
   onClose,
   heading,
   edit,
+  clinicianData,
 }: AddNPractitionerModelProps) => {
   const [licenseDetailsModal, setLicenseDetailsModal] = useState(false);
   const [availableCities, setAvailableCities] = useState<
     { value: string; label: string }[]
   >([]);
-
-  // Create an array of state options for the select dropdown
   const stateOptions = [
     { value: "", label: "Select State" },
     ...Object.keys(statesAndCities).map((state) => ({
@@ -34,21 +36,61 @@ const ClinicianModal = ({
       label: state.charAt(0).toUpperCase() + state.slice(1).replace(/-/g, " "),
     })),
   ];
+  const initialValues = clinicianData
+    ? {
+        fullName: clinicianData.full_name || "",
+        practiceName: clinicianData.practice_name || "",
+        email: clinicianData.email || "",
+        phoneNumber: clinicianData.phone_number || "",
+        practiceStreetAddress: clinicianData.practice_street_address || "",
+        zipCode: clinicianData.zip_code || "",
+        state: clinicianData.state || "",
+        city: clinicianData.city || "",
+      }
+    : new ClinicianDto();
 
   const formik = useFormik({
-    initialValues: new ClinicianDto(),
+    initialValues,
     validationSchema: ClinicianDto.yupSchema(),
-    onSubmit: (values, { resetForm }) => {
-      console.log("Form submitted with values:", values);
+    onSubmit: async (values, { resetForm }) => {
+      try {
+        if (!clinicianData) {
+          toast.error("No clinician data available");
+          return;
+        }
+        const clinicalApi = new ClinicalApi();
 
-      setLicenseDetailsModal(true);
+        const updatedData = {
+          ...clinicianData,
+          full_name: values.fullName,
+          practice_name: values.practiceName,
+          email: values.email,
+          phone_number: values.phoneNumber,
+          practice_street_address: values.practiceStreetAddress,
+          city: values.city,
+          state: values.state,
+          zip_code: values.zipCode,
+          is_active:
+            typeof clinicianData.is_active === "boolean"
+              ? clinicianData.is_active
+              : true,
+        };
+        const response = await clinicalApi.updateClinician(updatedData);
 
-      resetForm();
-      onClose(2);
+        if (response?.data && response.data.uuid) {
+          toast.success("Clinician information updated successfully");
+          onClose(0);
+        } else {
+          console.error("Unexpected response structure:", response);
+          toast.error("Failed to update clinician information.");
+        }
+      } catch (error) {
+        console.error("Error updating clinician:", error);
+        toast.error(`Error updating clinician`);
+      }
     },
+    enableReinitialize: true,
   });
-
-  // Update available cities when state selection changes
   useEffect(() => {
     const selectedState = formik.values.state;
     if (selectedState && statesAndCities[selectedState]) {
@@ -56,13 +98,24 @@ const ClinicianModal = ({
         { value: "", label: "Select City" },
         ...statesAndCities[selectedState],
       ]);
-
-      // Reset city selection when state changes
-      formik.setFieldValue("city", "");
     } else {
       setAvailableCities([{ value: "", label: "Select City" }]);
     }
   }, [formik.values.state]);
+
+  useEffect(() => {
+    if (clinicianData && clinicianData.state && clinicianData.city) {
+      if (statesAndCities[clinicianData.state]) {
+        const citiesList = statesAndCities[clinicianData.state];
+        setAvailableCities([
+          { value: "", label: "Select City" },
+          ...citiesList,
+        ]);
+
+        formik.setFieldValue("city", clinicianData.city);
+      }
+    }
+  }, [clinicianData]);
 
   if (isOpen !== 1) return null;
 
@@ -185,17 +238,6 @@ const ClinicianModal = ({
                     disabled={!formik.values.state}
                   />
                 </div>
-
-                {/* <Input
-                  labelText="Zip Code"
-                  labelClass="block text-sm font-medium text-gray-700"
-                  name="zipCode"
-                  type="text"
-                  placeholder="000000"
-                  className="block w-full p-2 rounded-md border-gray-300"
-                  formik={formik}
-                  required
-                /> */}
               </div>
 
               <div className="flex space-x-2 justify-end h-[46px]">

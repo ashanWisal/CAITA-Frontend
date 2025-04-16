@@ -47,14 +47,19 @@ const ClinicianInfo = () => {
   };
 
   useEffect(() => {
-    if (id) {
+    if (currentUser?.user?._id) {
       fetchClinicianData();
     }
-  }, [id]);
+  }, [currentUser]);
 
-  useEffect(() => {
-    console.log("Clinician Information:", clinicianInformation);
-  }, [clinicianInformation]);
+  const handleModalClose = (val: number) => {
+    setClinicianInformationmodal(val === 1 ? 1 : null);
+    
+    // Refresh clinician data if modal was closed (not opened)
+    if (val !== 1) {
+      fetchClinicianData();
+    }
+  }
   return (
     <>
       <div className="bg-white p-4 px-5">
@@ -131,7 +136,7 @@ const ClinicianInfo = () => {
 
           <Button
             className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-full sm:w-[180px] rounded-lg text-white p-4 cursor-pointer"
-            onClick={() => setClinicianInformationmodal(1)}
+            onClick={() => setClinicianInformationmodal(3)}
           >
             Change Password
           </Button>
@@ -197,18 +202,20 @@ const ClinicianInfo = () => {
         {clinicianInformationmodal === 1 && (
           <ClinicianModal
             isOpen={clinicianInformationmodal}
-            onClose={setClinicianInformationmodal}
+            onClose={handleModalClose}
             heading={""}
             text={""}
+            clinicianData={clinicianInformation}
           />
         )}
 
         {clinicianInformationmodal === 2 && (
           <LicenseDetailsModal
             isOpen={clinicianInformationmodal}
-            onClose={setClinicianInformationmodal}
+            onClose={handleModalClose}
             heading={""}
             text={""}
+            clinicianData={clinicianInformation}             
           />
         )}
 
