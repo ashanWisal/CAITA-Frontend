@@ -70,4 +70,12 @@ export default class clinicalApi extends BaseApi {
     const { data } = await this.get(`${this.baseUrl}/${id}`);
     return data;
   }
+  async updateClinician(profileData: any) {
+    const { data } = await this.put(`${this.baseUrl}`, profileData);
+    return data;
+  }
+  async updateClinicalPassword(passwordData: any) {
+    const { data } = await this.post(`${this.baseUrl}/update-my-password`, passwordData);
+    return data;
+  }
 }

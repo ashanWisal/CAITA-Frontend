@@ -6,15 +6,19 @@ import LicenseLargeImg from "@assets/Images/LicenseLargeImg.png";
 
 import { useFormik } from "formik";
 import { LicenseDetailsDto } from "@dto/LicenseDetails.dto";
+import ClinicalApi from "@api/clinicalApi";
+import { toast } from "react-toastify";
+
 
 interface AddNPractitionerModelProps {
   isOpen: number;
   heading: string;
-  text: string;
+  text?: string;
   placeholder?: string;
   imagePreview?: string | null;
   edit?: boolean;
   onClose: (val: number) => void;
+  clinicianData?: any;
 }
 
 const LicenseDetailsModal = ({
@@ -22,16 +26,57 @@ const LicenseDetailsModal = ({
   onClose,
   heading,
   edit,
+  clinicianData,
 }: AddNPractitionerModelProps) => {
   const formik = useFormik({
-    initialValues: new LicenseDetailsDto(),
+    initialValues: clinicianData
+      ? {
+          stateOfLicensure: clinicianData?.state_of_license || "",
+          licenseNumber: clinicianData?.license_number || "",
+          licenseType: clinicianData?.license_type || "",
+          supervisorName: clinicianData?.supervisor_name || "",
+          supervisorLicenseNumber: clinicianData?.supervisor_license_number || "",
+          supervisorLicenseState: clinicianData?.state_of_supervisor_active_license || "",
+          supervisorEmail: clinicianData?.supervisors_email_address || "",
+        }
+      : new LicenseDetailsDto(),
+
     validationSchema: LicenseDetailsDto.yupSchema(),
-    onSubmit: (values, { resetForm }) => {
-      console.log("Form submitted with values:", values);
-      onClose(3);
-      resetForm();
+    enableReinitialize: true,
+
+    onSubmit: async (values, { resetForm }) => {
+      try {
+        const clinicalApi = new ClinicalApi();
+
+        const payload = {
+          ...clinicianData,
+          state_of_license: values?.stateOfLicensure,
+          license_number: values?.licenseNumber,
+          license_type: values?.licenseType,
+          supervisor_name: values?.supervisorName,
+          supervisor_license_number: values?.supervisorLicenseNumber,
+          state_of_supervisor_active_license: values?.supervisorLicenseState,
+          supervisors_email_address: values?.supervisorEmail,
+          is_active: Boolean(clinicianData?.is_active),
+          
+        };
+
+        const response = await clinicalApi.updateClinician(payload);
+
+        if (response?.data?.uuid) {
+          toast.success("License details updated successfully!");
+          onClose(3);
+          resetForm();
+        } else {
+          toast.error("Failed to update license details.");
+        }
+      } catch (error) {
+        console.error("Update error:", error);
+        toast.error("Something went wrong.");
+      }
     },
   });
+  
 
   if (!isOpen) return null;
 
