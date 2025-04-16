@@ -1,35 +1,66 @@
 import { Input, Select } from "@components/common";
 import { Image } from "@components/common/Image";
 import gallery_img from "@assets/Images/gallery_img.svg";
-import { useState } from "react";
+import FileApi from "@api/fileApi";
+import { useState, useEffect } from "react";
 
 const StepTwo = ({ form }: any) => {
   const [showSupervisor, setShowSupervisor] = useState(false);
-  const [licenseType, setLicenseType] = useState("");
+  const [preview, setPreview] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileApi = new FileApi();
 
-  // const handleLicenseTypeChange = (value: string) => {
-
-  //   if (value) {
-  //     setShowSupervisor(true);
-  //   } else {
-  //     setShowSupervisor(false);
-  //   }
-  // };
   const handleLicenseTypeChange = (value: string) => {
-    // Define the associate-level licenses
     const associateLicenses = [
       "LPC Associate",
       "LMFT Associate",
-      "Pos-Doc Fellow"
+      "Pos-Doc Fellow",
     ];
 
-    // Check if the selected license is in the associate-level list
     setShowSupervisor(associateLicenses.includes(value));
 
-    // Update Formik value
     form.setFieldValue("license_type", value);
   };
-  
+
+  useEffect(() => {
+    if (
+      form.values.license_image &&
+      typeof form.values.license_image === "string"
+    ) {
+      setPreview(form.values.license_image);
+    }
+  }, []);
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      try {
+        setIsUploading(true);
+
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            setPreview(reader.result as string);
+          };
+          reader.readAsDataURL(file);
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+        const result = await fileApi.UploadFile(formData);
+
+        const fileUrl = result.url || result.location;
+        form.setFieldValue("license_image", fileUrl);
+        form.setFieldTouched("license_image", true);
+      } catch (error) {
+        console.error("Error uploading file:", error);
+        form.setFieldError("license_image", "Failed to upload file");
+      } finally {
+        setIsUploading(false);
+      }
+    }
+  };
 
   return (
     <div className="">
@@ -62,7 +93,7 @@ const StepTwo = ({ form }: any) => {
 
         <div className="mb-4">
           <div className="w-full md:w-1/2">
-          <Select
+            <Select
               labelText="License Type"
               placeholder="Select license type"
               name="license_type"
@@ -70,6 +101,22 @@ const StepTwo = ({ form }: any) => {
               onChange={(e) => handleLicenseTypeChange(e.target.value)}
               value={form.values.license_type}
               options={[
+                {
+                  value: "MD",
+                  label: "MD (Medical Doctor)",
+                },
+                {
+                  value: "DO",
+                  label: "DO (Doctor of Osteopathic Medicine)",
+                },
+                {
+                  value: "NP",
+                  label: "NP (Nurse Practitioner)",
+                },
+                {
+                  value: "PA",
+                  label: "PA (Physician Assistant)",
+                },
                 {
                   value: "LPC",
                   label: "Licensed Professional Counselor (LPC)",
@@ -87,8 +134,6 @@ const StepTwo = ({ form }: any) => {
                   label: "Licensed Marriage and Family Therapist (LMFT)",
                 },
                 { value: "Psychologist", label: "Licensed Psychologist" },
-                { value: "MD", label: "Licensed Psychiatrist (MD)" },
-                { value: "Psychiatric Nurse Practitioner", label: "Psychiatric Nurse Practitioner" },
                 { value: "LPC Associate", label: "LPC Associate" },
                 { value: "LMFT Associate", label: "LMFT Associate" },
                 { value: "Pos-Doc Fellow", label: "Pos-Doc Fellow" },
@@ -172,26 +217,61 @@ const StepTwo = ({ form }: any) => {
               <div className="w-full">
                 <label className="md:w-[49%] h-[90px] sm:h-[114px] flex flex-col items-center justify-center border-2 border-dashed border-[#3C2998] bg-[#F8F7FD] rounded-lg cursor-pointer">
                   <div className="flex flex-col items-center justify-center">
-                    <Image
-                      src={gallery_img}
-                      alt="Gallery"
-                      width={30}
-                      height={30}
-                      className="sm:width-40 sm:height-40"
-                    />
+                    {isUploading ? (
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#3C2998]"></div>
+                        <p className="text-sm mt-1 text-[#3C2998]">
+                          Uploading...
+                        </p>
+                      </div>
+                    ) : preview ? (
+                      <img
+                        src={preview}
+                        alt="Preview"
+                        className="w-20 h-20 object-contain rounded-md"
+                      />
+                    ) : (
+                      <Image
+                        src={gallery_img}
+                        alt="Gallery"
+                        width={30}
+                        height={30}
+                        className="sm:width-40 sm:height-40"
+                      />
+                    )}
                   </div>
-                  <input
+                  <Input
                     type="file"
-                    className="border-0"
                     accept="image/*,application/pdf"
+                    name="license_image"
+                    className="hidden"
+                    wrapperClass="!border-0"
+                    onChange={handleFileChange}
+                    disabled={isUploading}
                   />
                 </label>
+                {form.touched.license_image && form.errors.license_image && (
+                  <div className="text-red-500 text-sm mt-1">
+                    {form.errors.license_image}
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="flex gap-3 sm:gap-4 pt-2">
               <div className="flex-shrink-0 pt-0.5">
-                <input type="checkbox" className="h-4 w-4 sm:h-5 sm:w-5" />
+                <input
+                  type="checkbox"
+                  name="supervisor_confirmation"
+                  checked={form.values.supervisor_confirmation || false}
+                  onChange={() =>
+                    form.setFieldValue(
+                      "supervisor_confirmation",
+                      !form.values.supervisor_confirmation
+                    )
+                  }
+                  className="h-4 w-4 sm:h-5 sm:w-5"
+                />
               </div>
               <p className="font-normal text-[#474747] text-xs sm:text-sm">
                 I confirm that my Licensed Supervisor is aware of my CAITA
