@@ -123,7 +123,6 @@ const StepZero = ({ form }: any) => {
           />
         </div>
 
-        {/* City Dropdown */}
         <div className="w-full md:w-1/2">
           <Select
             labelText="City"
@@ -131,7 +130,7 @@ const StepZero = ({ form }: any) => {
             name="city"
             formik={form}
             options={selectedState ? statesAndCities[selectedState] || [] : []}
-            disabled={!selectedState} // This disables the dropdown if no state is selected
+            disabled={!selectedState} 
             className={`ml-[2px] ${
               !selectedState ? "opacity-50 cursor-not-allowed" : ""
             }`}
@@ -139,6 +138,7 @@ const StepZero = ({ form }: any) => {
         </div>
       </div>
 
+      
       <div className="flex flex-col md:flex-row gap-4">
         <div className="w-full md:w-1/2 relative">
           <Input
@@ -150,16 +150,19 @@ const StepZero = ({ form }: any) => {
             className="pl-3 lg:pl-0"
             type={showPassword ? "text" : "password"}
           />
-          <p
-            className="absolute right-3 top-[55%] transform -translate-y-1/2 text-gray-500 cursor-pointer mt-2"
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            {showPassword ? (
-              <FiEyeOff size={18} className="sm:text-lg" />
-            ) : (
-              <BsEye size={18} className="sm:text-lg" />
-            )}
-          </p>
+          <div className="absolute right-3 top-7.5 h-10 flex items-center">
+            <button
+              type="button"
+              className="text-gray-500 focus:outline-none"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? (
+                <FiEyeOff size={18} className="sm:text-lg cursor-pointer" />
+              ) : (
+                <BsEye size={18} className="sm:text-lg cursor-pointer" />
+              )}
+            </button>
+          </div>
         </div>
         <div className="w-full md:w-1/2 relative">
           <Input
@@ -171,18 +174,22 @@ const StepZero = ({ form }: any) => {
             required
             type={showConfirmPassword ? "text" : "password"}
           />
-          <p
-            className="absolute right-3 top-[55%] transform -translate-y-1/2 text-gray-500 cursor-pointer mt-2"
-            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-          >
-            {showConfirmPassword ? (
-              <FiEyeOff size={18} className="sm:text-lg !text-center" />
-            ) : (
-              <BsEye size={18} className="sm:text-lg" />
-            )}
-          </p>
+          <div className="absolute right-3 top-7.5 h-10 flex items-center">
+            <button
+              type="button"
+              className="text-gray-500 focus:outline-none"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            >
+              {showConfirmPassword ? (
+                <FiEyeOff size={18} className="sm:text-lg cursor-pointer" />
+              ) : (
+                <BsEye size={18} className="sm:text-lg cursor-pointer" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
+
     </div>
   );
 };

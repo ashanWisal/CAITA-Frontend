@@ -3,12 +3,12 @@ import { RadioButton } from "@components/radiubtn/RadioButton";
 import { Toggle } from "@components/toggle";
 import { NotificationIcon } from "@svg";
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { NotificationSettingsApi } from "./api/NotificationSettingsApi";
 import {
   AlertSensitivity,
   NotificationSettings,
 } from "./types/notification-settings.type";
+import { toast } from "react-toastify";
 
 const NotificationsSettings = () => {
   const [isLoading, setIsLoading] = useState(true);

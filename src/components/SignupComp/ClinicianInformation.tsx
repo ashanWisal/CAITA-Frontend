@@ -1,6 +1,8 @@
+
+
 import { Button } from "@components/common";
 import { Image } from "@components/common/Image";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import signup_bg from "@assets/Images/signup_bg.jpg";
 import verification_icon from "@assets/Images/verification_icon.svg";
@@ -16,7 +18,6 @@ import { useDispatch } from "react-redux";
 import { updateLoader } from "@redux/slices/loaderSlice";
 import { toast } from "react-toastify";
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "react-router";
 
 const steps = [
   "Clinician Information",
@@ -64,6 +65,7 @@ const ClinicianInformation: React.FC = () => {
     },
   });
 
+  // Handle validation for each step
   const handleButtonClick = async () => {
     try {
       if (currentStep === 0) {
@@ -153,12 +155,20 @@ const ClinicianInformation: React.FC = () => {
 
       <div className="relative bg-white md:ml-24 md:mr-24 rounded-3xl pt-9 pb-16 top-[-50px] shadow-lg">
         {/* Stepper Navigation */}
-
         <div className="flex flex-wrap justify-center sm:justify-between mb-4 sm:mb-6 px-4 sm:px-8 md:px-16 lg:px-24">
           {steps.map((step, index) => (
             <div
               key={index}
-              className="flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0"
+              className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${
+                // Can go back to previous steps
+                index < currentStep ? "cursor-pointer" : ""
+              }`}
+              onClick={() => {
+                // Only allow navigation to previous steps
+                if (index < currentStep) {
+                  setCurrentStep(index);
+                }
+              }}
             >
               <div
                 className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${
@@ -181,6 +191,7 @@ const ClinicianInformation: React.FC = () => {
             </div>
           ))}
         </div>
+        
         <form className="max-w-8xl mx-[6%]" onSubmit={form?.handleSubmit}>
           <p className="font-semibold text-[20px] md:text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
             {steps[currentStep]}
@@ -192,7 +203,6 @@ const ClinicianInformation: React.FC = () => {
           {/* {currentStep === 1 && <StepOne form={form} />} */}
 
           {currentStep === 1 && <StepTwo form={form} />}
-
           {currentStep === 2 && (
             <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">
               <div className="flex justify-center">
@@ -210,10 +220,8 @@ const ClinicianInformation: React.FC = () => {
                 reviewing your details to ensure a secure and seamless
                 experience with CAITA.
               </p>
-        
             </div>
           )}
-          
 
           <div className="mt-6 flex md:justify-end">
             {currentStep < steps.length - 1 ? (
@@ -228,10 +236,9 @@ const ClinicianInformation: React.FC = () => {
               ""
             )}
           </div>
-          
 
           {currentStep === 0 && (
-            <div className="flex md:justify-center mt-4">
+            <div className="flex justify-center mt-4">
               <p className="font-normal text-[16px]">
                 Already have an account?{" "}
                 <a

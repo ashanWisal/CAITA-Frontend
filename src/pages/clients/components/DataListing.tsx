@@ -1,6 +1,7 @@
 import { ROUTE_CLIENTS_DETAILS } from "@routes/Constants";
-import { KeyIcon, PencilIcon, ActionDeleteIcon } from "@svg";
+import {  PencilIcon, ActionDeleteIcon, EditPasswordIcon } from "@svg";
 import { NavigateFunction } from "react-router";
+import { RiLockPasswordLine } from "react-icons/ri";
 
 interface DataListingProps {
   handleEditClick: (row: any) => void;
@@ -110,7 +111,7 @@ export const DataListing = ({
                 }}
                 title="Reset Password"
               >
-                <KeyIcon />
+              <EditPasswordIcon  />
               </div>
               <div
                 className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"

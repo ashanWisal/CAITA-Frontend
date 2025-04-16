@@ -70,7 +70,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
           {location.pathname === "/caita-chat" && (
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] mr-16 w-[201px] h-[44px]">
               <PlusIcon />
-              <p className="text-[#B22222] text-[14px] font-medium">
+              <p className="text-[#B22222] text-[14px] font-medium cursor-pointer">
                 Emergency Contact
               </p>
             </div>
