@@ -241,7 +241,11 @@ const ClinicianInfo = () => {
 
           <div className="mt-4">
             <p className="text-sm text-gray-500 mb-2">License Image</p>
-            <img src={license_imge_blue} alt="license_imge_blue" />
+            <img
+              src={clinicianInformation?.license_image || license_imge_blue}
+              alt="License Image"
+              className="max-w-full h-auto"
+            />
           </div>
         </div>
 
@@ -250,7 +254,7 @@ const ClinicianInfo = () => {
             isOpen={clinicianInformationmodal}
             onClose={handleModalClose}
             heading={""}
-            text={""}
+            text={"Edit Clinician Information"}
             clinicianData={clinicianInformation}
           />
         )}
@@ -260,7 +264,6 @@ const ClinicianInfo = () => {
             isOpen={clinicianInformationmodal}
             onClose={handleModalClose}
             heading={""}
-            text={""}
             clinicianData={clinicianInformation}
           />
         )}

@@ -60,4 +60,21 @@ export class VacationModeApi extends BaseApi {
             throw error;
         }
     }
+
+    async getMyClinicianVacationSettings() {
+        try {
+          const { data } = await this.get(`${this.baseUrl}/settings-for-client`);
+          return {
+            success: true,
+            data: data.data,
+          };
+        } catch (error: any) {
+          console.error("Error fetching vacation settings:", error);
+          return {
+            success: false,
+            message: error.message || "Failed to fetch vacation settings",
+            data: null,
+          };
+        }
+      }
 }

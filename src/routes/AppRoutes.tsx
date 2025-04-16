@@ -40,8 +40,16 @@ import {
   ROUTE_WHY_CAITA,
 } from "./Constants";
 import { VactionMode } from "@pages/vactionMode";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/store";
+import ClientDashboard from "@pages/clients/components/ClientDashboard";
 
 export const AppRoutes = () => {
+  // Get current user data from Redux store to determine role
+  const userInfo = useSelector((state: RootState) => state.user_store?.user_info);
+  const userRole = userInfo?.role;
+  const isClient = userRole === "CLIENT";
+
   return (
     <>
       <Routes>
@@ -120,7 +128,7 @@ export const AppRoutes = () => {
           path={ROUTE_DASHBOARD}
           element={
             <DashboardLayout>
-              <Dashboard />
+              {isClient ? <ClientDashboard /> : <Dashboard />}
             </DashboardLayout>
           }
         />

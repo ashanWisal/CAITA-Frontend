@@ -2,7 +2,7 @@ import { Input, Select } from "@components/common";
 import { Image } from "@components/common/Image";
 import gallery_img from "@assets/Images/gallery_img.svg";
 import FileApi from "@api/fileApi";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const StepTwo = ({ form }: any) => {
   const [showSupervisor, setShowSupervisor] = useState(false);
@@ -31,18 +31,19 @@ const StepTwo = ({ form }: any) => {
     }
   }, []);
 
+  const isUploadingRef = useRef(false);
+
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
 
-    if (file) {
-      try {
-        setIsUploading(true);
+    if (file && !isUploadingRef.current) {
+      isUploadingRef.current = true;
+      setIsUploading(true);
 
+      try {
         if (file.type.startsWith("image/")) {
           const reader = new FileReader();
-          reader.onloadend = () => {
-            setPreview(reader.result as string);
-          };
+          reader.onloadend = () => setPreview(reader.result as string);
           reader.readAsDataURL(file);
         }
 
@@ -58,6 +59,7 @@ const StepTwo = ({ form }: any) => {
         form.setFieldError("license_image", "Failed to upload file");
       } finally {
         setIsUploading(false);
+        isUploadingRef.current = false;
       }
     }
   };

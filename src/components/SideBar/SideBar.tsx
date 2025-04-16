@@ -51,20 +51,18 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
   const userRole = useSelector((state: RootState) => state.user_store?.user_info.role);  
 
   const baseMenuItems: MenuItem[] = [
- 
-    ...(userRole !== "CLIENT" ? [{
+    // Dashboard is available for ALL users now, including clients
+    {
       id: "dashboard",
       label: "Dashboard",
       link: ROUTE_DASHBOARD,
       icon: DashBoardIcon,
-  
-  }]: []),
+    },
     ...(userRole !== "CLIENT" ? [{
         id: "clients",
         label: "Clients",
         link: ROUTE_CLIENTS,
         icon: ClientsIcon,
-    
     }]: []),
    
     ...(userRole !== "CLINICAL" ? [{

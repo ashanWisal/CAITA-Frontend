@@ -1,5 +1,6 @@
 import BaseApi from "@api/baseApi";
 import { CreateClientDto } from "../dtos/Client.dto";
+import { DashboardStatsResponse } from "@pages/Dashboard/types/dashboard.types";
 
 export class ClientApi extends BaseApi {
   private baseUrl: string = "clients";
@@ -49,39 +50,61 @@ export class ClientApi extends BaseApi {
   }
 
   async updateClientStatus(updateData: any) {
-    const { data } = await this.put(`${this.baseUrl}/update-status`, updateData);
-    return data;
-  }
-
-  async deleteClients(ids: string[], clinicalId: string, deleteReason?: string) {
-    const { data } = await this.delete(this.baseUrl,
-      { _ids: ids, deleteReason: deleteReason || `Deleted by clinical: ${clinicalId}` },
+    const { data } = await this.put(
+      `${this.baseUrl}/update-status`,
+      updateData
     );
     return data;
   }
 
+  async deleteClients(
+    ids: string[],
+    clinicalId: string,
+    deleteReason?: string
+  ) {
+    const { data } = await this.delete(this.baseUrl, {
+      _ids: ids,
+      deleteReason: deleteReason || `Deleted by clinical: ${clinicalId}`,
+    });
+    return data;
+  }
+
   async updateMyPassword(passwordData: any) {
-    const { data } = await this.post(`${this.baseUrl}/update-my-password`, passwordData);
+    const { data } = await this.post(
+      `${this.baseUrl}/update-my-password`,
+      passwordData
+    );
     return data;
   }
 
   async resetClientPassword(passwordData: any) {
-    const { data } = await this.post(`${this.baseUrl}/reset-client-password`, passwordData);
+    const { data } = await this.post(
+      `${this.baseUrl}/reset-client-password`,
+      passwordData
+    );
     return data;
   }
 
   async updateMyProfile(profileData: any) {
-    const { data } = await this.put(`${this.baseUrl}/update-profile`, profileData);
+    const { data } = await this.put(
+      `${this.baseUrl}/update-profile`,
+      profileData
+    );
     return data;
   }
 
   async forgotPassword(email: string) {
-    const { data } = await this.post(`${this.baseUrl}/forgot-password`, { email });
+    const { data } = await this.post(`${this.baseUrl}/forgot-password`, {
+      email,
+    });
     return data;
   }
 
   async resetPassword(resetData: any) {
-    const { data } = await this.post(`${this.baseUrl}/reset-password`, resetData);
+    const { data } = await this.post(
+      `${this.baseUrl}/reset-password`,
+      resetData
+    );
     return data;
   }
 }

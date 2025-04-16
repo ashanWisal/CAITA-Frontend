@@ -78,4 +78,45 @@ export default class clinicalApi extends BaseApi {
     const { data } = await this.post(`${this.baseUrl}/update-my-password`, passwordData);
     return data;
   }
+
+   async getClientDashboardStats(): Promise<DashboardStatsResponse> {
+      try {
+        const { data } = await this.get(`${this.baseUrl}/client-dashboard`);
+        return {
+          success: true,
+          message: "Dashboard statistics fetched successfully",
+          data: data.data || {
+            totalClients: 0,
+            newClients: 0,
+            activeClients: 0,
+            caitaUsed: 0,
+            totalClientsPercentage: 0,
+            newClientsPercentage: 0,
+            activeClientsPercentage: 0,
+            caitaUsedPercentage: 0,
+            monthlyStats: [],
+            weeklyCAITAStats: [],
+          },
+        };
+      } catch (error: any) {
+        console.error("Error fetching client dashboard stats:", error);
+        return {
+          success: false,
+          message: error.message || "Failed to fetch dashboard statistics",
+          data: {
+            totalClients: 0,
+            newClients: 0,
+            activeClients: 0,
+            caitaUsed: 0,
+            totalClientsPercentage: 0,
+            newClientsPercentage: 0,
+            activeClientsPercentage: 0,
+            caitaUsedPercentage: 0,
+            monthlyStats: [],
+            weeklyCAITAStats: [],
+          },
+        };
+      }
+    }
+  
 }

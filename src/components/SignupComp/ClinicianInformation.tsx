@@ -1,23 +1,20 @@
-
-
 import { Button } from "@components/common";
 import { Image } from "@components/common/Image";
 import React, { useState } from "react";
 
+import ClinicalApi from "@api/clinicalApi";
 import signup_bg from "@assets/Images/signup_bg.jpg";
 import verification_icon from "@assets/Images/verification_icon.svg";
 import white_logo from "@assets/Images/white_logo.svg";
-import { useFormik } from "formik";
-import { ClinicianInformationDto } from "@dto/ClinicianInformation.dto";
 import StepZero from "@components/SignupComp/StepZero";
-import StepOne from "./StepOne";
-import StepTwo from "./StepTwo";
-import { ROUTE_HOME } from "@routes/Constants";
-import ClinicalApi from "@api/clinicalApi";
-import { useDispatch } from "react-redux";
+import { ClinicianInformationDto } from "@dto/ClinicianInformation.dto";
 import { updateLoader } from "@redux/slices/loaderSlice";
-import { toast } from "react-toastify";
+import { ROUTE_HOME } from "@routes/Constants";
 import { useMutation } from "@tanstack/react-query";
+import { useFormik } from "formik";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import StepTwo from "./StepTwo";
 
 const steps = [
   "Clinician Information",
@@ -76,6 +73,7 @@ const ClinicianInformation: React.FC = () => {
           "email",
           "phone_number",
           "practice_street_address",
+          "city",
           "zip_code",
           "password",
           "confirmPassword",
@@ -191,7 +189,7 @@ const ClinicianInformation: React.FC = () => {
             </div>
           ))}
         </div>
-        
+
         <form className="max-w-8xl mx-[6%]" onSubmit={form?.handleSubmit}>
           <p className="font-semibold text-[20px] md:text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
             {steps[currentStep]}
