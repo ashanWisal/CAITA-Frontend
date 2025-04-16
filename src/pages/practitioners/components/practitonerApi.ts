@@ -1,11 +1,11 @@
 import BaseApi from "@api/baseApi";
-import { CreatePractitionerDto } from "@dto/Practitioner.dto";
+import { PractitionerDto } from "@dto/Practitioner.dto";
 
 
 export class PractitionerApi extends BaseApi {
   private baseUrl: string = "practitioners";
 
-  async createPractitioner(dto: CreatePractitionerDto) {
+  async createPractitioner(dto: PractitionerDto) {
     try {
       const { data } = await this.post(this.baseUrl, dto);
       return data;
