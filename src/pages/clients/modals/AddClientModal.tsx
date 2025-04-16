@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { ClientApi } from "../api/clientApi";
 import { ClientValidationSchema, CreateClientDto } from "../dtos/Client.dto";
+import usaFlage from "@assets/Images/usa_flag.svg";
 
 interface AddNewClientModelProps {
   isOpen: boolean;
@@ -130,8 +131,8 @@ export const AddNewClientModel = ({
           (Array.isArray(error.response?.data?.errors)
             ? error.response?.data?.errors.join(", ")
             : edit
-              ? "Failed to update client"
-              : "Failed to create client");
+            ? "Failed to update client"
+            : "Failed to create client");
 
         setServerError(errorMessage);
         toast.error(errorMessage);
@@ -178,7 +179,7 @@ export const AddNewClientModel = ({
           confirmPassword: "",
           profilePicture: null,
           isActive: true,
-        }
+        },
       });
       setImagePreview(null);
     }
@@ -330,23 +331,31 @@ export const AddNewClientModel = ({
               required
             />
 
-            <Input
-              labelText="Phone Number"
-              labelClass="block text-sm font-medium text-gray-700"
-              name="phoneNumber"
-              type="tel"
-              placeholder="Enter Phone Number"
-              className="block w-full p-2 rounded-md border-gray-300"
-              formik={formik}
-              required
-            />
+            <div className="relative">
+              <img
+                src={usaFlage}
+                alt="flag"
+                className="absolute left-3 top-12 transform -translate-y-1/2 w-8 h-10 z-10"
+              />
+              <Input
+                labelText="Phone Number"
+                labelClass="block text-sm font-medium text-gray-700"
+                name="phoneNumber"
+                type="tel"
+                value="+61 "
+                placeholder="Enter Phone Number"
+                className="block w-full p-2  rounded-md border-gray-300 pl-10"
+                formik={formik}
+                required
+              />
+            </div>
 
             <Input
               labelText="Date of Birth"
               labelClass="block text-sm font-medium text-gray-700"
               name="dob"
               type="date"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 "
               formik={formik}
               required
             />
@@ -399,7 +408,7 @@ export const AddNewClientModel = ({
                   onBlur={formik.handleBlur}
                   error={
                     formik.touched.confirmPassword &&
-                      formik.errors.confirmPassword
+                    formik.errors.confirmPassword
                       ? formik.errors.confirmPassword
                       : undefined
                   }
@@ -418,8 +427,8 @@ export const AddNewClientModel = ({
               {isSubmitting
                 ? "Processing..."
                 : edit
-                  ? "Update Client"
-                  : "Add Client"}
+                ? "Update Client"
+                : "Add Client"}
             </Button>
             <Button
               type="button"

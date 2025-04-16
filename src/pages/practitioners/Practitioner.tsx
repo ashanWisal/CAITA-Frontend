@@ -8,7 +8,7 @@ import { ConfirmModal } from "@components/Modals/ConfirmModal/ConfirmModal";
 // import { PractitionerModel } from "@components/Modals/PractitionerModel";
 import ResetPractitionerPasswordModal from "@components/Modals/ResetPractitionerPasswordModal/ResetPractitionerPasswordModal";
 // import { DataListing } from "@components/Practitioner/DataListing";
-import { CreatePractitionerDto } from "@dto/Practitioner.dto";
+import { PractitionerDto } from "@dto/Practitioner.dto";
 import { RootState } from "@redux/store";
 import { FilterIcon, PractitionerWhiteIcon } from "@svg";
 import { useEffect, useState } from "react";
@@ -48,13 +48,13 @@ const Practitioners = () => {
   const [isAddNewPractitionerModelOpen, setIsAddNewPractitionerModelOpen] = useState(false);
   const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [practitioners, setPractitioners] = useState<CreatePractitionerDto[]>([]);
+  const [practitioners, setPractitioners] = useState<PractitionerDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalRows, setTotalRows] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedPractitioner, setSelectedPractitioner] = useState<CreatePractitionerDto | null>(null);
+  const [selectedPractitioner, setSelectedPractitioner] = useState<PractitionerDto | null>(null);
   const [editMode, setEditMode] = useState(false);
   const [selectedPractitionersForDelete, setSelectedPractitionersForDelete] = useState<string[]>([]);
 
@@ -106,7 +106,7 @@ const Practitioners = () => {
   };
 
   // Transform backend data to match PractitionerDataProps format
-  const mapBackendToPractitionerProps = (backendData: BackendPractitionerData[]): CreatePractitionerDto[] => {
+  const mapBackendToPractitionerProps = (backendData: BackendPractitionerData[]): PractitionerDto[] => {
     return backendData.map(practitioner => {
       // Here we're explicitly casting the gender to the expected type
       const typedGender = practitioner.gender as "male" | "female" | "other";
@@ -157,18 +157,18 @@ const Practitioners = () => {
     setIsAddNewPractitionerModelOpen(!isAddNewPractitionerModelOpen);
   };
 
-  const handleEditClick = (practitioner: CreatePractitionerDto) => {
+  const handleEditClick = (practitioner: PractitionerDto) => {
     setSelectedPractitioner(practitioner);
     setEditMode(true);
     setIsAddNewPractitionerModelOpen(true);
   };
 
-  const handleResetPasswordClick = (practitioner: CreatePractitionerDto) => {
+  const handleResetPasswordClick = (practitioner: PractitionerDto) => {
     setSelectedPractitioner(practitioner);
     setIsResetPasswordModalOpen(true);
   };
 
-  const handleDeleteClick = (practitioner: CreatePractitionerDto) => {
+  const handleDeleteClick = (practitioner: PractitionerDto) => {
     setSelectedPractitionersForDelete([practitioner.id || '']);
     setIsDeleteModalOpen(true);
   };
@@ -324,7 +324,7 @@ const Practitioners = () => {
           isOpen={isResetPasswordModalOpen}
           onClose={() => setIsResetPasswordModalOpen(false)}
           practitionerId={selectedPractitioner.id || ''}
-          practitionerName={`${selectedPractitioner.firstName} ${selectedPractitioner.lastName}`}
+          practitionerName={`${selectedPractitioner.practice_name}`}
           onSuccess={handleAddSuccess}
         />
       )}
