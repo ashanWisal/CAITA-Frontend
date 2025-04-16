@@ -242,16 +242,16 @@ const ChatUI = () => {
   const handleNewChat = async (customName?: string): Promise<void> => {
     try {
       const tempId = `temp-${Date.now()}`;
-      // const newChatData: Chat = {
-      //   _id: tempId,
-      //   name: customName || "New conversation",
-      //   description: "Starting a new conversation...",
-      //   lastActivityAt: new Date().toISOString(),
-      //   createdAt: new Date().toISOString(),
-      //   messageCount: 0,
-      // };
+      const newChatData: Chat = {
+        _id: tempId,
+        name: customName || "New conversation",
+        description: "Starting a new conversation...",
+        lastActivityAt: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        messageCount: 0,
+      };
 
-      // setChatList((prev) => [newChatData, ...prev]);
+      setChatList((prev) => [newChatData, ...prev]);
       setCurrentChat(tempId);
       setMessageHistory([]);
 
