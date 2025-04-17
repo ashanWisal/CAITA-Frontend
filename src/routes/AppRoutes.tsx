@@ -170,7 +170,7 @@ export const AppRoutes = () => {
         />
 
         <Route
-          path={ROUTE_PROFILE}
+           path={`${ROUTE_PROFILE}/:id`}
           element={
             <DashboardLayout>
               <Profile />

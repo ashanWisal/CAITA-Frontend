@@ -8,8 +8,7 @@ import LicenseDetailsModal from "./LicenseDetailsModal";
 import { ChangePasswordModal } from "@pages/clients/modals/ChangePasswordModal";
 import ClinicalApi from "@api/clinicalApi";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@redux/store";
-import { toast } from "react-toastify";
+ import { toast } from "react-toastify";
 import { useParams } from "react-router";
 import { updateLoader } from "@redux/slices/loaderSlice";
 // import ChangePasswordModal from "./ChangePasswordModal";
@@ -22,17 +21,13 @@ const ClinicianInfo = () => {
   const dispatch = useDispatch();
 
   const clinicalApi = new ClinicalApi();
-  const { id } = useParams<{ id: string }>();
-
-  const currentUser = useSelector(
-    (state: RootState) => state.user_store?.user_info
-  );
+  const { id } = useParams();  
 
   const fetchClinicianData = async () => {
     try {
       dispatch(updateLoader(true));
       const response = await clinicalApi.getClinicalById(
-        currentUser?.user?._id || ""
+        id || ""
       );
       dispatch(updateLoader(false));
 
@@ -50,15 +45,13 @@ const ClinicianInfo = () => {
   };
 
   useEffect(() => {
-    if (currentUser?.user?._id) {
+    if (id) {      
       fetchClinicianData();
     }
-  }, [currentUser]);
+  }, [id]);
 
   const handleModalClose = (val: number) => {
     setClinicianInformationmodal(val === 1 ? 1 : null);
-
-    // Refresh clinician data if modal was closed (not opened)
     if (val !== 1) {
       fetchClinicianData();
     }

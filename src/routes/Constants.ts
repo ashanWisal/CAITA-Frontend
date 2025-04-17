@@ -10,15 +10,15 @@ export const ROUTE_SIGNUP="/signup"
 // dashboard routes
 export const ROUTE_DASHBOARD = '/dashboard';
 export const ROUTE_CLIENTS = '/clients';
-export const ROUTE_CLIENTS_DETAILS = '/clients/:id'; 
+export const ROUTE_CLIENTS_DETAILS = '/clients'; 
 export const ROUTE_CLIENTS_INTERVENTIONS = '/clientinterventions';
 export const ROUTE_CRISIS_ALERT = '/crisisalert';
 export const ROUTE_PRACTITIONER = '/practitioners';
-export const ROUTE_PRACTITIONERS_DETAILS = '/practitioners/:id';
+export const ROUTE_PRACTITIONERS_DETAILS = '/practitioners';
 export const ROUTE_VACATION_MODE = '/vacationmode';
 export const ROUTE_NOTIFICATION_SETTING = '/notificationsetting';
 export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
-export const ROUTE_PROFILE='/profile/:id';
+export const ROUTE_PROFILE='/profile';
 export const ROUTE_CAITA_CHAT="/caita-chat";
 export const ROUTE_CLINICIANS="/clinicians/:id";
 
