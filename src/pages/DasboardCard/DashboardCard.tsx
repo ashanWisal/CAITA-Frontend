@@ -1,6 +1,5 @@
 import React from "react";
 import { ArrowDownIcon, ArrowRiseIcon } from "@svg";
-
 interface CardProps {
   label: string;
   value: number;

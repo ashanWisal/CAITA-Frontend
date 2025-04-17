@@ -12,15 +12,17 @@ interface LayoutProps {
 
 const BaseLayout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
-  const loader = useSelector(isLoader)
-  const hideLayout = location.pathname === "/Login" || location.pathname === "/signup";
+  const loader = useSelector(isLoader);
+  const hideLayout =
+    location.pathname === "/Login" || location.pathname === "/signup";
 
   return (
     <div className="flex flex-col min-h-screen w-full">
       {!hideLayout && <Navbar />}
       <div className="w-full">
-      {loader && <Loader />}
-        {children}</div>
+        {loader && <Loader />}
+        {children}
+      </div>
       {!hideLayout && <Footer />}
     </div>
   );

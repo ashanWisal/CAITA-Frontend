@@ -29,8 +29,12 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const user = useSelector((state: RootState) => state.user_store?.user_info?.user);
-  const userRole = useSelector((state: RootState) => state.user_store?.user_info?.role);  
+  const user = useSelector(
+    (state: RootState) => state.user_store?.user_info?.user
+  );
+  const userRole = useSelector(
+    (state: RootState) => state.user_store?.user_info?.role
+  );
   const userId = user?._id;
 
   const userName =
@@ -70,7 +74,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
           {location.pathname === "/caita-chat" && (
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] mr-16 w-[201px] h-[44px]">
               <PlusIcon />
-              <p className="text-[#B22222] text-[14px] font-medium cursor-pointer">
+              <p className="text-[#B22222] text-[14px] font-medium">
                 Emergency Contact
               </p>
             </div>
@@ -81,9 +85,9 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
               className="flex items-center gap-2 cursor-pointer"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             >
-              <img 
-                src={user?.profilePicture || ProfileImage} 
-                alt="Profile" 
+              <img
+                src={user?.profilePicture || ProfileImage}
+                alt="Profile"
                 className="w-8 h-8 rounded-full object-cover"
               />
               <p className="text-[#6a6c6ee1]">{userName}</p>

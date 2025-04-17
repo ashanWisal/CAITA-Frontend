@@ -342,8 +342,7 @@ export const AddNewClientModel = ({
                 labelClass="block text-sm font-medium text-gray-700"
                 name="phoneNumber"
                 type="tel"
-                value="+61 "
-                placeholder="Enter Phone Number"
+                placeholder="+61"
                 className="block w-full p-2  rounded-md border-gray-300 pl-10"
                 formik={formik}
                 required

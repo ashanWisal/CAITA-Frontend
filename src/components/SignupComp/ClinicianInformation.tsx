@@ -152,17 +152,14 @@ const ClinicianInformation: React.FC = () => {
       </div>
 
       <div className="relative bg-white md:ml-24 md:mr-24 rounded-3xl pt-9 pb-16 top-[-50px] shadow-lg">
-        {/* Stepper Navigation */}
         <div className="flex flex-wrap justify-center sm:justify-between mb-4 sm:mb-6 px-4 sm:px-8 md:px-16 lg:px-24">
           {steps.map((step, index) => (
             <div
               key={index}
               className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${
-                // Can go back to previous steps
                 index < currentStep ? "cursor-pointer" : ""
               }`}
               onClick={() => {
-                // Only allow navigation to previous steps
                 if (index < currentStep) {
                   setCurrentStep(index);
                 }
@@ -194,12 +191,8 @@ const ClinicianInformation: React.FC = () => {
           <p className="font-semibold text-[20px] md:text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
             {steps[currentStep]}
           </p>
-
-          {/* Step-based Form Sections */}
           {currentStep === 0 && <StepZero form={form} />}
-
           {/* {currentStep === 1 && <StepOne form={form} />} */}
-
           {currentStep === 1 && <StepTwo form={form} />}
           {currentStep === 2 && (
             <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">

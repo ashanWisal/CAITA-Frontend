@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaPlus, FaMinus } from "react-icons/fa";
+import { FaMinus, FaPlus } from "react-icons/fa";
 
 const faqs = [
   {
@@ -41,11 +41,24 @@ export default function FaqFix() {
               className="w-full flex  items-center p-4 text-left text-lg font-medium bg-white "
               onClick={() => toggleFAQ(index)}
             >
-              {openIndex === index ? <span className="cursor-pointer"><FaMinus /></span> :<span className="cursor-pointer">  <FaPlus /></span>}
-              <span className="ml-3 text-[18px] text-[#111827]">{faq?.question}</span>
+              {openIndex === index ? (
+                <span className="cursor-pointer">
+                  <FaMinus />
+                </span>
+              ) : (
+                <span className="cursor-pointer">
+                  {" "}
+                  <FaPlus />
+                </span>
+              )}
+              <span className="ml-3 text-[18px] text-[#111827]">
+                {faq?.question}
+              </span>
             </button>
             {openIndex === index && (
-              <div className="p-4 bg-gray-50 text-[#474747] text-[16px]">{faq?.answer}</div>
+              <div className="p-4 bg-gray-50 text-[#474747] text-[16px]">
+                {faq?.answer}
+              </div>
             )}
           </div>
         ))}

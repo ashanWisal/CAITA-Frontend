@@ -1,5 +1,4 @@
 import React from "react";
-
 interface RadioBtnProps {
   name?: string;
   value?: string;
@@ -7,7 +6,6 @@ interface RadioBtnProps {
   onChange?: () => void;
   disabled?: boolean;
 }
-
 export const RadioButton: React.FC<RadioBtnProps> = ({
   name = "radioOption",
   value,

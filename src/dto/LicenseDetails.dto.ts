@@ -6,7 +6,7 @@ export class LicenseDetailsDto {
   licenseType?: string;
   supervisorName?: string;
   supervisorLicenseNumber?: string;
-  supervisorLicenseState?: string;  
+  supervisorLicenseState?: string;
   supervisorEmail?: string;
 
   static yupSchema() {
@@ -15,8 +15,12 @@ export class LicenseDetailsDto {
       licenseNumber: Yup.string().required("License number is required"),
       licenseType: Yup.string().required("License type is required"),
       supervisorName: Yup.string().required("Supervisor's name is required"),
-      supervisorLicenseNumber: Yup.string().required("Supervisor's license number is required"),
-      supervisorLicenseState: Yup.string().required("Supervisor's license state is required"),  
+      supervisorLicenseNumber: Yup.string().required(
+        "Supervisor's license number is required"
+      ),
+      supervisorLicenseState: Yup.string().required(
+        "Supervisor's license state is required"
+      ),
       supervisorEmail: Yup.string()
         .email("Invalid email address")
         .required("Supervisor's email is required"),

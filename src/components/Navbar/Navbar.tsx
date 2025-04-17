@@ -14,13 +14,11 @@ import useCheckMobileScreen from "../../components/hooks/UseCheckMobileScreen";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { RxCross2 } from "react-icons/rx";
-
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isMobile = useCheckMobileScreen();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const isActive = (route: any) => location.pathname === route;
 
   const toggleMenu = () => {
@@ -34,7 +32,6 @@ const Navbar = () => {
     { name: "Features", route: ROUTE_FEATURES },
     { name: "Contact Us", route: ROUTE_CONTACT_US },
   ];
-
   const handleNavigation = (route: string) => {
     navigate(route);
     scrollTo(0, 0);
@@ -54,7 +51,7 @@ const Navbar = () => {
             onClick={() => navigate(ROUTE_HOME)}
           />
           <p className="text-center text-[#111827] text-xs md:text-sm font-normal">
-          ThinkAITA LLC
+            ThinkAITA LLC
           </p>
         </div>
 

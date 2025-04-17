@@ -1,5 +1,4 @@
 import * as Yup from 'yup';
-
 export class ClinicianDto {
   fullName?: string;
   practiceName?: string;
@@ -9,7 +8,6 @@ export class ClinicianDto {
   city?: string;
   state?: string;
   zipCode?: string;
-
   static yupSchema() {
     return Yup.object({
       fullName: Yup.string().required("Full name is required"),
