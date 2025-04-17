@@ -102,10 +102,11 @@ const Home = () => {
       </div>
 
       <div className="md:mb-20">
-        <ClientSupport 
-        heading="Client Support Features"
-        subheading=""
-        newData={newData} />
+        <ClientSupport
+          heading="Client Support Features"
+          subheading=""
+          newData={newData}
+        />
       </div>
 
       <div className="mt-4">

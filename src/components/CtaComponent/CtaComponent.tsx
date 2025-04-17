@@ -31,7 +31,7 @@ const CtaComponent: React.FC<CtaComponentProps> = ({
           <p className="text-[14px] sm:text-[16px] font-normal text-white mt-4 sm:mt-5 text-center sm:text-left px-6 sm:px-11">
             {paragraphOne}
           </p>
-          
+
           {location.pathname === "/pricing" && (
             <div className="mt-6 flex flex-col sm:flex-row gap-4 sm:pr-0 pr-0">
               <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 rounded-lg font-semibold text-[18px] w-[165px] h-[53px] cursor-pointer">

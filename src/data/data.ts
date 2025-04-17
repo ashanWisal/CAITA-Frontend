@@ -56,7 +56,6 @@ export const contactDetails = [
   { icon: GenderIcon, label: "Gender", value: "Female" },
   { icon: CalenderIcon, label: "Last Usage", value: "March 7, 2025 10:30Am" },
 ];
-
 export type PractitionerDataProps = {
   id: string;
   name: string;
@@ -124,359 +123,357 @@ export const statesAndCities: StatesData = {
     { value: "montgomery", label: "Montgomery" },
     { value: "mobile", label: "Mobile" },
     { value: "huntsville", label: "Huntsville" },
-    { value: "tuscaloosa", label: "Tuscaloosa" }
+    { value: "tuscaloosa", label: "Tuscaloosa" },
   ],
   alaska: [
     { value: "anchorage", label: "Anchorage" },
     { value: "fairbanks", label: "Fairbanks" },
     { value: "juneau", label: "Juneau" },
     { value: "sitka", label: "Sitka" },
-    { value: "ketchikan", label: "Ketchikan" }
+    { value: "ketchikan", label: "Ketchikan" },
   ],
   arizona: [
     { value: "phoenix", label: "Phoenix" },
     { value: "tucson", label: "Tucson" },
     { value: "scottsdale", label: "Scottsdale" },
     { value: "mesa", label: "Mesa" },
-    { value: "tempe", label: "Tempe" }
+    { value: "tempe", label: "Tempe" },
   ],
   arkansas: [
     { value: "little-rock", label: "Little Rock" },
     { value: "fayetteville", label: "Fayetteville" },
     { value: "fort-smith", label: "Fort Smith" },
     { value: "springdale", label: "Springdale" },
-    { value: "jonesboro", label: "Jonesboro" }
+    { value: "jonesboro", label: "Jonesboro" },
   ],
   california: [
     { value: "los-angeles", label: "Los Angeles" },
     { value: "san-francisco", label: "San Francisco" },
     { value: "san-diego", label: "San Diego" },
     { value: "sacramento", label: "Sacramento" },
-    { value: "san-jose", label: "San Jose" }
+    { value: "san-jose", label: "San Jose" },
   ],
   colorado: [
     { value: "denver", label: "Denver" },
     { value: "boulder", label: "Boulder" },
     { value: "colorado-springs", label: "Colorado Springs" },
     { value: "fort-collins", label: "Fort Collins" },
-    { value: "aurora", label: "Aurora" }
+    { value: "aurora", label: "Aurora" },
   ],
   connecticut: [
     { value: "hartford", label: "Hartford" },
     { value: "new-haven", label: "New Haven" },
     { value: "stamford", label: "Stamford" },
     { value: "bridgeport", label: "Bridgeport" },
-    { value: "waterbury", label: "Waterbury" }
+    { value: "waterbury", label: "Waterbury" },
   ],
   delaware: [
     { value: "wilmington", label: "Wilmington" },
     { value: "dover", label: "Dover" },
     { value: "newark", label: "Newark" },
     { value: "middletown", label: "Middletown" },
-    { value: "smyrna", label: "Smyrna" }
+    { value: "smyrna", label: "Smyrna" },
   ],
   florida: [
     { value: "miami", label: "Miami" },
     { value: "orlando", label: "Orlando" },
     { value: "tampa", label: "Tampa" },
     { value: "jacksonville", label: "Jacksonville" },
-    { value: "tallahassee", label: "Tallahassee" }
+    { value: "tallahassee", label: "Tallahassee" },
   ],
   georgia: [
     { value: "atlanta", label: "Atlanta" },
     { value: "savannah", label: "Savannah" },
     { value: "athens", label: "Athens" },
     { value: "macon", label: "Macon" },
-    { value: "augusta", label: "Augusta" }
+    { value: "augusta", label: "Augusta" },
   ],
   hawaii: [
     { value: "honolulu", label: "Honolulu" },
     { value: "hilo", label: "Hilo" },
     { value: "kailua", label: "Kailua" },
     { value: "kapolei", label: "Kapolei" },
-    { value: "kaneohe", label: "Kaneohe" }
+    { value: "kaneohe", label: "Kaneohe" },
   ],
   idaho: [
     { value: "boise", label: "Boise" },
     { value: "nampa", label: "Nampa" },
     { value: "idaho-falls", label: "Idaho Falls" },
     { value: "pocatello", label: "Pocatello" },
-    { value: "meridian", label: "Meridian" }
+    { value: "meridian", label: "Meridian" },
   ],
   illinois: [
     { value: "chicago", label: "Chicago" },
     { value: "springfield", label: "Springfield" },
     { value: "peoria", label: "Peoria" },
     { value: "rockford", label: "Rockford" },
-    { value: "champaign", label: "Champaign" }
+    { value: "champaign", label: "Champaign" },
   ],
   indiana: [
     { value: "indianapolis", label: "Indianapolis" },
     { value: "fort-wayne", label: "Fort Wayne" },
     { value: "bloomington", label: "Bloomington" },
     { value: "evansville", label: "Evansville" },
-    { value: "south-bend", label: "South Bend" }
+    { value: "south-bend", label: "South Bend" },
   ],
   iowa: [
     { value: "des-moines", label: "Des Moines" },
     { value: "cedar-rapids", label: "Cedar Rapids" },
     { value: "iowa-city", label: "Iowa City" },
     { value: "davenport", label: "Davenport" },
-    { value: "sioux-city", label: "Sioux City" }
+    { value: "sioux-city", label: "Sioux City" },
   ],
   kansas: [
     { value: "wichita", label: "Wichita" },
     { value: "topeka", label: "Topeka" },
     { value: "kansas-city", label: "Kansas City" },
     { value: "lawrence", label: "Lawrence" },
-    { value: "overland-park", label: "Overland Park" }
+    { value: "overland-park", label: "Overland Park" },
   ],
   kentucky: [
     { value: "louisville", label: "Louisville" },
     { value: "lexington", label: "Lexington" },
     { value: "bowling-green", label: "Bowling Green" },
     { value: "owensboro", label: "Owensboro" },
-    { value: "covington", label: "Covington" }
+    { value: "covington", label: "Covington" },
   ],
   louisiana: [
     { value: "new-orleans", label: "New Orleans" },
     { value: "baton-rouge", label: "Baton Rouge" },
     { value: "shreveport", label: "Shreveport" },
     { value: "lafayette", label: "Lafayette" },
-    { value: "lake-charles", label: "Lake Charles" }
+    { value: "lake-charles", label: "Lake Charles" },
   ],
   maine: [
     { value: "portland", label: "Portland" },
     { value: "augusta", label: "Augusta" },
     { value: "bangor", label: "Bangor" },
     { value: "lewiston", label: "Lewiston" },
-    { value: "south-portland", label: "South Portland" }
+    { value: "south-portland", label: "South Portland" },
   ],
   maryland: [
     { value: "baltimore", label: "Baltimore" },
     { value: "annapolis", label: "Annapolis" },
     { value: "rockville", label: "Rockville" },
     { value: "frederick", label: "Frederick" },
-    { value: "gaithersburg", label: "Gaithersburg" }
+    { value: "gaithersburg", label: "Gaithersburg" },
   ],
   massachusetts: [
     { value: "boston", label: "Boston" },
     { value: "cambridge", label: "Cambridge" },
     { value: "worcester", label: "Worcester" },
     { value: "springfield", label: "Springfield" },
-    { value: "lowell", label: "Lowell" }
+    { value: "lowell", label: "Lowell" },
   ],
   michigan: [
     { value: "detroit", label: "Detroit" },
     { value: "grand-rapids", label: "Grand Rapids" },
     { value: "ann-arbor", label: "Ann Arbor" },
     { value: "lansing", label: "Lansing" },
-    { value: "kalamazoo", label: "Kalamazoo" }
+    { value: "kalamazoo", label: "Kalamazoo" },
   ],
   minnesota: [
     { value: "minneapolis", label: "Minneapolis" },
     { value: "st-paul", label: "St. Paul" },
     { value: "duluth", label: "Duluth" },
     { value: "rochester", label: "Rochester" },
-    { value: "bloomington", label: "Bloomington" }
+    { value: "bloomington", label: "Bloomington" },
   ],
   mississippi: [
     { value: "jackson", label: "Jackson" },
     { value: "gulfport", label: "Gulfport" },
     { value: "biloxi", label: "Biloxi" },
     { value: "hattiesburg", label: "Hattiesburg" },
-    { value: "meridian", label: "Meridian" }
+    { value: "meridian", label: "Meridian" },
   ],
   missouri: [
     { value: "st-louis", label: "St. Louis" },
     { value: "kansas-city", label: "Kansas City" },
     { value: "springfield", label: "Springfield" },
     { value: "columbia", label: "Columbia" },
-    { value: "jefferson-city", label: "Jefferson City" }
+    { value: "jefferson-city", label: "Jefferson City" },
   ],
   montana: [
     { value: "billings", label: "Billings" },
     { value: "missoula", label: "Missoula" },
     { value: "great-falls", label: "Great Falls" },
     { value: "bozeman", label: "Bozeman" },
-    { value: "helena", label: "Helena" }
+    { value: "helena", label: "Helena" },
   ],
   nebraska: [
     { value: "omaha", label: "Omaha" },
     { value: "lincoln", label: "Lincoln" },
     { value: "grand-island", label: "Grand Island" },
     { value: "kearney", label: "Kearney" },
-    { value: "fremont", label: "Fremont" }
+    { value: "fremont", label: "Fremont" },
   ],
   nevada: [
     { value: "las-vegas", label: "Las Vegas" },
     { value: "reno", label: "Reno" },
     { value: "henderson", label: "Henderson" },
     { value: "carson-city", label: "Carson City" },
-    { value: "north-las-vegas", label: "North Las Vegas" }
+    { value: "north-las-vegas", label: "North Las Vegas" },
   ],
   "new-hampshire": [
     { value: "manchester", label: "Manchester" },
     { value: "nashua", label: "Nashua" },
     { value: "concord", label: "Concord" },
     { value: "derry", label: "Derry" },
-    { value: "dover", label: "Dover" }
+    { value: "dover", label: "Dover" },
   ],
   "new-jersey": [
     { value: "newark", label: "Newark" },
     { value: "jersey-city", label: "Jersey City" },
     { value: "trenton", label: "Trenton" },
     { value: "atlantic-city", label: "Atlantic City" },
-    { value: "princeton", label: "Princeton" }
+    { value: "princeton", label: "Princeton" },
   ],
   "new-mexico": [
     { value: "albuquerque", label: "Albuquerque" },
     { value: "santa-fe", label: "Santa Fe" },
     { value: "las-cruces", label: "Las Cruces" },
     { value: "roswell", label: "Roswell" },
-    { value: "rio-rancho", label: "Rio Rancho" }
+    { value: "rio-rancho", label: "Rio Rancho" },
   ],
   "new-york": [
     { value: "new-york-city", label: "New York City" },
     { value: "buffalo", label: "Buffalo" },
     { value: "rochester", label: "Rochester" },
     { value: "syracuse", label: "Syracuse" },
-    { value: "albany", label: "Albany" }
+    { value: "albany", label: "Albany" },
   ],
   "north-carolina": [
     { value: "charlotte", label: "Charlotte" },
     { value: "raleigh", label: "Raleigh" },
     { value: "greensboro", label: "Greensboro" },
     { value: "durham", label: "Durham" },
-    { value: "winston-salem", label: "Winston-Salem" }
+    { value: "winston-salem", label: "Winston-Salem" },
   ],
   "north-dakota": [
     { value: "fargo", label: "Fargo" },
     { value: "bismarck", label: "Bismarck" },
     { value: "grand-forks", label: "Grand Forks" },
     { value: "minot", label: "Minot" },
-    { value: "west-fargo", label: "West Fargo" }
+    { value: "west-fargo", label: "West Fargo" },
   ],
   ohio: [
     { value: "columbus", label: "Columbus" },
     { value: "cleveland", label: "Cleveland" },
     { value: "cincinnati", label: "Cincinnati" },
     { value: "toledo", label: "Toledo" },
-    { value: "akron", label: "Akron" }
+    { value: "akron", label: "Akron" },
   ],
   oklahoma: [
     { value: "oklahoma-city", label: "Oklahoma City" },
     { value: "tulsa", label: "Tulsa" },
     { value: "norman", label: "Norman" },
     { value: "lawton", label: "Lawton" },
-    { value: "broken-arrow", label: "Broken Arrow" }
+    { value: "broken-arrow", label: "Broken Arrow" },
   ],
   oregon: [
     { value: "portland", label: "Portland" },
     { value: "salem", label: "Salem" },
     { value: "eugene", label: "Eugene" },
     { value: "gresham", label: "Gresham" },
-    { value: "bend", label: "Bend" }
+    { value: "bend", label: "Bend" },
   ],
   pennsylvania: [
     { value: "philadelphia", label: "Philadelphia" },
     { value: "pittsburgh", label: "Pittsburgh" },
     { value: "harrisburg", label: "Harrisburg" },
     { value: "allentown", label: "Allentown" },
-    { value: "erie", label: "Erie" }
+    { value: "erie", label: "Erie" },
   ],
   "rhode-island": [
     { value: "providence", label: "Providence" },
     { value: "warwick", label: "Warwick" },
     { value: "cranston", label: "Cranston" },
     { value: "pawtucket", label: "Pawtucket" },
-    { value: "newport", label: "Newport" }
+    { value: "newport", label: "Newport" },
   ],
   "south-carolina": [
     { value: "columbia", label: "Columbia" },
     { value: "charleston", label: "Charleston" },
     { value: "greenville", label: "Greenville" },
     { value: "myrtle-beach", label: "Myrtle Beach" },
-    { value: "spartanburg", label: "Spartanburg" }
+    { value: "spartanburg", label: "Spartanburg" },
   ],
   "south-dakota": [
     { value: "sioux-falls", label: "Sioux Falls" },
     { value: "rapid-city", label: "Rapid City" },
     { value: "aberdeen", label: "Aberdeen" },
     { value: "brookings", label: "Brookings" },
-    { value: "watertown", label: "Watertown" }
+    { value: "watertown", label: "Watertown" },
   ],
   tennessee: [
     { value: "nashville", label: "Nashville" },
     { value: "memphis", label: "Memphis" },
     { value: "knoxville", label: "Knoxville" },
     { value: "chattanooga", label: "Chattanooga" },
-    { value: "clarksville", label: "Clarksville" }
+    { value: "clarksville", label: "Clarksville" },
   ],
   texas: [
     { value: "houston", label: "Houston" },
     { value: "dallas", label: "Dallas" },
     { value: "austin", label: "Austin" },
     { value: "san-antonio", label: "San Antonio" },
-    { value: "fort-worth", label: "Fort Worth" }
+    { value: "fort-worth", label: "Fort Worth" },
   ],
   utah: [
     { value: "salt-lake-city", label: "Salt Lake City" },
     { value: "provo", label: "Provo" },
     { value: "west-valley-city", label: "West Valley City" },
     { value: "ogden", label: "Ogden" },
-    { value: "sandy", label: "Sandy" }
+    { value: "sandy", label: "Sandy" },
   ],
   vermont: [
     { value: "burlington", label: "Burlington" },
     { value: "montpelier", label: "Montpelier" },
     { value: "rutland", label: "Rutland" },
     { value: "south-burlington", label: "South Burlington" },
-    { value: "essex", label: "Essex" }
+    { value: "essex", label: "Essex" },
   ],
   virginia: [
     { value: "richmond", label: "Richmond" },
     { value: "virginia-beach", label: "Virginia Beach" },
     { value: "norfolk", label: "Norfolk" },
     { value: "alexandria", label: "Alexandria" },
-    { value: "roanoke", label: "Roanoke" }
+    { value: "roanoke", label: "Roanoke" },
   ],
   washington: [
     { value: "seattle", label: "Seattle" },
     { value: "spokane", label: "Spokane" },
     { value: "tacoma", label: "Tacoma" },
     { value: "vancouver", label: "Vancouver" },
-    { value: "olympia", label: "Olympia" }
+    { value: "olympia", label: "Olympia" },
   ],
   "west-virginia": [
     { value: "charleston", label: "Charleston" },
     { value: "huntington", label: "Huntington" },
     { value: "morgantown", label: "Morgantown" },
     { value: "parkersburg", label: "Parkersburg" },
-    { value: "wheeling", label: "Wheeling" }
+    { value: "wheeling", label: "Wheeling" },
   ],
   wisconsin: [
     { value: "milwaukee", label: "Milwaukee" },
     { value: "madison", label: "Madison" },
     { value: "green-bay", label: "Green Bay" },
     { value: "kenosha", label: "Kenosha" },
-    { value: "racine", label: "Racine" }
+    { value: "racine", label: "Racine" },
   ],
   wyoming: [
     { value: "cheyenne", label: "Cheyenne" },
     { value: "casper", label: "Casper" },
     { value: "laramie", label: "Laramie" },
     { value: "gillette", label: "Gillette" },
-    { value: "rock-springs", label: "Rock Springs" }
+    { value: "rock-springs", label: "Rock Springs" },
   ],
-  "district-of-columbia": [
-    { value: "washington", label: "Washington" }
-  ],
+  "district-of-columbia": [{ value: "washington", label: "Washington" }],
   "puerto-rico": [
     { value: "san-juan", label: "San Juan" },
     { value: "ponce", label: "Ponce" },
     { value: "carolina", label: "Carolina" },
     { value: "bayamon", label: "Bayamón" },
-    { value: "caguas", label: "Caguas" }
-  ]
+    { value: "caguas", label: "Caguas" },
+  ],
 };

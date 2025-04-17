@@ -11,8 +11,6 @@ import { useDispatch, useSelector } from "react-redux";
  import { toast } from "react-toastify";
 import { useParams } from "react-router";
 import { updateLoader } from "@redux/slices/loaderSlice";
-// import ChangePasswordModal from "./ChangePasswordModal";
-
 const ClinicianInfo = () => {
   const [clinicianInformation, setClinicianInformation] = useState<any>(null);
   const [clinicianInformationmodal, setClinicianInformationmodal] =

@@ -1,13 +1,11 @@
-import { PricingComp } from "@components/PricingComp"
-
+import { PricingComp } from "@components/PricingComp";
 
 const Pricing = () => {
   return (
     <div>
-        <PricingComp/>
-      
+      <PricingComp />
     </div>
-  )
-}
+  );
+};
 
-export default Pricing
+export default Pricing;

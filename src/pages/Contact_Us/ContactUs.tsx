@@ -1,11 +1,10 @@
 import { EnhancePatient } from "@components/EnhancePatient";
 
-import NewtwitterX from "@assets/Images/NewtwitterX.svg"
-import NewInsta from "@assets/Images/Newinsta.svg"
-import NewFacebook from "@assets/Images/NewFacebook.svg"
+import NewtwitterX from "@assets/Images/NewtwitterX.svg";
+import NewInsta from "@assets/Images/Newinsta.svg";
+import NewFacebook from "@assets/Images/NewFacebook.svg";
 import ContactUsForm from "@components/ContactUsForm/ContactUsForm";
 const ContactUs = () => {
-
   return (
     <div>
       <div className="mt-24">
@@ -16,22 +15,21 @@ const ContactUs = () => {
         />
       </div>
       <div className="mb-5 md:mb-12 flex justify-center ">
-      <a href="#">
-          <img src={ NewFacebook} alt="Twitter not found" />
-          </a>
-          <div className="mx-5">
+        <a href="#">
+          <img src={NewFacebook} alt="Twitter not found" />
+        </a>
+        <div className="mx-5">
           <a href="#">
-          <img src={ NewInsta} alt="Twitter not found" />
+            <img src={NewInsta} alt="Twitter not found" />
           </a>
-          </div>
-          <a href="#">
-            <img src={NewtwitterX} alt="Twitter not found" />
-          </a>          
         </div>
+        <a href="#">
+          <img src={NewtwitterX} alt="Twitter not found" />
+        </a>
+      </div>
       <div className="px-4 md:px-7">
         <ContactUsForm />
       </div>
-
     </div>
   );
 };

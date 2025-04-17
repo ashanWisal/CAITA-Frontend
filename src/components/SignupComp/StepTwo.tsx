@@ -1,14 +1,28 @@
+import FileApi from "@api/fileApi";
+import gallery_img from "@assets/Images/gallery_img.svg";
 import { Input, Select } from "@components/common";
 import { Image } from "@components/common/Image";
-import gallery_img from "@assets/Images/gallery_img.svg";
-import FileApi from "@api/fileApi";
-import { useState, useEffect, useRef } from "react";
+import { statesAndCities } from "@data/data";
+import { useEffect, useRef, useState } from "react";
 
 const StepTwo = ({ form }: any) => {
   const [showSupervisor, setShowSupervisor] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const fileApi = new FileApi();
+  const stateOptions = Object.keys(statesAndCities)
+    .map((stateKey) => {
+      const stateLabel = stateKey
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+      return {
+        value: stateKey,
+        label: stateLabel,
+      };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
 
   const handleLicenseTypeChange = (value: string) => {
     const associateLicenses = [
@@ -74,11 +88,7 @@ const StepTwo = ({ form }: any) => {
               placeholder="Select State"
               name="state_of_license"
               formik={form}
-              options={[
-                { value: "california", label: "California" },
-                { value: "texas", label: "Texas" },
-                { value: "florida", label: "Florida" },
-              ]}
+              options={stateOptions}
             />
           </div>
           <div className="w-full md:w-1/2">
@@ -184,20 +194,7 @@ const StepTwo = ({ form }: any) => {
                   placeholder="Select State"
                   name="state_of_supervisor_active_license"
                   formik={form}
-                  options={[
-                    { value: "Alabama", label: "Alabama" },
-                    { value: "Alaska", label: "Alaska" },
-                    { value: "California", label: "California" },
-                    { value: "Colorado", label: "Colorado" },
-                    { value: "Connecticut", label: "Connecticut" },
-                    { value: "Delaware", label: "Delaware" },
-                    { value: "Florida", label: "Florida" },
-                    { value: "Hawaii", label: "Hawaii" },
-                    { value: "Illinois", label: "Illinois" },
-                    { value: "Indiana", label: "Indiana" },
-                    { value: "Kansas", label: "Kansas" },
-                    { value: "Kentucky", label: "Kentucky" },
-                  ]}
+                  options={stateOptions}
                 />
               </div>
               <div className="w-full md:w-1/2">

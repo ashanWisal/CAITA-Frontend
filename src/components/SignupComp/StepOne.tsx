@@ -1,10 +1,8 @@
 import { Input, Select } from "@components/common";
-
 const StepOne = ({ form }: any) => {
   return (
     <div className="">
       <div>
-    
         <div className="flex flex-col md:flex-row gap-4 mb-4">
           <div className="w-full md:w-1/2">
             <Select
@@ -24,12 +22,11 @@ const StepOne = ({ form }: any) => {
               placeholder="Enter License Number"
               formik={form}
               required
-              className="pl-3 lg:pl-0" 
-
+              className="pl-3 lg:pl-0"
             />
           </div>
         </div>
-    
+
         <div className="flex mb-4">
           <div className="w-full md:w-1/2">
             <Select
@@ -43,7 +40,7 @@ const StepOne = ({ form }: any) => {
             />
           </div>
         </div>
-        
+
         <div className="flex gap-3 sm:gap-4 pt-3 sm:pt-5">
           <div className="flex-shrink-0 pt-0.5">
             <input type="checkbox" className="h-4 w-4 sm:h-5 sm:w-5" />

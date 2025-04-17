@@ -1,8 +1,6 @@
 import { ROUTE_PRACTITIONERS_DETAILS } from "@routes/Constants";
 import { PencilIcon, ActionDeleteIcon, EditPasswordIcon } from "@svg";
 import { NavigateFunction } from "react-router";
-import { RiLockPasswordLine } from "react-icons/ri";
-
 interface DataListingProps {
   handleEditClick: (row: any) => void;
   handleResetPasswordClick: (row: any) => void;

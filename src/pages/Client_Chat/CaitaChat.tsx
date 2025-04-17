@@ -1,12 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { Header } from "@components/Header";
-import {
-  ArrowUpicon,
-  FileupLoadIcon,
-  LockIcon,
-  PlusIcon,
-} from "@svg";
+import { ArrowUpicon, FileupLoadIcon, LockIcon, PlusIcon } from "@svg";
 import ChatApi from "./api/chatApi";
 import { Link } from "react-router";
 
@@ -650,8 +645,7 @@ const ChatUI = () => {
                     Cancel
                   </button>
                 </div>
-              ) 
-              : (
+              ) : (
                 <div className="flex items-center">
                   <h2 className="text-xl font-medium text-[#3C2998]">
                     {/* {chatList.find((c) => c._id === currentChat)?.name ||
@@ -665,8 +659,7 @@ const ChatUI = () => {
                     <EditIcon />
                   </button> */}
                 </div>
-              )
-              }
+              )}
             </div>
           )}
 
@@ -756,11 +749,11 @@ const ChatUI = () => {
                     <p className="mb-6">
                       Start a new conversation or select an existing chat from
                       the sidebar
-                    </p>   
+                    </p>
                     <button
-                      onClick={() => handleNewChat()} 
+                      onClick={() => handleNewChat()}
                       className="px-6 py-3 bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] text cursor-pointer text-black font-medium rounded-lg hover:bg-opacity-90 transition-all"
-                    > 
+                    >
                       <span className="flex items-center justify-center">
                         <PlusIcon />
                         <span className="ml-2">Start New Chat</span>
@@ -800,7 +793,7 @@ const ChatUI = () => {
 
                   <p className="text-center text-[14px] text-[#475569] my-2 pb-4">
                     Bot can make mistakes{" "}
-                    <Link to='/about' className="text-[#3C2998]">
+                    <Link to="/about" className="text-[#3C2998]">
                       Terms & Conditions
                     </Link>
                     .

@@ -30,8 +30,12 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const user = useSelector((state: RootState) => state.user_store?.user_info?.user);
-  const userRole = useSelector((state: RootState) => state.user_store?.user_info?.role);  
+  const user = useSelector(
+    (state: RootState) => state.user_store?.user_info?.user
+  );
+  const userRole = useSelector(
+    (state: RootState) => state.user_store?.user_info?.role
+  );
   const userId = user?._id;
 
   const userName =
