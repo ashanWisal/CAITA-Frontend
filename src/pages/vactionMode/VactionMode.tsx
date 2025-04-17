@@ -11,14 +11,18 @@ export default function VacationModeToggle() {
   const [loading, setLoading] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [startDate, setStartDate] = useState(formatDate(new Date()));
-  const [returnDate, setReturnDate] = useState(formatDate(addDays(new Date(), 7)));
+  const [returnDate, setReturnDate] = useState(
+    formatDate(addDays(new Date(), 7))
+  );
   const [receiveNotifications, setReceiveNotifications] = useState(false);
   const [preSetMessage, setPreSetMessage] = useState(false);
   const [messageContent, setMessageContent] = useState("");
   const vacationModeApi = new VacationModeApi();
 
   // Get current user data from Redux store
-  const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
+  const currentUser = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const clinicalId = currentUser?.user?._id;
 
   useEffect(() => {
@@ -32,7 +36,9 @@ export default function VacationModeToggle() {
 
     try {
       setLoading(true);
-      const response = await vacationModeApi.getVacationModeSettings(clinicalId);
+      const response = await vacationModeApi.getVacationModeSettings(
+        clinicalId
+      );
 
       if (response.success) {
         const settings = response.data;
@@ -59,11 +65,16 @@ export default function VacationModeToggle() {
 
     try {
       setLoading(true);
-      const response = await vacationModeApi.toggleVacationMode(clinicalId, value);
+      const response = await vacationModeApi.toggleVacationMode(
+        clinicalId,
+        value
+      );
 
       if (response.success) {
         setEnabled(value);
-        toast.success(`Vacation mode ${value ? "enabled" : "disabled"} successfully`);
+        toast.success(
+          `Vacation mode ${value ? "enabled" : "disabled"} successfully`
+        );
       }
     } catch (error) {
       console.error("Error toggling vacation mode:", error);
@@ -86,10 +97,12 @@ export default function VacationModeToggle() {
         returnDate,
         receiveNotifications,
         preSetMessage,
-        message: messageContent
+        message: messageContent,
       };
 
-      const response = await vacationModeApi.updateVacationModeSettings(settings);
+      const response = await vacationModeApi.updateVacationModeSettings(
+        settings
+      );
 
       if (response.success) {
         toast.success("Vacation mode settings saved successfully");
@@ -104,7 +117,7 @@ export default function VacationModeToggle() {
 
   // Helper function to format date to YYYY-MM-DD
   function formatDate(date: Date): string {
-    return date.toISOString().split('T')[0];
+    return date.toISOString().split("T")[0];
   }
 
   // Helper function to add days to a date
@@ -116,16 +129,16 @@ export default function VacationModeToggle() {
 
   return (
     <>
-      <div className="bg-white p-4 px-5">
+      <div className="bg-white p-3 md:p-4 px-4 md:px-5">
         <Header isSearchBar={false} title={"Vacation Mode"} />
       </div>
 
-      <div className="px-7">
-        <div className="mt-10 p-4 rounded-2xl shadow-md bg-white">
+      <div className="px-4 md:px-7">
+        <div className="mt-6 md:mt-10 p-3 md:p-4 rounded-xl md:rounded-2xl shadow-md bg-white">
           <div className="flex justify-between items-center">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 md:gap-3">
               <VacationIcon />
-              <p className="font-medium text-[18px] text-[#474747]">
+              <p className="font-medium text-base md:text-lg text-[#474747]">
                 Vacation Mode
               </p>
             </div>
@@ -135,7 +148,7 @@ export default function VacationModeToggle() {
               disabled={loading}
             />
           </div>
-          <p className="mt-4 text-sm text-[#141B34] bg-gradient-to-r from-purple-100 to-red-100 p-3 rounded-lg ">
+          <p className="mt-3 md:mt-4 text-xs md:text-sm text-[#141B34] bg-gradient-to-r from-purple-100 to-red-100 p-2 md:p-3 rounded-lg">
             When you enable Vacation Mode, CAITA will automatically inform your
             clients that you are currently unavailable. Clients will receive a
             pre-set message (customizable below) advising them to reach out to
@@ -147,49 +160,49 @@ export default function VacationModeToggle() {
         </div>
       </div>
 
-      <div className="px-7 pt-7">
-        <div className="bg-white p-6 rounded-xl shadow">
-          <p className="text-[#111827] font-semibold text-lg mb-4">
+      <div className="px-4 md:px-7 pt-5 md:pt-7">
+        <div className="bg-white p-4 md:p-6 rounded-xl shadow">
+          <p className="text-[#111827] font-semibold text-base md:text-lg mb-3 md:mb-4">
             Vacation Time
           </p>
 
-          <div className="flex gap-6 mb-4">
-            <div>
-              <label className="block text-sm text-[#071437] mb-1">
+          <div className="flex flex-col md:flex-row gap-4 md:gap-6 mb-4">
+            <div className="w-full md:w-auto">
+              <label className="block text-xs md:text-sm text-[#071437] mb-1">
                 Start Date
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-[390px] border rounded-md px-3 py-2 focus:outline-none"
+                className="w-full md:w-[390px] border rounded-md px-2 md:px-3 py-1.5 md:py-2 focus:outline-none"
                 disabled={loading}
               />
             </div>
-            <div>
-              <label className="block text-sm text-[#071437] mb-1">
+            <div className="w-full md:w-auto">
+              <label className="block text-xs md:text-sm text-[#071437] mb-1">
                 Return Date
               </label>
               <input
                 type="date"
                 value={returnDate}
                 onChange={(e) => setReturnDate(e.target.value)}
-                className="w-[390px] border rounded-md px-3 py-2 focus:outline-none"
+                className="w-full md:w-[390px] border rounded-md px-2 md:px-3 py-1.5 md:py-2 focus:outline-none"
                 disabled={loading}
               />
             </div>
           </div>
 
-          <div className="space-y-3 mb-4">
+          <div className="space-y-2 md:space-y-3 mb-4">
             <label className="flex items-center gap-2">
               <input
                 type="checkbox"
                 checked={receiveNotifications}
                 onChange={() => setReceiveNotifications(!receiveNotifications)}
-                className="text-[#3C2998] h-4 w-4"
+                className="text-[#3C2998] h-3 w-3 md:h-4 md:w-4"
                 disabled={loading}
               />
-              <span className="text-sm text-[#474747]">
+              <span className="text-xs md:text-sm text-[#474747]">
                 Would you like to receive notifications on vacation?
               </span>
             </label>
@@ -198,21 +211,21 @@ export default function VacationModeToggle() {
                 type="checkbox"
                 checked={preSetMessage}
                 onChange={() => setPreSetMessage(!preSetMessage)}
-                className="text-[#3C2998] h-4 w-4"
+                className="text-[#3C2998] h-3 w-3 md:h-4 md:w-4"
                 disabled={loading}
               />
-              <span className="text-sm text-[#474747]">
+              <span className="text-xs md:text-sm text-[#474747]">
                 Set a Pre-set message for clients.
               </span>
             </label>
           </div>
 
           {preSetMessage && (
-            <div className="border rounded-md p-3 min-h-[150px] mb-6">
+            <div className="border rounded-md p-2 md:p-3 min-h-[100px] md:min-h-[150px] mb-4 md:mb-6">
               <textarea
                 value={messageContent}
                 onChange={(e) => setMessageContent(e.target.value)}
-                className="w-full h-[150px] focus:outline-none resize-none"
+                className="w-full h-[100px] md:h-[150px] focus:outline-none resize-none text-sm md:text-base"
                 placeholder="Enter your vacation message here..."
                 disabled={loading}
               />
@@ -220,7 +233,7 @@ export default function VacationModeToggle() {
           )}
 
           <button
-            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-5 text-sm py-2 rounded-md shadow cursor-pointer"
+            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-4 md:px-5 text-xs md:text-sm py-1.5 md:py-2 rounded-md shadow cursor-pointer"
             onClick={handleSaveSettings}
             disabled={loading}
           >

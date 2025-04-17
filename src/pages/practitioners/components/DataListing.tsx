@@ -28,51 +28,82 @@ export const DataListing = ({
       cell: (row: any, index: number) => (
         <div
           onClick={() => handleRowClick(row)}
-          className="cursor-pointer text-center"
+          className="cursor-pointer text-center text-xs sm:text-sm"
         >
           {index + 1}
         </div>
       ),
-      width: "60px",
+      width: "40px",
+      minWidth: "40px",
+      maxWidth: "60px",
     },
     {
       name: "Practice Name",
       selector: (row: any) => (
-        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+        <div 
+          onClick={() => handleRowClick(row)} 
+          className="cursor-pointer text-xs sm:text-sm font-medium truncate max-w-[120px] sm:max-w-none"
+        >
           {row.practice_name}
         </div>
       ),
+      minWidth: "120px",
+      grow: 1,
+      wrap: true,
+      
     },
     {
       name: "Email",
       selector: (row: any) => (
-        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+        <div 
+          onClick={() => handleRowClick(row)} 
+          className="cursor-pointer text-xs sm:text-sm truncate max-w-[150px] sm:max-w-none"
+        >
           {row.email}
         </div>
       ),
+      minWidth: "150px",
+      grow: 1,
+      
     },
     {
       name: "Phone",
       selector: (row: any) => (
-        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+        <div 
+          onClick={() => handleRowClick(row)} 
+          className="cursor-pointer text-xs sm:text-sm truncate"
+        >
           {row.phoneNumber}
         </div>
       ),
+      minWidth: "120px",
+      
+      
     },
     {
       name: "Address",
       selector: (row: any) => (
-        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+        <div 
+          onClick={() => handleRowClick(row)} 
+          className="cursor-pointer text-xs sm:text-sm truncate max-w-[150px] md:max-w-none"
+        >
           {row.practice_street_address || "N/A"}
         </div>
       ),
+      minWidth: "150px",
+      grow: 1,
+      
+      
     },
     {
       name: "Status",
       selector: (row: any) => (
-        <div onClick={() => handleRowClick(row)} className="cursor-pointer">
+        <div 
+          onClick={() => handleRowClick(row)} 
+          className="cursor-pointer"
+        >
           <span
-            className={`inline-block px-2 py-1 rounded-full text-sm ${
+            className={`inline-block px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-xs sm:text-sm ${
               row.status === "Active" || row.isActive
                 ? "bg-green-100 text-green-800"
                 : "bg-red-100 text-red-800"
@@ -82,25 +113,27 @@ export const DataListing = ({
           </span>
         </div>
       ),
+      minWidth: "90px",
+      center: true,
     },
     {
       name: "Actions",
       cell: (row: any) => (
-        <div className="flex gap-2 items-center">
+        <div className="flex gap-1 sm:gap-2 items-center justify-end">
           {userRole === "CLINICAL" && (
             <>
               <div
-                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                className="p-1 sm:p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleEditClick(row);
                 }}
                 title="Edit Practitioner"
               >
-                <PencilIcon />
+                <PencilIcon  />
               </div>
               <div
-                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                className="p-1 sm:p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleResetPasswordClick(row);
@@ -108,24 +141,26 @@ export const DataListing = ({
                 title="Reset Password"
               >
                 <div>
-                  <EditPasswordIcon/>
+                  <EditPasswordIcon  />
                 </div>
               </div>
               <div
-                className="p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
+                className="p-1 sm:p-2 bg-gray-100 rounded-md cursor-pointer hover:bg-gray-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   handleDeleteClick(row);
                 }}
                 title="Delete Practitioner"
               >
-                <ActionDeleteIcon />
+                <ActionDeleteIcon  />
               </div>
             </>
           )}
         </div>
       ),
-      width: "180px",
+      width: "120px",
+      minWidth: "120px",
+      maxWidth: "180px",
       right: true,
     },
   ];

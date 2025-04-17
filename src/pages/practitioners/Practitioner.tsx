@@ -1,13 +1,9 @@
-// import { PractitionerApi } from "@api/practitonerApi";
-// import {PractitionerApi} from "../../api/practitonerApi"
 import { BaseDataTable } from "@components/BaseDataTable";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { Button } from "@components/common";
 import { Header } from "@components/Header/";
 import { ConfirmModal } from "@components/Modals/ConfirmModal/ConfirmModal";
-// import { PractitionerModel } from "@components/Modals/PractitionerModel";
 import ResetPractitionerPasswordModal from "@components/Modals/ResetPractitionerPasswordModal/ResetPractitionerPasswordModal";
-// import { DataListing } from "@components/Practitioner/DataListing";
 import { PractitionerDto } from "@dto/Practitioner.dto";
 import { RootState } from "@redux/store";
 import { FilterIcon, PractitionerWhiteIcon } from "@svg";
@@ -18,8 +14,6 @@ import { toast } from "react-toastify";
 import { DataListing } from "./components/DataListing";
 import { PractitionerModel } from "./modals";
 import { PractitionerApi } from "./api/practitonerApi";
-// import { PractitionerModel } from "./PractitionerModel";
-// import { DataListing } from "../../";
 
 // Define the interface for backend practitioner data
 interface BackendPractitionerData {
@@ -64,22 +58,6 @@ const Practitioners = () => {
   const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
   const userRole = currentUser?.role;
 
-
-  // console.log("kkk", practitionerData);
-
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const api = new PractitionerApi();
-  //       const data = await api.getAllPractitioner();
-  //       setPractitionerData(data);
-  //     } catch (error) {
-  //       console.log("error is ", error);
-  //     }
-  //   };
-
-  //   fetchData();
-  // }, []);
   const navigate = useNavigate();
   const practitionerApi = new PractitionerApi();
 
@@ -227,88 +205,110 @@ const Practitioners = () => {
   );
 
   return (
-    <div>
-      <div className="p-2 border-b-[0.5px] border-[#111827]/10 bg-white">
-        <Header isSearchBar={false} title={"Practitioners"} />
+    <div className="flex flex-col min-h-screen">
+      {/* Header */}
+      <div className="p-2 sm:p-3 border-b border-[#111827]/10 bg-white">
+        <Header isSearchBar={false} title="Practitioners" />
       </div>
-      <div className="bg-white shadow-md p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between m-6">
-        <div className="mb-3 flex justify-between">
-          <BaseSearchBar
-            placeholder="Search...."
-            onSearch={handleSearch}
-          />
-          <div className="flex gap-2">
-            <FilterIcon />
+      
+      {/* Main Content */}
+      <div className="flex-1 bg-white shadow-md p-3 sm:p-4 md:p-6 border border-[#E5E5E5] rounded-lg sm:rounded-xl md:rounded-2xl m-2 sm:m-4 md:m-6 flex flex-col gap-3 sm:gap-4">
+        {/* Search and Actions Bar */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-2 sm:mb-3">
+          {/* Search Bar - Full width on mobile, partial on larger screens */}
+          <div className="w-full sm:w-auto sm:flex-1 max-w-full sm:max-w-md">
+            <BaseSearchBar
+              placeholder="Search...."
+              onSearch={handleSearch}
+            />
+          </div>
+          
+          {/* Action Buttons */}
+          <div className="flex gap-2 items-center justify-end w-full sm:w-auto">
+            <button className="p-2 rounded-md hover:bg-gray-100">
+              <FilterIcon />
+            </button>
+            
             {userRole === "CLINICAL" && (
               <Button
                 Icon={<PractitionerWhiteIcon />}
-                className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
+                className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-2 px-3 sm:px-4 text-xs sm:text-sm md:text-base rounded-md flex items-center whitespace-nowrap"
                 onClick={toggleAddPractitionerModal}
               >
-                Add New Practitioner
+                <span className="hidden xs:inline">Add New</span>
+                <span className="inline xs:hidden">Add</span>
+                <span className="ml-1">Practitioner</span>
               </Button>
             )}
           </div>
         </div>
 
-        {/* DataTable component with integrated TypeScript fixes */}
-        <BaseDataTable
-          customStyles={{
-            headRow: {
-              style: {
-                background: "#FCFCFC",
-                color: "#78829D",
-                borderRadius: "5px",
-                fontSize: "14px",
-                fontWeight: "500",
-              },
-            },
-            headCells: {
-              style: {
-                borderRight: "1px solid #d1d5db",
-                "&:last-child": {
-                  borderRight: "none",
+        {/* Data Table Container */}
+        <div className="overflow-x-auto flex-1 -mx-3 sm:mx-0">
+          <div className="min-w-full">
+            <BaseDataTable
+              customStyles={{
+                headRow: {
+                  style: {
+                    background: "#FCFCFC",
+                    color: "#78829D",
+                    borderRadius: "5px",
+                    fontSize: "12px",
+                    fontWeight: "500",
+                  },
                 },
-              },
-            },
-            cells: {
-              style: {
-                borderRight: "1px solid #d1d5db",
-                "&:last-child": {
-                  borderRight: "none",
+                headCells: {
+                  style: {
+                    borderRight: "1px solid #d1d5db",
+                    padding: "8px 4px",
+                    "&:last-child": {
+                      borderRight: "none",
+                    },
+                  },
                 },
-              },
-            },
-            pagination: {
-              style: {
-                display: "flex",
-                justifyContent: "flex-end",
-                alignItems: "center",
-                borderTopStyle: "solid",
-                borderTopWidth: "1px",
-                borderTopColor: "#e5e7eb",
-                padding: "16px 0",
-              },
-            },
-          }}
-          columns={DataListing({
-            handleEditClick,
-            handleResetPasswordClick,
-            handleDeleteClick,
-            navigate,
-            userRole
-          })}
-          data={practitioners}
-          pagination
-          paginationServer
-          progressPending={loading}
-          paginationTotalRows={totalRows}
-          onChangePage={handlePageChange}
-          onChangeRowsPerPage={handlePerRowsChange}
-          noDataComponent={<NoDataComponent />}
-        />
+                cells: {
+                  style: {
+                    borderRight: "1px solid #d1d5db",
+                    padding: "8px 4px",
+                    fontSize: "12px",
+                    "&:last-child": {
+                      borderRight: "none",
+                    },
+                  },
+                },
+                pagination: {
+                  style: {
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    borderTopStyle: "solid",
+                    borderTopWidth: "1px",
+                    borderTopColor: "#e5e7eb",
+                    padding: "12px 4px",
+                  },
+                },
+              }}
+              columns={DataListing({
+                handleEditClick,
+                handleResetPasswordClick,
+                handleDeleteClick,
+                navigate,
+                userRole
+              })}
+              data={practitioners}
+              pagination
+              paginationServer
+              progressPending={loading}
+              paginationTotalRows={totalRows}
+              onChangePage={handlePageChange}
+              onChangeRowsPerPage={handlePerRowsChange}
+              noDataComponent={<NoDataComponent />}
+            />
+          </div>
+        </div>
       </div>
 
+      {/* Modals */}
       {isAddNewPractitionerModelOpen && (
         <PractitionerModel
           isOpen={isAddNewPractitionerModelOpen}
