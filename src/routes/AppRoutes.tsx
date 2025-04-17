@@ -45,10 +45,7 @@ import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
 
 export const AppRoutes = () => {
-  // Get current user data from Redux store to determine role
-  const userInfo = useSelector(
-    (state: RootState) => state.user_store?.user_info
-  );
+   const userInfo = useSelector((state: RootState) => state.user_store?.user_info);
   const userRole = userInfo?.role;
   const isClient = userRole === "CLIENT";
 

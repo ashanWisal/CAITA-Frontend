@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { DashboardStatsResponse } from "../types/index.type";
 import VacationModeAlert from "./VacationModeAlert";
 import clinicalApi from "@api/clinicalApi";
+import { Header } from "@components/Header";
 
 const ClientDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -73,12 +74,14 @@ const ClientDashboard = () => {
   }, [clinicalId]);
 
   return (
-    <div className="px-4 py-6">
-      <h1 className="text-2xl font-semibold text-[#3C2998] mb-6">
-        Client Dashboard
-      </h1>
+    <>
+    <div className="bg-white p-4 px-5 border-b border-[#F1F1F4]">
+        <Header isSearchBar={false} title={"Client Dashboard"} />
+      </div>
+            <div className=" p-4 py-6">
 
       {/* Vacation Mode Alert - shown only if enabled */}
+      <div className="mt-3">
       {vacationMode.enabled && (
         <VacationModeAlert
           clinicalName={vacationMode.clinicalName}
@@ -87,6 +90,8 @@ const ClientDashboard = () => {
           message={vacationMode.message}
         />
       )}
+      </div>
+   
 
       {/* Stats Section */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -99,6 +104,7 @@ const ClientDashboard = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
