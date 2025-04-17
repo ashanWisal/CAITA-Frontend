@@ -1,7 +1,5 @@
-// api/chatApi.ts
 import BaseApi from "@api/baseApi";
 
-// Response interfaces
 export interface ChatResponse {
   _id: string;
   clientId: string;
@@ -119,7 +117,6 @@ export default class ChatApi extends BaseApi {
     limit: number = 20
   ): Promise<ApiResponse<any>> {
     try {
-      // Make sure chatId is properly passed as a URL parameter, not as a query parameter
       const { data } = await this.get(`${this.baseUrl}${chatId}/messages`, {
         params: {
           page,
@@ -129,7 +126,7 @@ export default class ChatApi extends BaseApi {
       return data;
     } catch (error) {
       console.error("Error fetching chat messages:", error);
-      // Return empty results instead of throwing to avoid breaking UI
+
       return {
         success: false,
         message: "Failed to fetch messages",

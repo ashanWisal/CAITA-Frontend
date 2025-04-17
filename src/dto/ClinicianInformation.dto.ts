@@ -12,7 +12,7 @@ export class ClinicianInformationDto {
   password?: string;
   state_of_license?: string;
   license_number?: string;
-  license_type?: "MD" | "DO" | "NP" | "PA"; // Assuming license types can be MD, DO, NP, PA, etc.
+  license_type?: "MD" | "DO" | "NP" | "PA"; 
   supervisor_name?: string;
   supervisor_license_number?: string;
   state_of_supervisor_active_license?: string;
@@ -22,7 +22,6 @@ export class ClinicianInformationDto {
   confirmPassword?: string;
 
   static yupSchema(step: number) {
-    // Step 0: Clinician Information
     if (step === 0) {
       return yup.object({
         full_name: yup.string().required("Please enter your full name"),

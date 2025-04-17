@@ -22,8 +22,6 @@ const NotificationsSettings = () => {
     AlertSensitivity.IMMEDIATE
   );
   const notificationSettingsApi = new NotificationSettingsApi();
-
-  // Fetch notification settings on component mount
   useEffect(() => {
     fetchNotificationSettings();
   }, []);

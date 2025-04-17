@@ -7,7 +7,10 @@ interface LineChartProps {
   loading?: boolean;
 }
 
-export const LineChart = ({ weeklyStats = [], loading = false }: LineChartProps) => {
+export const LineChart = ({
+  weeklyStats = [],
+  loading = false,
+}: LineChartProps) => {
   const [chartOptions, setChartOptions] = useState({});
   const [chartSeries, setChartSeries] = useState<
     { name: string; data: number[] }[]
@@ -60,7 +63,7 @@ export const LineChart = ({ weeklyStats = [], loading = false }: LineChartProps)
         },
         yaxis: {
           min: 0,
-          max: Math.max(...usageData, 10) * 1.2, // Dynamic max with 20% headroom
+          max: Math.max(...usageData, 10) * 1.2,
           title: {
             text: "Number of Interactions",
           },
@@ -78,11 +81,9 @@ export const LineChart = ({ weeklyStats = [], loading = false }: LineChartProps)
         },
       ]);
     } else {
-      // Fallback to default data if no weeklyStats provided
       const currentDate = new Date();
       const weekDays = [];
 
-      // Generate last 7 days (including today)
       for (let i = 6; i >= 0; i--) {
         const date = new Date();
         date.setDate(currentDate.getDate() - i);

@@ -3,8 +3,6 @@ import { EnhancePatient } from "@components/EnhancePatient";
 import aiBrain from "@assets/Images/ai-brain-02.svg";
 import aiSecurity from "@assets/Images/ai-security-03.svg";
 import analytics from "@assets/Images/analytics-01.svg";
-// import artificialIntelligenceIcon from "../../../src/assets/artificial-intelligence-06.svg";
-// import clinic_icon from "../../../src/assets/clinic (1).svg";
 import Pulse from "@assets/Images/pulse-01.svg";
 import Stat_icon from "@assets/Images/waterfall-up-02.svg";
 import clinic_icon from "@assets/Images/clinic_icon.svg";

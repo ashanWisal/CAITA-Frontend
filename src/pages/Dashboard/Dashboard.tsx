@@ -3,13 +3,10 @@ import { DashboardCard } from "@pages/DasboardCard";
 import { Header } from "@components/Header";
 import { LineChart } from "@components/LineChart";
 import clinicalApi from "@api/clinicalApi";
-
-// Define the weekly stats interface to share between components
 export interface WeeklyCAITAStats {
   day: string;
   usage: number;
 }
-
 const Dashboard = () => {
   interface DashboardData {
     caitaUsed: number;
@@ -23,7 +20,6 @@ const Dashboard = () => {
     monthlyStats: Array<{ month: string; clients: number }>;
     weeklyCAITAStats: Array<WeeklyCAITAStats>;
   }
-  
   const [dashboardData, setDashboardData] = useState<DashboardData>({
     caitaUsed: 0,
     totalClients: 0,
@@ -44,9 +40,9 @@ const Dashboard = () => {
         setIsLoading(true);
         const api = new clinicalApi();
         const response = await api.getDashboardStats();
-        
+
         console.log("Dashboard data response:", response);
-        
+
         if (response && response.success) {
           setDashboardData({
             caitaUsed: response.data.caitaUsed || 0,
@@ -106,8 +102,8 @@ const Dashboard = () => {
 
       <div className="flex gap-2 w-full p-6">
         <div className="w-full">
-          <LineChart 
-            weeklyStats={dashboardData.weeklyCAITAStats} 
+          <LineChart
+            weeklyStats={dashboardData.weeklyCAITAStats}
             loading={isLoading}
           />
         </div>

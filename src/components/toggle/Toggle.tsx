@@ -1,18 +1,19 @@
 import Switch from "@mui/material/Switch";
-
 interface ToggleProps {
   checked?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
 }
-
-const Toggle = ({ checked = false, onChange, disabled = false }: ToggleProps) => {
+const Toggle = ({
+  checked = false,
+  onChange,
+  disabled = false,
+}: ToggleProps) => {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (onChange) {
       onChange(event.target.checked);
     }
   };
-
   return (
     <div>
       <Switch

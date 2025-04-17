@@ -3,6 +3,9 @@ import { DashboardStatsResponse } from "@pages/Dashboard/types/dashboard.types";
 import BaseApi from "./baseApi";
 
 export default class clinicalApi extends BaseApi {
+  // updateClinician(updatedData: any) {
+  //   throw new Error("Method not implemented.");
+  // }
   private baseUrl: string = "clinical";
 
   async CreateClinical(dto: ClinicianInformationDto) {

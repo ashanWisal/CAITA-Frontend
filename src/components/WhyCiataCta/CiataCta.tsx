@@ -14,12 +14,14 @@ const WhyCiataCTA: React.FC<WhyCiataCTAProp> = ({ heading, paragraph }) => {
         style={{ backgroundImage: `url(${future_img})` }}
       >
         <div className="flex flex-col items-center justify-center h-full text-white text-2xl sm:text-3xl font-bold w-full p-6 sm:p-12 md:w-[60%] lg:w-[50%] xl:w-[42%]">
-          <p className="font-bold text-[14px] md:text-[24px] sm:text-[32px] text-[#FFFFFF] px-4 md:px-6 sm:px-11">{heading}</p>
+          <p className="font-bold text-[14px] md:text-[24px] sm:text-[32px] text-[#FFFFFF] px-4 md:px-6 sm:px-11">
+            {heading}
+          </p>
           <p className="text-[14px] sm:text-[16px] font-normal text-white mt-4 sm:mt-5 text-center sm:text-left px-6 sm:px-11">
             {paragraph}
           </p>
-        
-            <div className="mt-6 flex flex-col sm:flex-row gap-4 w-full justify-center sm:justify-start md:ml-20">
+
+          <div className="mt-6 flex flex-col sm:flex-row gap-4 w-full justify-center sm:justify-start md:ml-20">
             <Button className="bg-white hover:bg-white text-[#111827] px-6 py-3 sm:px-6 sm:py-5 w-[280px] rounded-lg font-semibold text-[13px] cursor-pointer">
               Ready to transform your practice?
             </Button>
