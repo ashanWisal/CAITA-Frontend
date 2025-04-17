@@ -68,47 +68,54 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <>
-      <div className="p-2 border-b-[0.5px] border-[#111827]/10 bg-white">
+    <div className="flex flex-col min-h-screen bg-gray-50">
+      {/* Header with responsive padding */}
+      <div className="sticky top-0 z-10 p-2 border-b-[0.5px] border-[#111827]/10 bg-white shadow-sm">
         <Header title={"Dashboard"} isSearchBar={true} />
       </div>
-      <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-6">
-        <DashboardCard
-          label="CAITA Used"
-          value={dashboardData.caitaUsed}
-          percentage={dashboardData.caitaUsedPercentage}
-          loading={isLoading}
-        />
-        <DashboardCard
-          label="Total Clients"
-          value={dashboardData.totalClients}
-          percentage={dashboardData.totalClientsPercentage}
-          iconSize={20}
-          loading={isLoading}
-        />
-        <DashboardCard
-          label="New Clients"
-          value={dashboardData.newClients}
-          percentage={dashboardData.newClientsPercentage}
-          loading={isLoading}
-        />
-        <DashboardCard
-          label="Active Clients"
-          value={dashboardData.activeClients}
-          percentage={dashboardData.activeClientsPercentage}
-          loading={isLoading}
-        />
-      </div>
-
-      <div className="flex gap-2 w-full p-6">
-        <div className="w-full">
-          <LineChart
-            weeklyStats={dashboardData.weeklyCAITAStats}
+      
+      {/* Main content with responsive padding */}
+      <div className="flex-1 px-3 sm:px-4 md:px-6 py-4 sm:py-5 md:py-6">
+        {/* Stats cards section with responsive grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
+          <DashboardCard
+            label="CAITA Used"
+            value={dashboardData.caitaUsed}
+            percentage={dashboardData.caitaUsedPercentage}
+            loading={isLoading}
+          />
+          <DashboardCard
+            label="Total Clients"
+            value={dashboardData.totalClients}
+            percentage={dashboardData.totalClientsPercentage}
+            iconSize={20}
+            loading={isLoading}
+          />
+          <DashboardCard
+            label="New Clients"
+            value={dashboardData.newClients}
+            percentage={dashboardData.newClientsPercentage}
+            loading={isLoading}
+          />
+          <DashboardCard
+            label="Active Clients"
+            value={dashboardData.activeClients}
+            percentage={dashboardData.activeClientsPercentage}
             loading={isLoading}
           />
         </div>
+        
+        {/* Chart section with responsive sizing */}
+        <div className="mt-4 sm:mt-5 md:mt-6">
+          <div className="w-full bg-white rounded-lg shadow p-3 sm:p-4 md:p-6">
+            <LineChart 
+              weeklyStats={dashboardData.weeklyCAITAStats}
+              loading={isLoading}
+            />
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 };
 
