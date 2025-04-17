@@ -35,7 +35,7 @@ const PractitionerProfile = () => {
     const fetchPractitionerData = async () => {
         try {
             setLoading(true);
-            const response = await practitionerApi.getPractitionerById(id || "");
+            const response = await practitionerApi.getPractitionerById(id || "");            
             if (response.success && response.practitioner) {
                 setPractitioner(response.practitioner);
             } else {
@@ -51,7 +51,7 @@ const PractitionerProfile = () => {
 
     useEffect(() => {
         if (id) {
-            fetchPractitionerData();
+            fetchPractitionerData();            
         }
     }, [id]);
 
@@ -104,7 +104,7 @@ const PractitionerProfile = () => {
                     <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
                         <div className="flex items-center gap-4">
                             <img
-                                src={practitioner.profilePicture || ProfileImage}
+                                src={practitioner?.profilePicture || ProfileImage}
                                 alt="Profile"
                                 className="w-16 h-16 rounded-full object-cover border-2 border-gray-200"
                                 onError={(e) => {
@@ -125,54 +125,54 @@ const PractitionerProfile = () => {
                     <div className="py-4 border-b-1 border-[#E5E5E5]"></div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm mt-4">
-                        <div>
+                        {/* <div>
                             <p className="font-normal text-[#474747] text-sm">Full Name</p>
                             <p className="text-[#111827] text-[18px] font-medium">
                                 {practitioner.firstName} {practitioner.lastName}
                             </p>
-                        </div>
+                        </div> */}
                         <div>
                             <p className="font-normal text-[#474747] text-sm">Practice Name</p>
                             <p className="text-[#111827] text-[18px] font-medium">
-                                {practitioner.practice_name}
+                                {practitioner?.practice_name}
                             </p>
                         </div>
                         <div>
                             <p className="font-normal text-[#474747] text-sm">Email</p>
                             <p className="text-[#111827] text-[18px] font-medium">
-                                {practitioner.email}
+                                {practitioner?.email}
                             </p>
                         </div>
                         <div>
                             <p className="font-normal text-[#474747] text-sm">Phone Number</p>
                             <p className="text-[#111827] text-[18px] font-medium">
-                                {practitioner.phoneNumber || "N/A"}
+                                {practitioner?.phoneNumber || "N/A"}
                             </p>
                         </div>
-                        <div>
+                        {/* <div>
                             <p className="font-normal text-[#474747] text-sm">Date of Birth</p>
                             <p className="text-[#111827] text-[18px] font-medium">
                                 {formatDate(practitioner.dob)} ({calculateAge(practitioner.dob)} years)
                             </p>
-                        </div>
-                        <div>
+                        </div> */}
+                        {/* <div>
                             <p className="font-normal text-[#474747] text-sm">Gender</p>
                             <p className="text-[#111827] text-[18px] font-medium">
                                 {practitioner.gender ? practitioner.gender.charAt(0).toUpperCase() + practitioner.gender.slice(1) : "N/A"}
                             </p>
-                        </div>
-                        <div>
+                        </div> */}
+                        {/* <div>
                             <p className="font-normal text-[#474747] text-sm">License Number</p>
                             <p className="text-[#111827] text-[18px] font-medium">
                                 {practitioner.license_number || "N/A"}
                             </p>
-                        </div>
-                        <div>
+                        </div> */}
+                        {/* <div>
                             <p className="font-normal text-[#474747] text-sm">License Type</p>
                             <p className="text-[#111827] text-[18px] font-medium">
                                 {practitioner.license_type || "N/A"}
                             </p>
-                        </div>
+                        </div> */}
                         <div>
                             <p className="font-normal text-[#474747] text-sm">Status</p>
                             <p className="text-[#111827] text-[18px] font-medium">

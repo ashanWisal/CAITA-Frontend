@@ -30,13 +30,13 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
   const location = useLocation();
 
   const user = useSelector((state: RootState) => state.user_store?.user_info?.user);
-  const userRole = useSelector((state: RootState) => state.user_store?.user_info?.role);
+  const userRole = useSelector((state: RootState) => state.user_store?.user_info?.role);  
   const userId = user?._id;
 
   const userName =
     userRole === "CLINICAL"
       ? user?.full_name || "User"
-      : `${user?.firstName || ""} ${user?.lastName || ""}`.trim() || "User";
+      : `${user?.firstName || ""} ${user?.lastName || ""}`.trim() || `${user?.practice_name || ""}` || "User";
 
   const handleProfileClick = () => {
     if (userRole === "CLIENT") {
@@ -52,8 +52,8 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
         toast.error("User ID not found.");
       }
     } else {
-      navigate(ROUTE_PROFILE);
-    }
+       navigate(`${ROUTE_PROFILE}/${userId}`);
+     }
     scrollTo(0, 0);
   };
 
