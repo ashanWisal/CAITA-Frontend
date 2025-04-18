@@ -1,15 +1,14 @@
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
-import { toast } from "react-toastify";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-// import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import { Header } from "@components/Header";
-import { Toggle } from "@components/toggle";
-import { VacationModeApi, VacationModeSettings } from "./api/vacationModeApi";
-import VacationIcon from "./icons/vacationIcon";
-import { RootState } from "@redux/store";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 import type { Editor } from "@ckeditor/ckeditor5-core";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import { Header } from "@components/Header";
+import { Toggle } from "@components/toggle";
+import { RootState } from "@redux/store";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { VacationModeApi, VacationModeSettings } from "./api/vacationModeApi";
+import VacationIcon from "./icons/vacationIcon";
 export default function VacationModeToggle() {
   const [loading, setLoading] = useState(false);
   const [enabled, setEnabled] = useState(false);
@@ -29,7 +28,7 @@ export default function VacationModeToggle() {
   const clinicalId = currentUser?.user?._id;
 
   useEffect(() => {
-    setIsClient(true); // Ensures CKEditor renders on client side only
+    setIsClient(true); 
     if (clinicalId) {
       fetchVacationSettings();
     }
