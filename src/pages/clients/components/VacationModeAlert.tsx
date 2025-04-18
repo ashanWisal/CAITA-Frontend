@@ -32,7 +32,10 @@ const VacationModeAlert: React.FC<VacationModeAlertProps> = ({
         </p>
         
         {message ? (
-          <p className="text-sm mb-3">{message}</p>
+          <div
+          className="text-sm mb-3"
+          dangerouslySetInnerHTML={{ __html: message }}
+        />
         ) : (
           <p className="text-sm mb-3">
             During this time, CAITA will continue to be available to assist you. For urgent concerns, 
