@@ -8,7 +8,6 @@ import { TherapeuticJourney } from "@components/TherapeuticJourney";
 import newimg1 from "@assets/Images/newimg1.jpg";
 import JoinFuture from "@components/JoinFeature/JoinFuture";
 import HomeButtons from "@components/HomeButtons/HomeButtons";
-
 import { ClientSupport } from "@components/ClientSupport";
 import headset from "@assets/Images/headset.svg";
 import intrective from "@assets/Images/intrective.svg";
