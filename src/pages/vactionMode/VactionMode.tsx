@@ -1,5 +1,4 @@
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import type { Editor } from "@ckeditor/ckeditor5-core";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import { Header } from "@components/Header";
 import { Toggle } from "@components/toggle";
@@ -9,26 +8,23 @@ import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { VacationModeApi, VacationModeSettings } from "./api/vacationModeApi";
 import VacationIcon from "./icons/vacationIcon";
+
 export default function VacationModeToggle() {
   const [loading, setLoading] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [startDate, setStartDate] = useState(formatDate(new Date()));
-  const [returnDate, setReturnDate] = useState(
-    formatDate(addDays(new Date(), 7))
-  );
+  const [returnDate, setReturnDate] = useState(formatDate(addDays(new Date(), 7)));
   const [receiveNotifications, setReceiveNotifications] = useState(false);
   const [preSetMessage, setPreSetMessage] = useState(false);
   const [messageContent, setMessageContent] = useState("");
   const [isClient, setIsClient] = useState(false);
-  const vacationModeApi = new VacationModeApi();
 
-  const currentUser = useSelector(
-    (state: RootState) => state.user_store?.user_info
-  );
+  const vacationModeApi = new VacationModeApi();
+  const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
   const clinicalId = currentUser?.user?._id;
 
   useEffect(() => {
-    setIsClient(true); 
+    setIsClient(true);
     if (clinicalId) {
       fetchVacationSettings();
     }
@@ -38,9 +34,7 @@ export default function VacationModeToggle() {
     if (!clinicalId) return;
     try {
       setLoading(true);
-      const response = await vacationModeApi.getVacationModeSettings(
-        clinicalId
-      );
+      const response = await vacationModeApi.getVacationModeSettings(clinicalId);
       if (response.success) {
         const settings = response.data;
         setEnabled(settings.enabled);
@@ -62,15 +56,10 @@ export default function VacationModeToggle() {
     if (!clinicalId) return;
     try {
       setLoading(true);
-      const response = await vacationModeApi.toggleVacationMode(
-        clinicalId,
-        value
-      );
+      const response = await vacationModeApi.toggleVacationMode(clinicalId, value);
       if (response.success) {
         setEnabled(value);
-        toast.success(
-          `Vacation mode ${value ? "enabled" : "disabled"} successfully`
-        );
+        toast.success(`Vacation mode ${value ? "enabled" : "disabled"} successfully`);
       }
     } catch (error) {
       console.error("Error toggling vacation mode:", error);
@@ -93,9 +82,7 @@ export default function VacationModeToggle() {
         preSetMessage,
         message: messageContent,
       };
-      const response = await vacationModeApi.updateVacationModeSettings(
-        settings
-      );
+      const response = await vacationModeApi.updateVacationModeSettings(settings);
       if (response.success) {
         toast.success("Vacation mode settings saved successfully");
       }
@@ -207,7 +194,7 @@ export default function VacationModeToggle() {
 
           {isClient && preSetMessage && (
             <div className="border rounded-md p-3 min-h-[150px] mb-6">
-              <CKEditor<Editor>
+              <CKEditor
                 editor={ClassicEditor as any}
                 data={messageContent}
                 disabled={loading}
