@@ -1,12 +1,15 @@
-import { Header } from "@components/Header";
-import { Toggle } from "@components/toggle";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "@redux/store";
 import { toast } from "react-toastify";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+// import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import { Header } from "@components/Header";
+import { Toggle } from "@components/toggle";
 import { VacationModeApi, VacationModeSettings } from "./api/vacationModeApi";
 import VacationIcon from "./icons/vacationIcon";
-
+import { RootState } from "@redux/store";
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
+import type { Editor } from "@ckeditor/ckeditor5-core";
 export default function VacationModeToggle() {
   const [loading, setLoading] = useState(false);
   const [enabled, setEnabled] = useState(false);
@@ -17,15 +20,16 @@ export default function VacationModeToggle() {
   const [receiveNotifications, setReceiveNotifications] = useState(false);
   const [preSetMessage, setPreSetMessage] = useState(false);
   const [messageContent, setMessageContent] = useState("");
+  const [isClient, setIsClient] = useState(false);
   const vacationModeApi = new VacationModeApi();
 
-  // Get current user data from Redux store
   const currentUser = useSelector(
     (state: RootState) => state.user_store?.user_info
   );
   const clinicalId = currentUser?.user?._id;
 
   useEffect(() => {
+    setIsClient(true); // Ensures CKEditor renders on client side only
     if (clinicalId) {
       fetchVacationSettings();
     }
@@ -33,13 +37,11 @@ export default function VacationModeToggle() {
 
   const fetchVacationSettings = async () => {
     if (!clinicalId) return;
-
     try {
       setLoading(true);
       const response = await vacationModeApi.getVacationModeSettings(
         clinicalId
       );
-
       if (response.success) {
         const settings = response.data;
         setEnabled(settings.enabled);
@@ -47,10 +49,7 @@ export default function VacationModeToggle() {
         setReturnDate(formatDate(new Date(settings.returnDate)));
         setReceiveNotifications(settings.receiveNotifications);
         setPreSetMessage(settings.preSetMessage);
-
-        if (settings.message) {
-          setMessageContent(settings.message);
-        }
+        setMessageContent(settings.message || "");
       }
     } catch (error) {
       console.error("Error fetching vacation settings:", error);
@@ -62,14 +61,12 @@ export default function VacationModeToggle() {
 
   const handleToggleVacationMode = async (value: boolean) => {
     if (!clinicalId) return;
-
     try {
       setLoading(true);
       const response = await vacationModeApi.toggleVacationMode(
         clinicalId,
         value
       );
-
       if (response.success) {
         setEnabled(value);
         toast.success(
@@ -86,10 +83,8 @@ export default function VacationModeToggle() {
 
   const handleSaveSettings = async () => {
     if (!clinicalId) return;
-
     try {
       setLoading(true);
-
       const settings: VacationModeSettings = {
         clinicalId,
         enabled,
@@ -99,11 +94,9 @@ export default function VacationModeToggle() {
         preSetMessage,
         message: messageContent,
       };
-
       const response = await vacationModeApi.updateVacationModeSettings(
         settings
       );
-
       if (response.success) {
         toast.success("Vacation mode settings saved successfully");
       }
@@ -115,12 +108,10 @@ export default function VacationModeToggle() {
     }
   };
 
-  // Helper function to format date to YYYY-MM-DD
   function formatDate(date: Date): string {
     return date.toISOString().split("T")[0];
   }
 
-  // Helper function to add days to a date
   function addDays(date: Date, days: number): Date {
     const result = new Date(date);
     result.setDate(result.getDate() + days);
@@ -150,12 +141,7 @@ export default function VacationModeToggle() {
           </div>
           <p className="mt-3 md:mt-4 text-xs md:text-sm text-[#141B34] bg-gradient-to-r from-purple-100 to-red-100 p-2 md:p-3 rounded-lg">
             When you enable Vacation Mode, CAITA will automatically inform your
-            clients that you are currently unavailable. Clients will receive a
-            pre-set message (customizable below) advising them to reach out to
-            emergency services (988 or 911) for urgent concerns, or to contact
-            your designated colleague if they need to schedule an appointment
-            during your absence. This ensures your clients remain supported and
-            clearly informed while you're away.
+            clients that you are currently unavailable...
           </p>
         </div>
       </div>
@@ -175,7 +161,7 @@ export default function VacationModeToggle() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full md:w-[390px] border rounded-md px-2 md:px-3 py-1.5 md:py-2 focus:outline-none"
+                className="w-full md:w-[390px] border rounded-md px-3 py-2 focus:outline-none"
                 disabled={loading}
               />
             </div>
@@ -187,7 +173,7 @@ export default function VacationModeToggle() {
                 type="date"
                 value={returnDate}
                 onChange={(e) => setReturnDate(e.target.value)}
-                className="w-full md:w-[390px] border rounded-md px-2 md:px-3 py-1.5 md:py-2 focus:outline-none"
+                className="w-full md:w-[390px] border rounded-md px-3 py-2 focus:outline-none"
                 disabled={loading}
               />
             </div>
@@ -199,10 +185,10 @@ export default function VacationModeToggle() {
                 type="checkbox"
                 checked={receiveNotifications}
                 onChange={() => setReceiveNotifications(!receiveNotifications)}
-                className="text-[#3C2998] h-3 w-3 md:h-4 md:w-4"
+                className="h-4 w-4 text-purple-600"
                 disabled={loading}
               />
-              <span className="text-xs md:text-sm text-[#474747]">
+              <span className="text-sm text-[#474747]">
                 Would you like to receive notifications on vacation?
               </span>
             </label>
@@ -211,29 +197,51 @@ export default function VacationModeToggle() {
                 type="checkbox"
                 checked={preSetMessage}
                 onChange={() => setPreSetMessage(!preSetMessage)}
-                className="text-[#3C2998] h-3 w-3 md:h-4 md:w-4"
+                className="h-4 w-4 text-purple-600"
                 disabled={loading}
               />
-              <span className="text-xs md:text-sm text-[#474747]">
+              <span className="text-sm text-[#474747]">
                 Set a Pre-set message for clients.
               </span>
             </label>
           </div>
 
-          {preSetMessage && (
-            <div className="border rounded-md p-2 md:p-3 min-h-[100px] md:min-h-[150px] mb-4 md:mb-6">
-              <textarea
-                value={messageContent}
-                onChange={(e) => setMessageContent(e.target.value)}
-                className="w-full h-[100px] md:h-[150px] focus:outline-none resize-none text-sm md:text-base"
-                placeholder="Enter your vacation message here..."
+          {isClient && preSetMessage && (
+            <div className="border rounded-md p-3 min-h-[150px] mb-6">
+              <CKEditor<Editor>
+                editor={ClassicEditor as any}
+                data={messageContent}
                 disabled={loading}
+                config={{
+                  toolbar: [
+                    "undo",
+                    "redo",
+                    "|",
+                    "heading",
+                    "|",
+                    "bold",
+                    "italic",
+                    "|",
+                    "link",
+                    "insertTable",
+                    "mediaEmbed",
+                    "|",
+                    "bulletedList",
+                    "numberedList",
+                    "indent",
+                    "outdent",
+                  ],
+                }}
+                onChange={(_, editor) => {
+                  const data = editor.getData();
+                  setMessageContent(data);
+                }}
               />
             </div>
           )}
 
           <button
-            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-4 md:px-5 text-xs md:text-sm py-1.5 md:py-2 rounded-md shadow cursor-pointer"
+            className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white px-5 text-sm py-2 rounded-md shadow cursor-pointer"
             onClick={handleSaveSettings}
             disabled={loading}
           >
