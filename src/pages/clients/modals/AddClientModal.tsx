@@ -209,29 +209,29 @@ export const AddNewClientModel = ({
   if (userRole !== "CLINICAL" && userRole !== "CLIENT") {
     return (
       <div
-        className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+        className="fixed inset-0 bg-black/50 flex justify-center items-start sm:items-center z-50 p-3 overflow-y-auto"
         onClick={onClose}
       >
         <div
-          className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full"
+          className="bg-white p-3 sm:p-4 md:p-6 pt-2 rounded-lg w-full max-w-md mx-auto my-4 sm:my-0"
           onClick={(e) => e?.stopPropagation()}
         >
-          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">Access Denied</h2>
+          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
+            <h2 className="font-semibold text-base sm:!text-lg">Access Denied</h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"
-                size={18}
+                size={16}
               />
             </span>
           </div>
-          <div className="text-center py-6">
-            <p>Only clinical and clients can edit clients.</p>
+          <div className="text-center py-4 sm:py-6">
+            <p className="text-sm sm:text-base">Only clinical and clients can edit clients.</p>
           </div>
           <div className="flex justify-center">
             <Button
               type="button"
-              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 hover:bg-[#c1c1c2] text-xs sm:text-sm md:text-base rounded-md min-w-24 sm:min-w-28 md:min-w-32"
               onClick={onClose}
             >
               Close
@@ -244,22 +244,22 @@ export const AddNewClientModel = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+      className="fixed inset-0 bg-black/50 flex justify-center items-start z-50 p-2 overflow-y-auto"
       onClick={onClose}
     >
-      <form onSubmit={formik.handleSubmit}>
+      <form onSubmit={formik.handleSubmit} className="w-full py-4 sm:py-8">
         <div
-          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full"
+          className="bg-white p-3 sm:p-4 md:p-6 pt-2 rounded-lg w-full max-w-4xl mx-auto"
           onClick={(e) => e?.stopPropagation()}
         >
-          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">
+          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
+            <h2 className="font-semibold text-base sm:!text-lg">
               {edit ? "Edit Client" : "Add New Client"}
             </h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"
-                size={18}
+                size={16}
               />
             </span>
           </div>
@@ -270,16 +270,16 @@ export const AddNewClientModel = ({
             </div>
           )}
 
-          <div className="flex flex-col items-center mt-5">
+          <div className="flex flex-col items-center mt-3 sm:mt-5">
             <label htmlFor="file-upload" className="cursor-pointer relative">
               {imagePreview ? (
                 <img
                   src={imagePreview}
                   alt="Selected preview"
-                  className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
+                  className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-gray-200"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-full bg-gray-100 flex items-center justify-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-gray-100 flex items-center justify-center">
                   <AddClientIcon />
                 </div>
               )}
@@ -296,14 +296,14 @@ export const AddNewClientModel = ({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4 my-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 my-3 sm:my-5">
             <Input
               labelText="First Name"
               labelClass="block text-sm font-medium text-gray-700"
               name="firstName"
               type="text"
               placeholder="Enter First Name"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm"
               formik={formik}
               required
             />
@@ -314,7 +314,7 @@ export const AddNewClientModel = ({
               name="lastName"
               type="text"
               placeholder="Enter Last Name"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm"
               formik={formik}
               required
             />
@@ -325,7 +325,7 @@ export const AddNewClientModel = ({
               name="email"
               type="email"
               placeholder="Enter Email"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm"
               formik={formik}
               disabled={edit}
               required
@@ -335,7 +335,7 @@ export const AddNewClientModel = ({
               <img
                 src={usaFlage}
                 alt="flag"
-                className="absolute left-3 top-12 transform -translate-y-1/2 w-8 h-10 z-10"
+                className="absolute left-2 sm:left-3 top-11 sm:top-12 transform -translate-y-1/2 w-5 h-6 sm:w-6 sm:h-8 md:w-7 md:h-9 z-10"
               />
               <Input
                 labelText="Phone Number"
@@ -343,7 +343,7 @@ export const AddNewClientModel = ({
                 name="phoneNumber"
                 type="tel"
                 placeholder="+61"
-                className="block w-full p-2  rounded-md border-gray-300 pl-10"
+                className="block w-full p-2 rounded-md border-gray-300 pl-8 sm:pl-10 text-sm"
                 formik={formik}
                 required
               />
@@ -354,14 +354,14 @@ export const AddNewClientModel = ({
               labelClass="block text-sm font-medium text-gray-700"
               name="dob"
               type="date"
-              className="block w-full p-2 rounded-md border-gray-300 "
+              className="block w-full p-2 rounded-md border-gray-300 text-sm"
               formik={formik}
               required
             />
 
             <Select
               name="gender"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm"
               labelText="Gender"
               formik={formik}
               options={[
@@ -381,7 +381,7 @@ export const AddNewClientModel = ({
                   name="password"
                   type="password"
                   placeholder="Enter Password"
-                  className="block w-full p-2 rounded-md border-gray-300"
+                  className="block w-full p-2 rounded-md border-gray-300 text-sm"
                   formik={formik}
                   value={formik.values.password}
                   onChange={formik.handleChange}
@@ -400,7 +400,7 @@ export const AddNewClientModel = ({
                   name="confirmPassword"
                   type="password"
                   placeholder="Confirm Password"
-                  className="block w-full p-2 rounded-md border-gray-300"
+                  className="block w-full p-2 rounded-md border-gray-300 text-sm"
                   formik={formik}
                   value={formik.values.confirmPassword}
                   onChange={formik.handleChange}
@@ -417,10 +417,10 @@ export const AddNewClientModel = ({
             )}
           </div>
 
-          <div className="flex space-x-2">
+          <div className="flex flex-col xs:flex-row space-y-2 xs:space-y-0 xs:space-x-2 mt-4">
             <Button
               type="submit"
-              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
+              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
               disabled={isSubmitting}
             >
               {isSubmitting
@@ -431,7 +431,7 @@ export const AddNewClientModel = ({
             </Button>
             <Button
               type="button"
-              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 hover:bg-[#c1c1c2] w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
               onClick={onClose}
             >
               Cancel

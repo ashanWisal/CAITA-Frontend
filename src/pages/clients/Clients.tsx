@@ -226,8 +226,10 @@ const Clients = () => {
 
           {/* Action Buttons */}
           <div className="flex gap-2 items-center justify-end w-full sm:w-auto">
-            <button className="p-2 rounded-md hover:bg-gray-100">
-              <FilterIcon />
+            <button className="p-1.5 sm:p-2 rounded-md hover:bg-gray-100 flex items-center justify-center">
+              <div className="transform scale-75 sm:scale-90 md:scale-100 origin-center">
+                <FilterIcon />
+              </div>
             </button>
 
             {userRole === "CLINICAL" && (

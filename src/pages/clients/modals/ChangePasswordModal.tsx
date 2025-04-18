@@ -94,16 +94,16 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4"
       onClick={onClose}
     >
       <form
         onSubmit={formik.handleSubmit}
         onClick={handleModalClick}
-        className="bg-white p-8 pt-2 rounded-lg w-[600px] max-w-full"
+        className="bg-white p-4 sm:p-6 md:p-8 pt-2 rounded-lg w-full max-w-[95%] sm:max-w-[90%] md:max-w-[600px]"
       >
-        <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-          <h2 className="font-semibold !text-lg">Change Password {heading}</h2>
+        <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
+          <h2 className="font-semibold text-base sm:text-lg">Change Password {heading}</h2>
           <span className="cursor-pointer" onClick={onClose}>
             <FaTimes
               className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -113,19 +113,19 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         </div>
 
         {serverError && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded my-4">
+          <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 sm:px-4 sm:py-3 rounded my-3 sm:my-4 text-sm sm:text-base">
             {serverError}
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-4 my-5">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 my-4 sm:my-5">
           <Input
             labelText="Current Password"
             labelClass="block text-sm font-medium text-gray-700"
             name="oldPassword"
             type="password"
             placeholder="Enter Current Password"
-            className="block w-full p-2 rounded-md border-gray-300"
+            className="block w-full p-2 rounded-md border-gray-300 text-sm sm:text-base"
             value={formik.values.oldPassword}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -138,15 +138,15 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           />
         </div>
 
-        <div className="flex gap-5">
-          <div className="w-[50%]">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
+          <div className="w-full sm:w-[50%]">
             <Input
               labelText="New Password"
               labelClass="block text-sm font-medium text-gray-700"
               name="newPassword"
               type="password"
               placeholder="Create New Password"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm sm:text-base"
               value={formik.values.newPassword}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -159,14 +159,14 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
             />
           </div>
 
-          <div className="w-[50%]">
+          <div className="w-full sm:w-[50%]">
             <Input
               labelText="Confirm Password"
               labelClass="block text-sm font-medium text-gray-700"
               name="confirmNewPassword"
               type="password"
               placeholder="Confirm Password"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 rounded-md border-gray-300 text-sm sm:text-base"
               value={formik.values.confirmNewPassword}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
@@ -181,17 +181,17 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
           </div>
         </div>
 
-        <div className="flex space-x-2 justify-end mt-6">
+        <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 justify-end mt-4 sm:mt-6">
           <Button
             type="button"
-            className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+            className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-[10px] px-4 text-sm sm:text-base hover:bg-[#c1c1c2] w-full sm:w-auto"
             onClick={onClose}
           >
             Cancel
           </Button>
           <Button
             type="submit"
-            className={`text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-[10px] ${
+            className={`text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-2 sm:py-[10px] px-4 text-sm sm:text-base w-full sm:w-auto ${
               !formik.isValid || isSubmitting
                 ? "opacity-50 cursor-not-allowed"
                 : "cursor-pointer"
