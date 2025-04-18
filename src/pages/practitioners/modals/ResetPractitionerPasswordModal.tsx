@@ -76,16 +76,16 @@ const ResetPractitionerPasswordModal = ({
 
     return (
         <div
-            className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+            className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4"
             onClick={onClose}
         >
-            <form onSubmit={formik.handleSubmit}>
+            <form onSubmit={formik.handleSubmit} className="w-full max-w-[500px]">
                 <div
-                    className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full"
+                    className="bg-white p-4 sm:p-6 md:p-8 pt-2 rounded-lg w-full"
                     onClick={(e) => e?.stopPropagation()}
                 >
-                    <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-                        <h2 className="font-semibold !text-lg">Update Practitioner Password</h2>
+                    <div className="flex justify-between items-center mt-2 pb-2 border-b-[0.5px] border-[#111827]/10">
+                        <h2 className="font-semibold text-base sm:text-lg">Update Practitioner Password</h2>
                         <span className="cursor-pointer" onClick={onClose}>
                             <FaTimes
                                 className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -95,13 +95,13 @@ const ResetPractitionerPasswordModal = ({
                     </div>
 
                     {serverError && (
-                        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+                        <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 sm:px-4 sm:py-3 rounded mt-3 mb-3 sm:mb-4 text-sm sm:text-base">
                             {serverError}
                         </div>
                     )}
 
-                    <div className="mt-4">
-                        <p className="mb-4">
+                    <div className="mt-3 sm:mt-4">
+                        <p className="mb-3 sm:mb-4 text-sm sm:text-base">
                             Set a new password for <strong>{practitionerName}</strong>
                         </p>
 
@@ -111,7 +111,7 @@ const ResetPractitionerPasswordModal = ({
                             name="newPassword"
                             type="password"
                             placeholder="Enter New Password"
-                            className="block w-full p-2 rounded-md border-gray-300"
+                            className="block w-full p-2 rounded-md border-gray-300 text-sm sm:text-base"
                             value={formik.values.newPassword}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -125,11 +125,11 @@ const ResetPractitionerPasswordModal = ({
 
                         <Input
                             labelText="Confirm Password"
-                            labelClass="block text-sm font-medium text-gray-700 mt-4"
+                            labelClass="block text-sm font-medium text-gray-700 mt-3 sm:mt-4"
                             name="confirmPassword"
                             type="password"
                             placeholder="Confirm Password"
-                            className="block w-full p-2 rounded-md border-gray-300"
+                            className="block w-full p-2 rounded-md border-gray-300 text-sm sm:text-base"
                             value={formik.values.confirmPassword}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -142,17 +142,17 @@ const ResetPractitionerPasswordModal = ({
                         />
                     </div>
 
-                    <div className="flex space-x-2 mt-6 justify-end">
+                    <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 mt-4 sm:mt-6 justify-end">
                         <Button
                             type="button"
-                            className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+                            className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-[10px] px-4 text-sm sm:text-base hover:bg-[#c1c1c2] w-full sm:w-auto"
                             onClick={onClose}
                         >
                             Cancel
                         </Button>
                         <Button
                             type="submit"
-                            className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
+                            className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-[10px] px-4 text-sm sm:text-base w-full sm:w-auto"
                             disabled={isSubmitting || !formik.isValid}
                         >
                             {isSubmitting
