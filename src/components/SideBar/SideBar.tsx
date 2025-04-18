@@ -1,11 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
+import CAITA_logo from "@assets/Images/CAITA_logo.svg";
 import {
   ROUTE_DASHBOARD,
   ROUTE_VACATION_MODE,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_CLIENTS,
   ROUTE_PRACTITIONER,
-  ROUTE_PROFILE,
   ROUTE_CAITA_CHAT,
   ROUTE_CLINICIANS,
 } from "../../routes/Constants";
@@ -47,7 +47,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
   );
 
   const baseMenuItems: MenuItem[] = [
-    // Dashboard is available for ALL users now, including clients
+
     {
       id: "dashboard",
       label: "Dashboard",
@@ -75,19 +75,6 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
       : []),
-
-    // {
-    //   id: "clients-interventions",
-    //   label: "Clients Interventions",
-    //   link: ROUTE_CLIENTS_INTERVENTIONS,
-    //   icon: ClientInterventionsIcon,
-    // },
-    // {
-    //     id: "crisis-alert",
-    //     label: "Crisis Alert",
-    //     link: ROUTE_CRISIS_ALERT,
-    //     icon: CrisisAlertsIcon,
-    //  },
     ...(userRole !== "CLIENT"
       ? [
           {
@@ -141,7 +128,17 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           <MenuIcon />
         </button>
         <div className="ml-2 ">
-          <Logo />
+          {/* <Logo /> */}
+          <div>
+            <img
+              src={CAITA_logo}
+              alt="CAITA Logo"
+              className="h-10 cursor-pointer"
+            />
+            <p className="text-center text-[#111827] text-xs md:text-sm font-normal">
+              ThinkAITA LLC
+            </p>
+          </div>
         </div>
       </div>
 
