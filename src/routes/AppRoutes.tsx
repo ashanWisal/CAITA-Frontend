@@ -108,18 +108,16 @@ export const AppRoutes = () => {
         <Route
           path={ROUTE_LOGIN}
           element={
-            <BaseLayout>
+           
               <Login />
-            </BaseLayout>
+           
           }
         />
 
         <Route
           path={ROUTE_SIGNUP}
           element={
-            <BaseLayout>
               <SignUp />
-            </BaseLayout>
           }
         />
 
