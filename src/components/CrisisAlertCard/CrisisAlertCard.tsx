@@ -20,7 +20,7 @@ const CrisisAlertCard = () => {
               />
               <div>
                 <p className="font-medium mb-0">{alert?.name}</p>
-                <span className="text-sm text-gray-500">{alert?.timestamp}</span>
+                <span className="text-sm text-gray-500">{alert?.email}</span>
               </div>
             </div>
 

@@ -3,11 +3,20 @@ import { DashboardCard } from "@pages/DasboardCard";
 import { Header } from "@components/Header";
 import { LineChart } from "@components/LineChart";
 import clinicalApi from "@api/clinicalApi";
+import { ClinicianCard } from "@pages/ClinicianCard";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/store";
 export interface WeeklyCAITAStats {
   day: string;
   usage: number;
 }
 const Dashboard = () => {
+  const userInfo = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
+  const userRole = userInfo?.role;
+  const clientsLabel = userRole === "SUPER_ADMIN" ? "Clinicians" : "Clients";
+
   interface DashboardData {
     caitaUsed: number;
     totalClients: number;
@@ -81,33 +90,44 @@ const Dashboard = () => {
             loading={isLoading}
           />
           <DashboardCard
-            label="Total Clients"
+            label={`Total ${clientsLabel}`}
             value={dashboardData.totalClients}
             percentage={dashboardData.totalClientsPercentage}
             iconSize={20}
             loading={isLoading}
           />
           <DashboardCard
-            label="New Clients"
+            label={`New ${clientsLabel}`}
             value={dashboardData.newClients}
             percentage={dashboardData.newClientsPercentage}
             loading={isLoading}
           />
           <DashboardCard
-            label="Active Clients"
+            label={`Active ${clientsLabel}`}
             value={dashboardData.activeClients}
             percentage={dashboardData.activeClientsPercentage}
             loading={isLoading}
           />
         </div>
 
-        {/* Chart section with responsive sizing */}
         <div className="mt-4 sm:mt-5 md:mt-6">
-          <div className="w-full bg-white rounded-lg shadow p-3 sm:p-4 md:p-6">
-            <LineChart
-              weeklyStats={dashboardData.weeklyCAITAStats}
-              loading={isLoading}
-            />
+          <div className="w-full flex flex-col lg:flex-row gap-4">
+            <div
+              className={`w-full ${
+                userRole === "SUPER_ADMIN" ? "lg:w-8/12" : "lg:w-full"
+              }`}
+            >
+              <LineChart
+                weeklyStats={dashboardData.weeklyCAITAStats}
+                loading={isLoading}
+              />
+            </div>
+
+            {userRole === "SUPER_ADMIN" && (
+              <div className="w-full lg:w-4/12">
+                <ClinicianCard />
+              </div>
+            )}
           </div>
         </div>
       </div>
