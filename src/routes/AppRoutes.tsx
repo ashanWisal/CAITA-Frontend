@@ -37,12 +37,14 @@ import {
   ROUTE_PROFILE,
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
+  ROUTE_VIEW_DETAILS,
   ROUTE_WHY_CAITA,
 } from "./Constants";
 import { VactionMode } from "@pages/vactionMode";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
+import ViewDtetails from "@pages/ViewDetails/ViewDtetails";
 
 export const AppRoutes = () => {
    const userInfo = useSelector((state: RootState) => state.user_store?.user_info);
@@ -218,6 +220,22 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+         <Route
+          path={ROUTE_CLINICIANS}
+          element={
+            <DashboardLayout>
+              <Clinicians />
+            </DashboardLayout>
+          }
+        /> 
+        <Route
+        path={ROUTE_VIEW_DETAILS}
+        element={
+          <DashboardLayout>
+            <ViewDtetails />
+          </DashboardLayout>
+        }
+      />
       </Routes>
     </>
   );
