@@ -8,6 +8,7 @@ import {
   ROUTE_PRACTITIONER,
   ROUTE_CAITA_CHAT,
   ROUTE_CLINICIANS,
+  ROUTE_VIEW_DETAILS,
 } from "../../routes/Constants";
 import {
   CaitaChat,
@@ -105,6 +106,16 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
       : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "view-detail",
+              label: "View Detail",
+              link: ROUTE_VIEW_DETAILS,
+              icon: PractitionerIcon,
+            },
+          ]
+        : []),
     ...(userRole === "ADMIN"
       ? [
           {

@@ -21,6 +21,8 @@ export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
 export const ROUTE_PROFILE='/profile';
 export const ROUTE_CAITA_CHAT="/caita-chat";
 export const ROUTE_CLINICIANS="/clinicians/:id";
+export const ROUTE_VIEW_DETAILS="/view-details";
+
 
 
 
