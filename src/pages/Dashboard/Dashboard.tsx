@@ -69,15 +69,9 @@ const Dashboard = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
-<<<<<<< Updated upstream
-      <div className="sticky top-0 z-10 p-2 border-b-[0.5px] border-[#111827]/10 bg-white shadow-sm">
-        <Header title={"Dashboard"} isSearchBar={true} />
-      </div>
-=======
       {/* <div className="sticky top-0 z-10 p-2 border-b-[0.5px] border-[#111827]/10 bg-white shadow-sm">
         <Header title={"Dashboard"} isSearchBar={true} />
       </div> */}
->>>>>>> Stashed changes
       <div className="flex-1 px-3 sm:px-4 md:px-6 py-4 sm:py-5 md:py-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           <DashboardCard
@@ -107,10 +101,7 @@ const Dashboard = () => {
           />
         </div>
 
-<<<<<<< Updated upstream
-=======
         {/* Chart section with responsive sizing */}
->>>>>>> Stashed changes
         <div className="mt-4 sm:mt-5 md:mt-6">
           <div className="w-full bg-white rounded-lg shadow p-3 sm:p-4 md:p-6">
             <LineChart
