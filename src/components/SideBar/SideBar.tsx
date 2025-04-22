@@ -9,6 +9,8 @@ import {
   ROUTE_CAITA_CHAT,
   ROUTE_CLINICIANS,
   ROUTE_VIEW_DETAILS,
+  ROUTE_REQUESTS,
+  // ROUTE_REQUESTS,
 } from "../../routes/Constants";
 import {
   CaitaChat,
@@ -20,6 +22,7 @@ import {
   NotificationSettingsIcon,
   PractitionerIcon,
   VacationModeIcon,
+  RequestsIcon
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -116,6 +119,22 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
+
+
+
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "Requests",
+              label: "Requests",
+              link: ROUTE_REQUESTS,
+              icon: RequestsIcon,
+            },
+          ]
+        : []),
+
+
+
     ...(userRole === "ADMIN"
       ? [
           {
@@ -126,6 +145,9 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
       : []),
+
+
+    
   ];
 
   return (
