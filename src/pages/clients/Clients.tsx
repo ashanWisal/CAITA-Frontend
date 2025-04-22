@@ -211,9 +211,9 @@ const Clients = () => {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
-      <div className="p-2 sm:p-3 border-b border-[#111827]/10 bg-white">
+      {/* <div className="p-2 sm:p-3 border-b border-[#111827]/10 bg-white">
         <Header isSearchBar={false} title="Clients" />
-      </div>
+      </div> */}
 
       {/* Main Content */}
       <div className="flex-1 bg-white shadow-md p-3 sm:p-4 md:p-6 border border-[#E5E5E5] rounded-lg sm:rounded-xl md:rounded-2xl m-2 sm:m-4 md:m-6 flex flex-col gap-3 sm:gap-4">

@@ -106,9 +106,9 @@ export default function VacationModeToggle() {
 
   return (
     <>
-      <div className="bg-white p-3 md:p-4 px-4 md:px-5">
+      {/* <div className="bg-white p-3 md:p-4 px-4 md:px-5">
         <Header isSearchBar={false} title={"Vacation Mode"} />
-      </div>
+      </div> */}
 
       <div className="px-4 md:px-7">
         <div className="mt-6 md:mt-10 p-3 md:p-4 rounded-xl md:rounded-2xl shadow-md bg-white">
