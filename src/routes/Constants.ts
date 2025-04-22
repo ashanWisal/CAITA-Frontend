@@ -23,6 +23,7 @@ export const ROUTE_CAITA_CHAT="/caita-chat";
 export const ROUTE_CLINICIANS="/clinicians/:id";
 export const ROUTE_VIEW_DETAILS="/view-details";
 
+export const ROUTE_REQUESTS ="/requests"
 
 
 

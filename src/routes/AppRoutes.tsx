@@ -35,6 +35,9 @@ import {
   ROUTE_PRACTITIONERS_DETAILS,
   ROUTE_PRICING,
   ROUTE_PROFILE,
+
+  ROUTE_REQUESTS,
+
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
   ROUTE_VIEW_DETAILS,
@@ -45,9 +48,13 @@ import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
 import ViewDtetails from "@pages/ViewDetails/ViewDtetails";
+import RequestsPage from "@pages/requestsPage/RequestsPage";
+// import RequestsComp from "@components/requestsComp/requestsComp";
 
 export const AppRoutes = () => {
-   const userInfo = useSelector((state: RootState) => state.user_store?.user_info);
+  const userInfo = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const userRole = userInfo?.role;
   const isClient = userRole === "CLIENT";
 
@@ -107,21 +114,9 @@ export const AppRoutes = () => {
           }
         />
 
-        <Route
-          path={ROUTE_LOGIN}
-          element={
-           
-              <Login />
-           
-          }
-        />
+        <Route path={ROUTE_LOGIN} element={<Login />} />
 
-        <Route
-          path={ROUTE_SIGNUP}
-          element={
-              <SignUp />
-          }
-        />
+        <Route path={ROUTE_SIGNUP} element={<SignUp />} />
 
         <Route
           path={ROUTE_DASHBOARD}
@@ -169,7 +164,7 @@ export const AppRoutes = () => {
         />
 
         <Route
-           path={`${ROUTE_PROFILE}/:id`}
+          path={`${ROUTE_PROFILE}/:id`}
           element={
             <DashboardLayout>
               <Profile />
@@ -236,6 +231,15 @@ export const AppRoutes = () => {
           </DashboardLayout>
         }
       />
+
+        <Route
+          path={ROUTE_REQUESTS}
+          element={
+            <DashboardLayout>
+              <RequestsPage />
+            </DashboardLayout>
+          }
+        />
       </Routes>
     </>
   );
