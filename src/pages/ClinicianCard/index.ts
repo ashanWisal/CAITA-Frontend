@@ -1,0 +1,1 @@
+export {default as ClinicianCard } from './ClinicianCard';
