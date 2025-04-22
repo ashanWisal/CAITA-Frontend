@@ -155,15 +155,15 @@ const PractitionerModel = ({
   if (userRole !== "CLINICAL" && userRole !== "PRACTITIONER") {
     return (
       <div
-        className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+        className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4"
         onClick={onClose}
       >
         <div
-          className="bg-white p-8 pt-2 rounded-lg w-[500px] max-w-full"
+          className="bg-white p-4 sm:p-6 lg:p-8 pt-2 rounded-lg w-full max-w-md mx-auto"
           onClick={(e) => e?.stopPropagation()}
         >
-          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">Access Denied</h2>
+          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
+            <h2 className="font-semibold text-base sm:text-lg">Access Denied</h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -171,13 +171,13 @@ const PractitionerModel = ({
               />
             </span>
           </div>
-          <div className="text-center py-6">
-            <p>Only clinical and practitioners can edit practitioners.</p>
+          <div className="text-center py-4 sm:py-6">
+            <p className="text-sm sm:text-base">Only clinical and practitioners can edit practitioners.</p>
           </div>
           <div className="flex justify-center">
             <Button
               type="button"
-              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+              className="text-gray-700 bg-gray-100 cursor-pointer py-3 text-center font-medium rounded-md w-full hover:bg-gray-200"
               onClick={onClose}
             >
               Close
@@ -190,16 +190,16 @@ const PractitionerModel = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
+      className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4"
       onClick={onClose}
     >
-      <form onSubmit={formik.handleSubmit}>
+      <form onSubmit={formik.handleSubmit} className="w-full">
         <div
-          className="bg-white p-8 pt-2 rounded-lg w-[840px] max-w-full max-h-[90vh] overflow-y-auto"
+          className="bg-white p-4 sm:p-6 lg:p-8 pt-2 rounded-lg w-full max-w-[90vw] sm:max-w-2xl lg:max-w-[840px] mx-auto max-h-[90vh] overflow-y-auto"
           onClick={(e) => e?.stopPropagation()}
         >
-          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10">
-            <h2 className="font-semibold !text-lg">
+          <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
+            <h2 className="font-semibold text-base sm:text-lg">
               {edit ? "Edit Practitioner" : "Add New Practitioner"}
             </h2>
             <span className="cursor-pointer" onClick={onClose}>
@@ -211,30 +211,30 @@ const PractitionerModel = ({
           </div>
 
           {serverError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 sm:px-4 sm:py-3 rounded mb-4 text-sm sm:text-base">
               {serverError}
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 my-4 sm:my-5">
             <Input
               labelText="Practice Name*"
-              labelClass="block text-sm font-medium text-gray-700"
+              labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_name"
               type="text"
               placeholder="Enter Practice Name"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               required
             />
 
             <Input
               labelText="Email*"
-              labelClass="block text-sm font-medium text-gray-700"
+              labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="email"
               type="email"
               placeholder="Enter Email"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               disabled={edit} // Email is disabled in edit mode
               required
@@ -242,34 +242,34 @@ const PractitionerModel = ({
 
             <Input
               labelText="Phone Number*"
-              labelClass="block text-sm font-medium text-gray-700"
+              labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="phoneNumber"
               type="tel"
               placeholder="+61"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               required
             />
-            <div></div>
+            <div className="hidden md:block"></div>
 
             <Input
               labelText="Practice Street Address*"
-              labelClass="block text-sm font-medium text-gray-700"
+              labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_street_address"
               type="text"
               placeholder="Enter Street Address"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               required
             />
 
             <Input
               labelText="Zip Code*"
-              labelClass="block text-sm font-medium text-gray-700"
+              labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="zip_code"
               type="text"
               placeholder="0000"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               required
             />
@@ -278,7 +278,7 @@ const PractitionerModel = ({
               labelText="State*"
               placeholder="Select State"
               name="state"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               value={formik.values.state}
               onChange={(e) => {
@@ -308,9 +308,10 @@ const PractitionerModel = ({
               labelText="City*"
               placeholder="Select City"
               name="city"
-              className="block w-full p-2 rounded-md border-gray-300"
+              className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               options={[
+                { value: "", label: "Select City" },
                 ...getCityOptions(),
               ]}
               disabled={!selectedState} // Disable if no state selected
@@ -322,22 +323,22 @@ const PractitionerModel = ({
               <>
                 <Input
                   labelText="Password*"
-                  labelClass="block text-sm font-medium text-gray-700"
+                  labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="password"
                   type="password"
                   placeholder="Enter Password"
-                  className="block w-full p-2 rounded-md border-gray-300"
+                  className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
                   formik={formik}
                   required
                 />
 
                 <Input
                   labelText="Confirm Password*"
-                  labelClass="block text-sm font-medium text-gray-700"
+                  labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="confirmPassword"
                   type="password"
                   placeholder="Confirm Password"
-                  className="block w-full p-2 rounded-md border-gray-300"
+                  className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
                   formik={formik}
                   required
                 />
@@ -345,10 +346,10 @@ const PractitionerModel = ({
             )}
           </div>
 
-          <div className="flex space-x-2">
+          <div className="flex flex-col space-y-2 mt-4">
             <Button
               type="submit"
-              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-[10px]"
+              className="text-white bg-gradient-to-r from-purple-700 to-red-600 cursor-pointer py-3 text-center font-medium rounded-md w-full"
               disabled={isSubmitting}
             >
               {isSubmitting
@@ -359,7 +360,7 @@ const PractitionerModel = ({
             </Button>
             <Button
               type="button"
-              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-[10px] hover:bg-[#c1c1c2]"
+              className="text-gray-700 bg-gray-100 cursor-pointer py-3 text-center font-medium rounded-md w-full hover:bg-gray-200"
               onClick={onClose}
             >
               Cancel
