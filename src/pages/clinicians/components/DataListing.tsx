@@ -228,21 +228,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       ),
       minWidth: "120px",
     },
-    {
-      name: "Clients",
-      selector: (row: PractitionerDataProps) => (
-        <div
-          onClick={() => handleRowClick(row)}
-          className="cursor-pointer flex items-center"
-        >
-          
-          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
-            {`${row.clients} `}
-          </span>
-        </div>
-      ),
-      minWidth: "120px",
-    },
+    
     {
       name: "Join Date",
       selector: (row: PractitionerDataProps) => (

@@ -95,6 +95,7 @@ export const contactDetails = [
 export type PractitionerDataProps = {
   id: string;
   name: string;
+  lastName?: string;
   contactInformation: string;
   address: string; 
   clients: string; 
@@ -108,7 +109,8 @@ export type PractitionerDataProps = {
 export const PractitionerDummyData: PractitionerDataProps[] = [
   {
     id: "1",
-    name: "John Doe",
+    name: "John ",
+    lastName: "Doe",
     contactNo:"(312) 555-7842",
     contactInformation: "john.doe@example.com",
     address: "Street 5 Block D Newyork,NY, 12345",
@@ -119,7 +121,8 @@ export const PractitionerDummyData: PractitionerDataProps[] = [
   },
   {
     id: "2",
-    name: "Jane Smith",
+    name: "Jane ",
+    lastName: "Smith",
     contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
     practiceName: "ABC Clinic",
@@ -130,7 +133,8 @@ export const PractitionerDummyData: PractitionerDataProps[] = [
   },
   {
     id: "3",
-    name: "Jane Smith",
+    name: "Jane ",
+    lastName: "Smith",
     contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
     practiceName: "ABC Clinic",
@@ -141,7 +145,8 @@ export const PractitionerDummyData: PractitionerDataProps[] = [
   },
   {
     id: "4",
-    name: "Jane Smith",
+    name: "Jane",
+    lastName: "Smith",
     contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
     practiceName: "ABC Clinic",
@@ -152,7 +157,8 @@ export const PractitionerDummyData: PractitionerDataProps[] = [
   },
   {
     id: "5",
-    name: "Jane Smith",
+    name: "Jane ",
+    lastName: "Smith",
     contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
     practiceName: "ABC Clinic",

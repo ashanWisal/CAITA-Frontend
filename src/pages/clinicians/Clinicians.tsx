@@ -10,70 +10,44 @@ import "flatpickr/dist/themes/airbnb.css";
 import { CalenderRangeIcon } from "@svg";
 
 const Clinicians = () => {
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState<"all" | "active" | "inactive">(
+    "all"
+  );
   const navigate = useNavigate();
+
+  const tabs: { key: "all" | "active" | "inactive"; label: string }[] = [
+    { key: "all", label: "All Clinicians" },
+    { key: "active", label: "Active" },
+    { key: "inactive", label: "Inactive" },
+  ];
 
   return (
     <>
-   
-      <div className="bg-white shadow-md p-4 md:p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
-        <div className="flex flex-wrap gap-4 md:gap-8">
-          <div className="relative" onClick={() => setActiveTab("all")}>
-            <span
-              className={`${
-                activeTab === "all"
-                  ? "bg-gradient-to-r from-[#3C2998] to-[#A11D43] text-transparent bg-clip-text text-lg md:text-xl cursor-pointer font-medium"
-                  : "text-[#474747] text-sm md:text-base cursor-pointer"
-              }`}
-            >
-              All Clinicians
-            </span>
+      <div className="bg-white shadow-md py-1.5 md:py-2 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
+        <div className="flex flex-wrap gap-3 md:gap-6">
+          {tabs.map(({ key, label }) => (
             <div
-              className={`${
-                activeTab === "all"
-                  ? "absolute bottom-[-23px] left-0 right-0 h-1 bg-gradient-to-r from-[#3C2998] to-[#A11D43] rounded-full mt-1"
-                  : ""
-              }`}
-            ></div>
-          </div>
-          <div className="relative" onClick={() => setActiveTab("active")}>
-            <span
-              className={`${
-                activeTab === "active"
-                  ? "bg-gradient-to-r from-[#3C2998] to-[#A11D43] text-transparent bg-clip-text text-lg md:text-xl cursor-pointer font-medium"
-                  : "text-[#474747] text-sm md:text-base cursor-pointer"
-              }`}
+              key={key}
+              className="relative"
+              onClick={() => setActiveTab(key)}
             >
-              Pending
-            </span>
-            <div
-              className={`${
-                activeTab === "active"
-                  ? "absolute bottom-[-23px] left-0 right-0 h-1 bg-gradient-to-r from-[#3C2998] to-[#A11D43] rounded-full mt-1"
-                  : ""
-              }`}
-            ></div>
-          </div>
-          <div className="relative" onClick={() => setActiveTab("inactive")}>
-            <span
-              className={`${
-                activeTab === "inactive"
-                  ? "bg-gradient-to-r from-[#3C2998] to-[#A11D43] text-transparent bg-clip-text text-lg md:text-xl cursor-pointer font-medium"
-                  : "text-[#474747] text-sm md:text-base cursor-pointer"
-              }`}
-            >
-              Approved
-            </span>
-            <div
-              className={`${
-                activeTab === "inactive"
-                  ? "absolute bottom-[-23px] left-0 right-0 h-1 bg-gradient-to-r from-[#3C2998] to-[#A11D43] rounded-full mt-1"
-                  : ""
-              }`}
-            ></div>
-          </div>
+              <span
+                className={`${
+                  activeTab === key
+                    ? "bg-gradient-to-r from-[#3C2998] to-[#A11D43] text-transparent bg-clip-text text-lg md:text-xl cursor-pointer font-medium"
+                    : "text-[#474747] text-sm md:text-base cursor-pointer"
+                }`}
+              >
+                {label}
+              </span>
+              {activeTab === key && (
+                <div className="absolute bottom-[-10px] left-0 right-0 h-[3px] bg-gradient-to-r from-[#3C2998] to-[#A11D43] rounded-full mt-1"></div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
+
       <div className="bg-white shadow-md p-4 md:p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6 my-4 md:my-6">
         <div className="mb-3 flex flex-col md:flex-row gap-4 md:gap-8">
           <div className="w-full md:w-1/2 flex items-center">
@@ -102,7 +76,7 @@ const Clinicians = () => {
                       placeholder="mm/dd/yyyy - mm/dd/yyyy"
                     />
                   );
-                }}  
+                }}
               />
               <CalenderRangeIcon />
             </div>
@@ -115,43 +89,39 @@ const Clinicians = () => {
                 style: {
                   background: "#FCFCFC",
                   color: "#78829D",
-                  borderRadius: "5px",
-                  fontSize: "14px",
+                  borderRadius: "4px",
+                  fontSize: "11px",
                   fontWeight: "500",
+                  minHeight: "32px",
                 },
               },
               headCells: {
                 style: {
                   borderRight: "1px solid #d1d5db",
-                  "&:last-child": {
-                    borderRight: "none",
-                  },
-                  padding: "16px 8px",
+                  "&:last-child": { borderRight: "none" },
+                  padding: "4px 6px",
                 },
               },
               cells: {
                 style: {
                   borderRight: "1px solid #d1d5db",
-                  "&:last-child": {
-                    borderRight: "none",
-                  },
-                  padding: "16px 8px",
-                  color: "#4B5675", // Adding text color to all cells as a fallback
+                  "&:last-child": { borderRight: "none" },
+                  padding: "4px 6px",
+                  color: "#4B5675",
+                  fontSize: "11px",
                 },
               },
               rows: {
                 style: {
-                  minHeight: "60px",
-                  "&:hover": {
-                    backgroundColor: "#f9fafb",
-                  },
+                  minHeight: "32px",
+                  "&:hover": { backgroundColor: "#f9fafb" },
                 },
               },
               pagination: {
                 style: {
                   display: "flex",
                   justifyContent: "space-between",
-                  padding: "16px",
+                  padding: "4px",
                 },
               },
             }}

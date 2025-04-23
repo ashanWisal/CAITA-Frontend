@@ -11,6 +11,7 @@ import {
   ThreeDotIcon,
 } from "@svg";
 import { useNavigate } from "react-router";
+import { ROUTE_VIEW_DETAILS, ROUTE_VIEW_DETAILS_REQUEST } from "@routes/Constants";
 
 interface ClientTableProps {
   navigate: (path: string) => void;
@@ -46,7 +47,7 @@ const DropdownMenu = ({
      <div className="py-1">
         <div
           className="flex items-center hover:bg-gray-100 cursor-pointer"
-          onClick={onViewDetails}
+          onClick={()=> navigate( ROUTE_VIEW_DETAILS_REQUEST)}
         >
           <div className="px-2">
             <SimpleEyeIcon />
@@ -131,7 +132,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
   };
 
   const handleViewDetails = (row: PractitionerDataProps) => {
-    navigate(`/practitioner/details/${row.id}`);
+    navigate(`/view-details`);
     setOpenDropdownId(null);
   };
 
@@ -142,7 +143,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
 
   return [
     {
-      name: "Clinician Name",
+      name: "First Name",
       selector: (row: PractitionerDataProps) => (
         <div className="flex gap-2 items-center">
           <span className="text-[#4B5675]">{row?.name}</span>
@@ -151,35 +152,35 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       sortable: true,
     },
     {
-      name: "Contact Information",
+      name: "Last Name",
       minWidth: "300px",
       grow: 0,
       selector: (row: PractitionerDataProps) => (
-        <div className="flex flex-col text-[#4B5675] py-2">
-          <span>{row.contactNo}</span>
+        <div className="flex flex-col text-[#4B5675] py-2">       
+          <span>{row.lastName}</span>
+        </div>
+      ),
+      sortable: true,
+    },
+    {
+      name: " Email",
+      minWidth: "300px",
+      grow: 0,
+      selector: (row: PractitionerDataProps) => (
+        <div className="flex flex-col text-[#4B5675] py-2">       
           <span>{row.contactInformation}</span>
         </div>
       ),
       sortable: true,
     },
     {
-      name: "Practice Name",
+      name: "Phone Number",
+      minWidth: "300px",
+      grow: 0,
       selector: (row: PractitionerDataProps) => (
-        <span className="text-[#4B5675]">{row.address}</span>
-      ),
-      sortable: true,
-    },
-    {
-      name: "Address",
-      selector: (row: PractitionerDataProps) => (
-        <span className="text-[#4B5675]">{row.clients}</span>
-      ),
-      sortable: true,
-    },
-    {
-      name: "Request Date",
-      selector: (row: PractitionerDataProps) => (
-        <span className="text-[#4B5675]">March 7, 2025</span>
+        <div className="flex flex-col text-[#4B5675] py-2">
+          <span>{row.contactNo}</span>
+        </div>
       ),
       sortable: true,
     },
