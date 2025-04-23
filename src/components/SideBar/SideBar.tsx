@@ -130,16 +130,6 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
-      ...(userRole !== "CLIENT"
-        ? [
-            {
-              id: "view-detail",
-              label: "View Detail",
-              link: ROUTE_VIEW_DETAILS,
-              icon: PractitionerIcon,
-            },
-          ]
-        : []),
     ];
   };
 
