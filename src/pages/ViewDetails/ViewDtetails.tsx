@@ -1,9 +1,6 @@
-import React from "react";
-import { Header } from "@components/Header";
-import license_imge_blue from "@assets/Images/license_imge_blue.svg";
 
 const ViewDetails = () => {
-  // Static clinician data
+
   const clinicianInformation = {
     full_name: "Ethan Roberts",
     practice_name: "Ethan Roberts",
@@ -15,21 +12,6 @@ const ViewDetails = () => {
 
   return (
     <>
-      {/* Optional header */}
-      {/* <div className="bg-white p-4 px-5">
-        <Header isSearchBar={false} title="Clinician Details" />
-      </div> */}
-
-      {/* Navbar of view profile page */}
-      {/* <div className="bg-white p-4 px-5 border-b border-gray-200 space-y-6">
-        <div className="flex space-x-8">
-          <button className="text-transparent bg-clip-text bg-gradient-to-r from-[#6A0DAD] to-[#B22222] font-semibold text-lg pb-2 relative">
-            Clinician Information
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#6A0DAD] to-[#B22222]"></span>
-          </button>
-        </div>
-      </div> */}
-
       <div className="p-4 space-y-6 px-5">
         <div className="bg-white shadow-md rounded-xl p-6">
           <h2 className="text-[20px] font-bold text-[#111827] mb-4">

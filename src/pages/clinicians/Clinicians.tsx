@@ -104,7 +104,7 @@ const Clinicians = () => {
                       placeholder="mm/dd/yyyy - mm/dd/yyyy"
                     />
                   );
-                }}
+                }}  
               />
               <CalenderRangeIcon />
             </div>
