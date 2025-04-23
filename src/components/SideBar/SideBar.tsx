@@ -22,7 +22,7 @@ import {
   NotificationSettingsIcon,
   PractitionerIcon,
   VacationModeIcon,
-  RequestsIcon
+  RequestsIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -51,7 +51,6 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
   );
 
   const baseMenuItems: MenuItem[] = [
-
     {
       id: "dashboard",
       label: "Dashboard",
@@ -109,33 +108,18 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
       : []),
-      ...(userRole !== "CLIENT"
-        ? [
-            {
-              id: "view-detail",
-              label: "View Detail",
-              link: ROUTE_VIEW_DETAILS,
-              icon: PractitionerIcon,
-            },
-          ]
-        : []),
 
+    ...(userRole !== "CLIENT"
+      ? [
+          {
+            id: "Requests",
+            label: "Requests",
+            link: ROUTE_REQUESTS,
+            icon: RequestsIcon,
+          },
+        ]
+      : []),
 
-
-      ...(userRole !== "CLIENT"
-        ? [
-            {
-              id: "Requests",
-              label: "Requests",
-              link: ROUTE_REQUESTS,
-              icon: RequestsIcon,
-            },
-          ]
-        : []),
-
-
-
-   
     ...(userRole !== "CLIENT"
       ? [
           {
@@ -146,9 +130,6 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
       : []),
-
-
-    
   ];
 
   return (

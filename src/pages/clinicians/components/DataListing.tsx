@@ -1,5 +1,6 @@
 import { Toggle } from "@components/toggle";
 import { PractitionerDataProps, PractitionerDummyData } from "@data/data";
+import { ROUTE_VIEW_DETAILS } from "@routes/Constants";
 import {
   ActionDeleteIcon,
   ActionEditIcon,
@@ -9,6 +10,7 @@ import {
 } from "@svg";
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { useNavigate } from "react-router";
 
 interface DropdownMenuProps {
   isOpen: boolean;
@@ -30,6 +32,7 @@ const DropdownMenu = ({
 }: DropdownMenuProps) => {
   if (!isOpen) return null;
 
+  const navigate = useNavigate();
   return createPortal(
     <div
       className="fixed bg-white rounded-md shadow-lg z-50 border border-gray-200 dropdown-menu"
@@ -40,13 +43,13 @@ const DropdownMenu = ({
       }}
     >
       <div className="py-1">
-        <div className="flex items-center hover:bg-gray-100">
-          <div className="px-2">
+        <div className="flex items-center hover:bg-gray-100" onClick={()=> navigate(ROUTE_VIEW_DETAILS)}>
+          <div className="px-2" >
             <EyeIcon />
           </div>
           <div className="flex-1">
             <button
-              onClick={onViewDetails}
+              
               className="block w-full text-left px-2 py-2 text-sm text-gray-700"
             >
               View Details
@@ -76,6 +79,7 @@ interface ClientTableProps {
   navigate: (path: string) => void;
 }
 
+
 export const DataListing = ({ navigate }: ClientTableProps) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [toggleStates, setToggleStates] = useState<Record<string, boolean>>({});
@@ -83,6 +87,10 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     top: 0,
     left: 0,
   });
+
+  const handleRowClick = (row: any) => {
+      navigate(`${ROUTE_VIEW_DETAILS}`);
+    };
 
   const iconRefs = useRef<Record<string, HTMLSpanElement | null>>({});
 
@@ -158,41 +166,97 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
 
   // Column configurations with proper sizing
   return [
+
     {
       name: "Client Name",
-      selector: (row: PractitionerDataProps) => row?.name,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row?.name),
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.name} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
+  
     {
-      name: "Contact Info",
-      selector: (row: PractitionerDataProps) => row.contactInformation,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row.contactInformation),
+      name: "Contact Information",
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.contactInformation} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
     {
       name: "Practice Name",
-      selector: (row: PractitionerDataProps) => row.practiceName,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row.practiceName),
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.practiceName} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
     {
       name: "Address",
-      selector: (row: PractitionerDataProps) => row.address,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row.address),
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.address} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
     {
-      name: "Client",
-      selector: (row: PractitionerDataProps) => row.clients,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row.clients),
+      name: "Clients",
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.clients} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
     {
       name: "Join Date",
-      selector: (row: PractitionerDataProps) => row.joinDate,
-      sortable: true,
-      cell: (row: PractitionerDataProps) => TextCell(row.joinDate),
+      selector: (row: PractitionerDataProps) => (
+        <div
+          onClick={() => handleRowClick(row)}
+          className="cursor-pointer flex items-center"
+        >
+          
+          <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
+            {`${row.joinDate} `}
+          </span>
+        </div>
+      ),
+      minWidth: "120px",
     },
     {
       name: "Active/In-active",
