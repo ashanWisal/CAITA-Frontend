@@ -20,7 +20,7 @@ import {
   NotificationSettingsIcon,
   PractitionerIcon,
   VacationModeIcon,
-  RequestsIcon
+  RequestsIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";

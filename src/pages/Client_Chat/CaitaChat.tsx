@@ -68,7 +68,17 @@ const ChatUI = () => {
   const userData = useSelector(
     (state: UserState) => state.user_store?.user_info
   );
+  const [showSidebar, setShowSidebar] = useState(false);
+  const isMobile = window.innerWidth < 768;
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth < 768);
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileView(window.innerWidth < 768);
+    };
 
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
   useEffect(() => {
     const typingMsg = messageHistory.find(
       (msg) => msg.isTyping && msg.fullText
@@ -484,15 +494,6 @@ const ChatUI = () => {
       setUpdatedChatName("");
     }
   };
-
-  // const editChatName = (): void => {
-  //   const chat = chatList.find((c) => c._id === currentChat);
-  //   if (chat) {
-  //     setUpdatedChatName(chat.name);
-  //     setShowNameEditor(true);
-  //   }
-  // };
-
   useEffect(() => {
     if (currentChat?.startsWith("temp-") && messageHistory.length >= 3) {
       const content = messageHistory
@@ -562,19 +563,41 @@ const ChatUI = () => {
 
   return (
     <>
-      <div className="flex flex-col lg:flex-row h-[calc(100vh-72px)] ">
-        <div className="w-full lg:w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto sm:pb-0 pb-14">
+      <div className="flex flex-col lg:flex-row h-[calc(100vh-72px)] relative">
+        {/* Mobile close button - only shown when sidebar is open */}
+        {isMobile && showSidebar && (
+          <button
+            onClick={() => setShowSidebar(false)}
+            className="fixed left-4 top-20 z-50 p-2 bg-white text-[#3C2998] rounded-full shadow-lg lg:hidden border border-gray-200"
+            style={{ transform: 'translateY(-50%)' }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        )}
+  
+        {/* Sidebar */}
+        <div
+          className={`w-full lg:w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto sm:pb-0 pb-14
+            ${isMobile ? 
+              `fixed inset-0 z-40 mt-[72px] h-[calc(100vh-72px)] transform ${showSidebar ? 'translate-x-0' : '-translate-x-full'} 
+              transition-transform duration-300 ease-in-out` : ''}`}
+        >
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">Chats</h2>
             <button
-              onClick={() => handleNewChat()}
+              onClick={() => {
+                handleNewChat();
+                if (isMobile) setShowSidebar(false);
+              }}
               className="p-2 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full transition-colors cursor-pointer"
               title="New Chat"
             >
               <PlusIcon />
             </button>
           </div>
-
+  
           {isLoading ? (
             <LoadingSpinner />
           ) : organizedChats.length === 0 ? (
@@ -595,7 +618,10 @@ const ChatUI = () => {
                         ? "bg-[linear-gradient(124deg,rgba(106,13,173,0.1)_0%,rgba(178,34,34,0.1)_100%)] text-[#B22222]"
                         : "hover:bg-gray-100"
                     }`}
-                    onClick={() => selectChat(chat.id)}
+                    onClick={() => {
+                      selectChat(chat.id);
+                      if (isMobile) setShowSidebar(false);
+                    }}
                   >
                     {chat?.title}
                   </div>
@@ -604,151 +630,118 @@ const ChatUI = () => {
             ))
           )}
         </div>
-
-        <div className="flex flex-col flex-1 bg-gray-50 w-full lg:w-[80%]">
-          <div className="flex gap-3 bg-[#F7F6FB] rounded-lg p-4 m-4">
-            <p>
-              <LockIcon />
-            </p>
-            <p className="text-[#3C2998] font-normal text-[14px]">
-              All messages are end-to-end encrypted for your privacy. Only
-              crisis summaries may be shared with your clinician for safety.
-            </p>
-          </div>
-
-          {currentChat && (
-            <div className="px-6 my-2">
-              {showNameEditor ? (
-                <div className="flex items-center">
-                  <input
-                    type="text"
-                    value={updatedChatName}
-                    onChange={(e) => setUpdatedChatName(e.target.value)}
-                    onKeyDown={handleNameEditKey}
-                    className="flex-1 p-2 border border-[#3C2998] rounded-lg focus:outline-none"
-                    autoFocus
-                  />
-                  <button
-                    onClick={saveChatName}
-                    className="ml-2 px-3 py-2 bg-[#3C2998] text-white rounded-lg"
-                  >
-                    Save
-                  </button>
-                  <button
-                    onClick={() => setShowNameEditor(false)}
-                    className="ml-2 px-3 py-2 bg-gray-200 text-gray-700 rounded-lg"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              ) : (
-                <div className="flex items-center">
-                  <h2 className="text-xl font-medium text-[#3C2998]">
-                    {/* {chatList.find((c) => c._id === currentChat)?.name ||
-                      "Chat"} */}
-                  </h2>
-                  {/* <button
-                    onClick={editChatName}
-                    className="ml-2 p-1 text-[#3C2998] hover:bg-[rgba(60,41,152,0.1)] rounded-full"
-                    title="Edit chat name"
-                  >
-                    <EditIcon />
-                  </button> */}
-                </div>
-              )}
+  
+        {/* Main chat area */}
+        <div className={`flex flex-col flex-1 bg-gray-50 w-full lg:w-[80%] ${isMobile && showSidebar ? 'hidden' : ''}`}>
+          {/* Privacy notice */}
+          {(!isMobile || currentChat) && (
+            <div className="flex gap-3 bg-[#F7F6FB] rounded-lg p-4 m-4">
+              <p><LockIcon /></p>
+              <p className="text-[#3C2998] font-normal text-[14px]">
+                All messages are end-to-end encrypted for your privacy. Only
+                crisis summaries may be shared with your clinician for safety.
+              </p>
             </div>
           )}
-
-          <div className="px-4 flex-1 overflow-y-auto">
-            <div className="bg-white mt-2 px-4 sm:px-8 lg:px-16 rounded-xl h-[calc(100vh-248px)] flex flex-col">
+  
+          {currentChat && (
+            <div className="px-4 sm:px-6 my-2 flex items-center justify-between">
+              {isMobile && (
+                <button
+                  onClick={() => setShowSidebar(true)}
+                  className="mr-2 p-1 text-[#3C2998]"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+              )}
+              <div className="flex-1">
+                {showNameEditor ? (
+                  <div className="flex items-center">
+                    <input
+                      type="text"
+                      value={updatedChatName}
+                      onChange={(e) => setUpdatedChatName(e.target.value)}
+                      onKeyDown={handleNameEditKey}
+                      className="flex-1 p-2 border border-[#3C2998] rounded-lg focus:outline-none"
+                      autoFocus
+                    />
+                    <button
+                      onClick={saveChatName}
+                      className="ml-2 px-3 py-2 bg-[#3C2998] text-white rounded-lg"
+                    >
+                      Save
+                    </button>
+                    <button
+                      onClick={() => setShowNameEditor(false)}
+                      className="ml-2 px-3 py-2 bg-gray-200 text-gray-700 rounded-lg"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <h2 className="text-xl font-medium text-[#3C2998] truncate">
+                    {chatList.find((c) => c._id === currentChat)?.name || "Chat"}
+                  </h2>
+                )}
+              </div>
+            </div>
+          )}
+  
+          {/* Chat messages area with proper scrolling */}
+          <div className="flex-1 overflow-hidden">
+            <div className={`h-full flex flex-col ${currentChat ? '' : 'justify-center'}`}>
               {currentChat ? (
-                <div className="flex-1 overflow-y-auto py-4">
-                  {isMessagesLoading && currentPage === 1 ? (
-                    <LoadingSpinner />
-                  ) : (
-                    <>
-                      {hasMoreMessages && (
-                        <div className="text-center my-2">
-                          <button
-                            onClick={loadPreviousMessages}
-                            className="text-[#3C2998] text-sm hover:underline"
-                            disabled={isMessagesLoading}
-                          >
-                            {isMessagesLoading
-                              ? "Loading..."
-                              : "Load earlier messages"}
-                          </button>
+                <div className="flex-1 overflow-y-auto px-2 sm:px-4 py-2 sm:py-4">
+                  {/* Messages container */}
+                  <div className="h-full overflow-y-auto">
+                    {hasMoreMessages && (
+                      <div className="flex justify-center my-2">
+                        <button
+                          onClick={loadPreviousMessages}
+                          className="text-[#3C2998] text-sm hover:underline"
+                          disabled={isMessagesLoading}
+                        >
+                          {isMessagesLoading ? 'Loading...' : 'Load previous messages'}
+                        </button>
+                      </div>
+                    )}
+                    
+                    {messageHistory.map((message, index) => (
+                      <div
+                        key={index}
+                        className={`flex mb-4 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                      >
+                        <div
+                          className={`max-w-[80%] p-3 rounded-lg ${message.sender === 'user' 
+                            ? 'bg-[#3C2998] text-white' 
+                            : 'bg-[#F3F4F6] text-gray-800'}`}
+                        >
+                          {message.isTyping ? (
+                            <LoadingDots />
+                          ) : (
+                            <p>{message.text}</p>
+                          )}
+                          <p className={`text-xs mt-1 ${message.sender === 'user' ? 'text-[#D1D5DB]' : 'text-gray-500'}`}>
+                            {formatTime(message.timestamp)}
+                          </p>
                         </div>
-                      )}
-
-                      {messageHistory.length === 0 ? (
-                        <div className="text-center text-gray-500 my-8">
-                          No messages yet. Start the conversation!
-                        </div>
-                      ) : (
-                        messageHistory.map((msg, idx) => (
-                          <div
-                            key={idx}
-                            className={`flex ${
-                              msg?.sender === "user"
-                                ? "justify-end"
-                                : "justify-start"
-                            } mb-4`}
-                          >
-                            <div className="flex flex-col max-w-[80%]">
-                              <div
-                                className={`text-[#141B34] font-normal text-[12px] md:text-[16px] rounded-xl p-4 ${
-                                  msg?.sender === "user"
-                                    ? "bg-[#3C29980A]"
-                                    : "bg-[#FFFCFC]"
-                                } whitespace-normal break-words`}
-                                style={{
-                                  wordSpacing: "0.1em",
-                                  lineHeight: "1.5",
-                                }}
-                              >
-                                {msg.isWaiting ? (
-                                  <div className="flex items-center">
-                                    <LoadingDots />
-                                  </div>
-                                ) : (
-                                  <>
-                                    {msg.text}
-                                    {msg.isTyping && (
-                                      <span className="ml-1 inline-block w-1 h-4 bg-[#3C2998] animate-pulse"></span>
-                                    )}
-                                  </>
-                                )}
-                              </div>
-
-                              <div
-                                className={`text-gray-400 text-xs mt-1 ${
-                                  msg?.sender === "user"
-                                    ? "text-right"
-                                    : "text-left"
-                                }`}
-                              >
-                                {msg.timestamp && formatTime(msg.timestamp)}
-                              </div>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                      <div ref={messagesEndRef} />
-                    </>
-                  )}
+                      </div>
+                    ))}
+                    <div ref={messagesEndRef} />
+                  </div>
                 </div>
               ) : (
-                <div className="flex-1 flex items-center justify-center">
-                  <div className="text-center text-gray-500 p-8">
+                <div className="flex-1 flex items-center justify-center p-4">
+                  <div className="text-center text-gray-500 p-4 sm:p-8">
                     <p className="mb-4 text-lg">Welcome to CAITA Chat</p>
-                    <p className="mb-6">
-                      Start a new conversation or select an existing chat from
-                      the sidebar
+                    <p className="mb-6"> 
+                      Start a new conversation or select an existing chat
                     </p>
                     <button
                       onClick={() => handleNewChat()}
-                      className="px-6 py-3 bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] text cursor-pointer text-black font-medium rounded-lg hover:bg-opacity-90 transition-all"
+                      className="px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] text cursor-pointer text-black font-medium rounded-lg hover:bg-opacity-90 transition-all"
                     >
                       <span className="flex items-center justify-center">
                         <PlusIcon />
@@ -758,26 +751,29 @@ const ChatUI = () => {
                   </div>
                 </div>
               )}
-
+  
+              {/* Input area */}
               {currentChat && (
-                <>
-                  <div className="p-3 flex items-center mt-4 mb-2">
+                <div className="p-2 sm:p-4 bg-white border-t border-gray-200">
+                  <div className="p-2 sm:p-3 flex items-center">
                     <div className="relative flex-1">
                       <input
                         type="text"
                         placeholder="Message..."
-                        className="w-full p-2 pl-12 pr-12 rounded-full h-[64px] shadow-lg focus:outline-none"
+                        className="w-full p-2 pl-10 sm:pl-12 pr-10 sm:pr-12 rounded-full h-[50px] sm:h-[64px] shadow-lg focus:outline-none"
                         value={messageInput}
                         onChange={(e) => setMessageInput(e.target.value)}
                         onKeyPress={handleEnterKey}
                         disabled={isMessagesLoading && currentPage === 1}
                       />
-                      <label className="absolute left-4 top-1/2 transform -translate-y-1/2 cursor-pointer">
-                        <FileupLoadIcon />
+                      <label className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 cursor-pointer">
+                        <div className="w-4 h-4 sm:w-6 sm:h-6">
+                          <FileupLoadIcon />
+                        </div>
                         <input type="file" className="hidden" />
                       </label>
                       <span
-                        className={`absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer ${
+                        className={`absolute right-2 sm:right-3 top-1/2 transform -translate-y-1/2 cursor-pointer ${
                           !messageInput.trim() ? "opacity-50" : ""
                         }`}
                         onClick={postMessage}
@@ -786,15 +782,14 @@ const ChatUI = () => {
                       </span>
                     </div>
                   </div>
-
-                  <p className="text-center text-[14px] text-[#475569] my-2 pb-4">
+                  <p className="text-center text-[12px] sm:text-[14px] text-[#475569] my-2 pb-2 sm:pb-4">
                     Bot can make mistakes{" "}
                     <Link to="/about" className="text-[#3C2998]">
                       Terms & Conditions
                     </Link>
                     .
                   </p>
-                </>
+                </div>
               )}
             </div>
           </div>
@@ -802,6 +797,6 @@ const ChatUI = () => {
       </div>
     </>
   );
-};
+}
 
 export default ChatUI;
