@@ -24,6 +24,7 @@ export const ROUTE_VIEW_DETAILS="/view-details";
 
 export const ROUTE_REQUESTS ="/requests"
 export const ROUTE_CLINICIANS="/clinicians";
+export const ROUTE_VIEW_DETAILS_REQUEST="/view-details-request";
 
 
 

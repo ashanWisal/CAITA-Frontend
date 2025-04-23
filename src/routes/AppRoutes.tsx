@@ -34,22 +34,22 @@ import {
   ROUTE_PRACTITIONERS_DETAILS,
   ROUTE_PRICING,
   ROUTE_PROFILE,
-
   ROUTE_REQUESTS,
-
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
   ROUTE_VIEW_DETAILS,
+  ROUTE_VIEW_DETAILS_REQUEST,
   ROUTE_WHY_CAITA,
 } from "./Constants";
 import { VactionMode } from "@pages/vactionMode";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
-import ViewDtetails from "@pages/ViewDetails/ViewDtetails";
+import ViewDtetails from "@pages/ViewDetailsClinicians/ViewDtetailsClinicians";
 import RequestsPage from "@pages/requestsPage/RequestsPage";
 // import RequestsComp from "@components/requestsComp/requestsComp";
 import Clinicians from "@pages/clinicians/Clinicians";
+import ViewDetailsRequests from "@pages/ViewDetailsRequests/ViewDtetailsRequests";
 
 export const AppRoutes = () => {
   const userInfo = useSelector(
@@ -215,28 +215,37 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
-         <Route
+        <Route
           path={ROUTE_CLINICIANS}
           element={
             <DashboardLayout>
               <Clinicians />
             </DashboardLayout>
           }
-        /> 
+        />
         <Route
-        path={ROUTE_VIEW_DETAILS}
-        element={
-          <DashboardLayout>
-            <ViewDtetails />
-          </DashboardLayout>
-        }
-      />
+          path={ROUTE_VIEW_DETAILS}
+          element={
+            <DashboardLayout>
+              <ViewDtetails />
+            </DashboardLayout>
+          }
+        />
 
         <Route
           path={ROUTE_REQUESTS}
           element={
             <DashboardLayout>
               <RequestsPage />
+            </DashboardLayout>
+          }
+        />
+
+        <Route
+          path={ROUTE_VIEW_DETAILS_REQUEST}
+          element={
+            <DashboardLayout>
+              <ViewDetailsRequests />
             </DashboardLayout>
           }
         />
