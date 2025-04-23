@@ -562,10 +562,6 @@ const ChatUI = () => {
 
   return (
     <>
-      <div className="bg-white p-4 px-5 border-b border-[#F1F1F4]">
-        <Header isSearchBar={false} title={"CAITA Chat"} />
-      </div>
-
       <div className="flex flex-col lg:flex-row h-[calc(100vh-72px)] ">
         <div className="w-full lg:w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto sm:pb-0 pb-14">
           <div className="flex justify-between items-center mb-4">

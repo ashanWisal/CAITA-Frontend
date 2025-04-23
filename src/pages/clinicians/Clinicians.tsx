@@ -15,10 +15,8 @@ const Clinicians = () => {
 
   return (
     <>
-      {/* <div className='p-2 border-b-[0.5px] border-[#111827]/10 bg-white'>
-          <Header title={'Clinicians'} /> 
-      </div> */}
-      <div className="bg-white shadow-md p-4 md:p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-0">
+   
+      <div className="bg-white shadow-md p-4 md:p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
         <div className="flex flex-wrap gap-4 md:gap-8">
           <div className="relative" onClick={() => setActiveTab("all")}>
             <span

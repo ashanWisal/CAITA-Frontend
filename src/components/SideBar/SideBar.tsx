@@ -10,14 +10,12 @@ import {
   ROUTE_CLINICIANS,
   ROUTE_VIEW_DETAILS,
   ROUTE_REQUESTS,
-  // ROUTE_REQUESTS,
 } from "../../routes/Constants";
 import {
   CaitaChat,
   ClientsIcon,
   ClinicainIcon,
   DashBoardIcon,
-  Logo,
   MenuIcon,
   NotificationSettingsIcon,
   PractitionerIcon,
@@ -50,65 +48,88 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     (state: RootState) => state.user_store?.user_info.role
   );
 
-  const baseMenuItems: MenuItem[] = [
+  const getMenuItems = (): MenuItem[] => {
+    if (userRole === "SUPER_ADMIN") {
+      return [
+        {
+          id: "dashboard",
+          label: "Dashboard",
+          link: ROUTE_DASHBOARD,
+          icon: DashBoardIcon,
+        },
+        {
+          id: "clinical",
+          label: "Clinicians",
+          link: ROUTE_CLINICIANS,
+          icon: ClinicainIcon,
+        },
+        {
+          id: "Requests",
+          label: "Requests",
+          link: ROUTE_REQUESTS,
+          icon: RequestsIcon,
+        },
+      
+      ];
+    }
 
-    {
-      id: "dashboard",
-      label: "Dashboard",
-      link: ROUTE_DASHBOARD,
-      icon: DashBoardIcon,
-    },
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "clients",
-            label: "Clients",
-            link: ROUTE_CLIENTS,
-            icon: ClientsIcon,
-          },
-        ]
-      : []),
-
-    ...(userRole !== "CLINICAL"
-      ? [
-          {
-            id: "caita-chat",
-            label: "CAITA Chat",
-            link: ROUTE_CAITA_CHAT,
-            icon: CaitaChat,
-          },
-        ]
-      : []),
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "practitioner",
-            label: "Practitioner",
-            link: ROUTE_PRACTITIONER,
-            icon: PractitionerIcon,
-          },
-        ]
-      : []),
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "vacation-mode",
-            label: "Vacation Mode",
-            link: ROUTE_VACATION_MODE,
-            icon: VacationModeIcon,
-          },
-        ]
-      : []),
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "notification-setting",
-            label: "Notification Setting",
-            link: ROUTE_NOTIFICATION_SETTING,
-            icon: NotificationSettingsIcon,
-          },
-        ]
-      : []),
+    return [
+      {
+        id: "dashboard",
+        label: "Dashboard",
+        link: ROUTE_DASHBOARD,
+        icon: DashBoardIcon,
+      },
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "clients",
+              label: "Clients",
+              link: ROUTE_CLIENTS,
+              icon: ClientsIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLINICAL"
+        ? [
+            {
+              id: "caita-chat",
+              label: "CAITA Chat",
+              link: ROUTE_CAITA_CHAT,
+              icon: CaitaChat,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "practitioner",
+              label: "Practitioner",
+              link: ROUTE_PRACTITIONER,
+              icon: PractitionerIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "vacation-mode",
+              label: "Vacation Mode",
+              link: ROUTE_VACATION_MODE,
+              icon: VacationModeIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "notification-setting",
+              label: "Notification Setting",
+              link: ROUTE_NOTIFICATION_SETTING,
+              icon: NotificationSettingsIcon,
+            },
+          ]
+        : []),
       ...(userRole !== "CLIENT"
         ? [
             {
@@ -119,37 +140,10 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
+    ];
+  };
 
-
-
-      ...(userRole !== "CLIENT"
-        ? [
-            {
-              id: "Requests",
-              label: "Requests",
-              link: ROUTE_REQUESTS,
-              icon: RequestsIcon,
-            },
-          ]
-        : []),
-
-
-
-   
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "clinical",
-            label: "Clinicians",
-            link: ROUTE_CLINICIANS,
-            icon: ClinicainIcon,
-          },
-        ]
-      : []),
-
-
-    
-  ];
+  const baseMenuItems = getMenuItems();
 
   return (
     <div className="min-h-screen bg-white w-[200px] overflow-x-hidden lg:w-full md:w-full ">
@@ -162,7 +156,6 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           <MenuIcon />
         </button>
         <div className="ml-2 ">
-          {/* <Logo /> */}
           <div>
             <img
               src={CAITA_logo}

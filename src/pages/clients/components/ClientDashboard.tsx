@@ -75,9 +75,6 @@ const ClientDashboard = () => {
 
   return (
     <>
-    <div className="bg-white p-4 px-5 border-b border-[#F1F1F4]">
-        <Header isSearchBar={false} title={"Client Dashboard"} />
-      </div>
             <div className=" p-4 py-6">
 
       {/* Vacation Mode Alert - shown only if enabled */}
