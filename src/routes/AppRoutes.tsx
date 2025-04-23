@@ -1,5 +1,4 @@
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
-import { Clinicians } from "@components/Clinicians";
 import { CaitaChat } from "@pages/Client_Chat";
 import NotificationsSettings from "@pages/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
@@ -50,6 +49,7 @@ import ClientDashboard from "@pages/clients/components/ClientDashboard";
 import ViewDtetails from "@pages/ViewDetails/ViewDtetails";
 import RequestsPage from "@pages/requestsPage/RequestsPage";
 // import RequestsComp from "@components/requestsComp/requestsComp";
+import Clinicians from "@pages/clinicians/Clinicians";
 
 export const AppRoutes = () => {
   const userInfo = useSelector(

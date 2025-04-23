@@ -135,7 +135,8 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
 
 
 
-    ...(userRole === "ADMIN"
+   
+    ...(userRole !== "CLIENT"
       ? [
           {
             id: "clinical",

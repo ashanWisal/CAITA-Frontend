@@ -32,7 +32,7 @@ const BaseSearchBar: React.FC<BaseSearchBarProps> = ({
     };
   }, [debouncedSearch]);
   return (
-<InputGroup className="search-bar w-full !max-w-[550px] bg-[#1118270A] rounded-[8px] !border-[#ADADAD] flex items-center">
+<InputGroup className="search-bar w-full !max-w-[870px] bg-[#1118270A] rounded-[8px] !border-[#ADADAD] flex items-center">
   <InputGroup.Text className="!border-none flex items-center justify-center w-10 h-10">
     <SearchIcon />
   </InputGroup.Text>

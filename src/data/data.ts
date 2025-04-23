@@ -100,7 +100,9 @@ export type PractitionerDataProps = {
   clients: string; 
   action: string;
   contactNo?: string;
-  requestDate?: string; 
+  practiceName: string;
+  joinDate: string; 
+  requestDate?: string;
   status?: string; 
 };
 export const PractitionerDummyData: PractitionerDataProps[] = [
@@ -109,91 +111,58 @@ export const PractitionerDummyData: PractitionerDataProps[] = [
     name: "John Doe",
     contactNo:"(312) 555-7842",
     contactInformation: "john.doe@example.com",
-    address: "Ethan Roberts",
+    address: "Street 5 Block D Newyork,NY, 12345",
+    practiceName: "ABC Clinic",
     action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
+    joinDate: "March 7, 2025",
+    clients: "3",
   },
   {
     id: "2",
     name: "Jane Smith",
     contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
-    address: "Ethan Roberts",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
+    joinDate: "March 7, 2025",
+    clients: "2",
   },
   {
     id: "3",
-    name: "Michael Johnson",
+    name: "Jane Smith",
     contactNo:"(312) 555-7842",
-    contactInformation: "michael.johnson@example.com",
-    address: "Ethan Roberts",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
+    joinDate: "March 7, 2025",
+    clients: "5",
   },
   {
     id: "4",
-    name: "Emily Davis",
+    name: "Jane Smith",
     contactNo:"(312) 555-7842",
-    contactInformation: "emily.davis@example.com",
-    address: "Ethan Roberts",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
+    joinDate: "March 7, 2025",
+    clients: "5",
   },
   {
     id: "5",
-    name: "Robert Wilson",
+    name: "Jane Smith",
     contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
+    joinDate: "March 7, 2025",
+    clients: "5",//Ethan Roberts
   },
-  {
-    id: "6",
-    name: "Robert Wilson",
-    contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
-    action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
-  },
-  {
-    id: "7",
-    name: "Robert Wilson",
-    contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
-    action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
-  },
-  {
-    id: "8",
-    name: "Robert Wilson",
-    contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
-    action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
-  },
-  {
-    id: "9",
-    name: "Robert Wilson",
-    contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
-    action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
-  },
-  {
-    id: "10",
-    name: "Robert Wilson",
-    contactNo:"(312) 555-7842",
-    contactInformation: "robert.wilson@example.com",
-    address: "Ethan Roberts",
-    action: "View Details",
-    clients: "Street 5 Block D Newyork,NY, 12345",
-  },
+  
+  
 ];
 
 // US States and Cities data for dropdown selection
