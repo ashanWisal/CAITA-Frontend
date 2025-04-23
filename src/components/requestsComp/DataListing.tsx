@@ -1,98 +1,143 @@
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Toggle } from "@components/toggle";
 import { PractitionerDataProps } from "@data/data";
 import {
-  ActionDeleteIcon,
-  ActionEditIcon,
   ApproveIcon,
+  GrayCircleIcon,
   PendingIcon,
   RejectIcon,
+  SimpleEyeIcon,
   ThreeDotIcon,
 } from "@svg";
+import { useNavigate } from "react-router";
 
 interface ClientTableProps {
   navigate: (path: string) => void;
 }
 
-interface ActionPopupProps {
+interface DropdownMenuProps {
   isOpen: boolean;
-  onClose: () => void;
-  onAction: (action: string, rowId: string) => void;
-  rowId: string;
+  position: { top: number; left: number };
+  onViewDetails: () => void;
+  onReject: () => void;
 }
 
-const ActionPopup = ({
+const DropdownMenu = ({
   isOpen,
-  onClose,
-  onAction,
-  rowId,
-}: ActionPopupProps) => {
-  const popupRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        popupRef.current &&
-        !popupRef.current.contains(event.target as Node)
-      ) {
-        onClose();
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen, onClose]);
-
+  position,
+  onViewDetails,
+  onReject,
+}: DropdownMenuProps) => {
   if (!isOpen) return null;
 
-  return (
+  const navigate = useNavigate();
+
+  return createPortal(
     <div
-      ref={popupRef}
-      className="absolute right-8 z-10 bg-white shadow-lg rounded-md py-2 w-40 border border-gray-200"
+      className="fixed bg-white rounded-md shadow-lg z-50 border border-gray-200 dropdown-menu"
+      style={{
+        top: `${position.top}px`,
+        left: `${position.left}px`,
+        width: "214px",
+      }}
     >
-      <div
-        className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2"
-        onClick={() => onAction("view", rowId)}
-      >
-        <ActionEditIcon />
-        <span>View Details</span>
+     <div className="w-[70%]">
+     <div className="py-1">
+        <div
+          className="flex items-center hover:bg-gray-100 cursor-pointer"
+          onClick={onViewDetails}
+        >
+          <div className="px-2">
+            <SimpleEyeIcon />
+          </div>
+          <div className="flex">
+            <div className="block w-full text-left px-2 py-2 text-sm text-[#475569F1]">
+              View Details
+            </div>
+          </div>
+        </div>
+        <div
+          className="flex items-center hover:bg-gray-100 cursor-pointer"
+          onClick={onViewDetails}
+        >
+          <div className="px-2">
+            <GrayCircleIcon />
+          </div>
+          <div className="flex">
+            <div className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]">
+            Approve
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center hover:bg-gray-100 cursor-pointer">
+          <div className="px-2">
+            <RejectIcon />
+          </div>
+          <div className="flex-1">
+            <div
+              onClick={onReject}
+              className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]"
+            >
+              Reject
+            </div>
+          </div>
+        </div>
       </div>
-      <div
-        className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2"
-        onClick={() => onAction("approve", rowId)}
-      >
-        <ApproveIcon />
-        <span>Approve</span>
-      </div>
-      <div
-        className="px-4 py-2 hover:bg-gray-100 cursor-pointer flex items-center gap-2"
-        onClick={() => onAction("reject", rowId)}
-      >
-        <RejectIcon />
-        <span>Reject</span>
-      </div>
-    </div>
+
+     </div>
+    </div>,
+    document.body
   );
 };
 
 export const DataListing = ({ navigate }: ClientTableProps) => {
-  const [activePopup, setActivePopup] = useState<string | null>(null);
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 });
+  const iconRefs = useRef<{ [key: string]: HTMLSpanElement | null }>({});
 
-  const handleAction = (action: string, rowId: string) => {
-    console.log(`Action: ${action} on row ${rowId}`);
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (openDropdownId && !event.target) {
+        setOpenDropdownId(null);
+      }
+    };
 
-    if (action === "view") {
-      navigate(`/practitioner/details/${rowId}`);
-    } else if (action === "approve") {
-    } else if (action === "reject") {
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [openDropdownId]);
+
+  const toggleDropdown = (rowId: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+
+    if (openDropdownId === rowId) {
+      setOpenDropdownId(null);
+      return;
     }
 
-    setActivePopup(null);
+    const icon = iconRefs.current[rowId];
+    if (icon) {
+      const rect = icon.getBoundingClientRect();
+      setDropdownPosition({
+        top: rect.bottom + 5,
+        left: rect.left - 220 + rect.width / 2, 
+      });
+    }
+
+    setOpenDropdownId(rowId);
+  };
+
+  const handleViewDetails = (row: PractitionerDataProps) => {
+    navigate(`/practitioner/details/${row.id}`);
+    setOpenDropdownId(null);
+  };
+
+  const handleReject = (row: PractitionerDataProps) => {
+    console.log(`Rejected practitioner: ${row.id}`);
+    setOpenDropdownId(null);
   };
 
   return [
@@ -183,25 +228,23 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       sortable: true,
     },
     {
-      name: "Action",
+      name: "Actions",
       selector: (row: PractitionerDataProps) => (
-        <div className="flex gap-2 relative">
-          <div
-            className="flex gap-2 cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              setActivePopup(activePopup === row.id ? null : row.id);
+        <div className="flex justify-center items-center relative">
+          <span
+            ref={(el) => {
+              iconRefs.current[row.id] = el;
             }}
+            onClick={(e) => toggleDropdown(row.id, e)}
+            className="p-1 cursor-pointer"
           >
-            <span>
-              <ThreeDotIcon />
-            </span>
-          </div>
-          <ActionPopup
-            isOpen={activePopup === row.id}
-            onClose={() => setActivePopup(null)}
-            onAction={handleAction}
-            rowId={row.id}
+            <ThreeDotIcon />
+          </span>
+          <DropdownMenu
+            isOpen={openDropdownId === row.id}
+            position={dropdownPosition}
+            onViewDetails={() => handleViewDetails(row)}
+            onReject={() => handleReject(row)}
           />
         </div>
       ),

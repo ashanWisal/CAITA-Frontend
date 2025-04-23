@@ -24,13 +24,21 @@ import { useNavigate } from 'react-router';
         </div>
         
     </div>
-    <div className="bg-white shadow-md p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between m-6">
-        <div className="mb-3 flex justify-between">
-          <BaseSearchBar placeholder="Search...." />
-          <div className="flex gap-2">
-         
-          </div>
-        </div>
+    <div className="bg-white shadow-sn p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between m-6">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 w-full">
+  <BaseSearchBar placeholder="Search...." />
+  <div className="flex gap-2 border border-[#E4E8EE] rounded-[8px] p-3 w-full sm:w-auto">
+    <select
+      name="option"
+      className="font-weight-400 text-[14px] text-[#78829D] w-full"
+    >
+      <option value="all">Select Plan</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+</div>
+
         <BaseDataTable
           customStyles={{
             headRow: {
