@@ -7,12 +7,30 @@ import { BaseDataTable } from "@components/BaseDataTable";
 import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/themes/airbnb.css";
 import { CalenderRangeIcon } from "@svg";
+import contactUsApi from "@api/contactUsApi";
+import { updateLoader } from "@redux/slices/loaderSlice";
+import { useDispatch } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
 
 const Clinicians = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
   const [activeTab, setActiveTab] = useState<"all" | "active" | "inactive">(
     "all"
   );
+  const api = new contactUsApi
+  const getData = async () => {
+    dispatch(updateLoader(true));
+    const res = await api.getAllRequest();
+    dispatch(updateLoader(false));
+
+    return res;
+  };
+
+  const { data: requestData } = useQuery({ queryKey: ['requestData'], queryFn: getData });
+  
+
 
   return (
     <>
@@ -128,7 +146,7 @@ const Clinicians = () => {
               },
             }}
             columns={DataListing({ navigate })}
-            data={PractitionerDummyData}
+            data={requestData?.data?.items && Array.isArray(requestData?.data?.items) ? requestData?.data?.items : []}
             pagination
           />
         </div>
