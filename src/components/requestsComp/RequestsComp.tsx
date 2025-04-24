@@ -29,7 +29,6 @@ const Clinicians = () => {
   };
 
   const { data: requestData } = useQuery({ queryKey: ['requestData'], queryFn: getData });
-  console.log(requestData?.data?.items,"request all data");
   
 
 
