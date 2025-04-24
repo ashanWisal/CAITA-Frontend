@@ -12,10 +12,11 @@ import { CalenderRangeIcon } from "@svg";
 import { ClinicianApi } from "./api/cliniciansApi";
 import { ClinicalDto } from "./dtos/Clinical.dto";
 
-
-interface clinicianFilter{
+interface clinicianFilter {
   search?: string;
   is_active?: boolean;
+  start_date?: string;
+  end_date?: string;
 }
 const Clinicians = () => {
   const [activeTab, setActiveTab] = useState<"all" | "active" | "inactive">(
@@ -26,6 +27,7 @@ const Clinicians = () => {
   const [page, setPage] = useState(1);
   const [page_size, setPageSize] = useState(10);
   const [isLoading, setIsLoading] = useState(false);
+  const [dateRange, setDateRange] = useState<Date[]>([]);
 
   const clinicianApi = new ClinicianApi();
   const navigate = useNavigate();
@@ -39,13 +41,30 @@ const Clinicians = () => {
   const fetchClinical = async () => {
     try {
       setIsLoading(true);
-      let filter: clinicianFilter = searchTerm ? {search : searchTerm} : {}
-      if(activeTab ==='active'){
-        filter= {...filter, is_active: true}
-      } else if(activeTab==='inactive'){
-        filter= {...filter, is_active: false}
+      let filter: clinicianFilter = searchTerm ? { search: searchTerm } : {};
+      if (activeTab === "active") {
+        filter = { ...filter, is_active: true };
+      } else if (activeTab === "inactive") {
+        filter = { ...filter, is_active: false };
       }
-      const response = await clinicianApi.getAllClinicians(filter, page, page_size);
+      if (dateRange.length === 2) {
+        
+        const formatDate = (date: Date) => {
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          return `${year}-${month}-${day}`;
+        };
+        
+        filter.start_date = formatDate(dateRange[0]);
+        filter.end_date = formatDate(dateRange[1]);
+      }
+      
+      const response = await clinicianApi.getAllClinicians(
+        filter,
+        page,
+        page_size
+      );
       const clinicianDtos = response.data.items.map((item: any) =>
         ClinicalDto.fromApiResponse(item)
       );
@@ -57,21 +76,18 @@ const Clinicians = () => {
     }
   };
 
-  
-  const handleSearch = (term: string) =>{
+  const handleSearch = (term: string) => {
     setSearchTerm(term);
-    setPage(1); 
+    setPage(1);
+  };
 
-  }
-
-  const handleTabChange= (tab: 'all' | 'active'  | 'inactive')=>{
+  const handleTabChange = (tab: "all" | "active" | "inactive") => {
     setActiveTab(tab);
-    setPage(1)
-
-  }
+    setPage(1);
+  };
   useEffect(() => {
     fetchClinical();
-  }, [page, page_size, searchTerm, activeTab]);
+  }, [page, page_size, searchTerm, activeTab, dateRange]);
   return (
     <>
       <div className="bg-white shadow-md py-2 md:py-4 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
@@ -118,6 +134,11 @@ const Clinicians = () => {
             <div className="flex items-center gap-3 border border-[#E4E8EE] rounded-[8px] p-3 text-[#78829D] text-sm pr-8 w-full sm:w-auto">
               <Flatpickr
                 options={{ mode: "range", dateFormat: "m/d/Y" }}
+                value={dateRange}
+                onChange={(date)=>{
+                  setDateRange(date)
+                  setPage(1)
+                }}
                 render={({ defaultValue, value, ...props }, ref) => {
                   return (
                     <input
