@@ -1,9 +1,6 @@
 import { Toggle } from "@components/toggle";
-import { PractitionerDataProps, PractitionerDummyData } from "@data/data";
 import { ROUTE_VIEW_DETAILS } from "@routes/Constants";
 import {
-  ActionDeleteIcon,
-  ActionEditIcon,
   DeleteIcon,
   EyeIcon,
   ThreeDotIcon,
@@ -11,6 +8,7 @@ import {
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
+import { ClinicalDto } from "../dtos/Clinical.dto";
 
 interface DropdownMenuProps {
   isOpen: boolean;
@@ -49,7 +47,6 @@ const DropdownMenu = ({
           </div>
           <div className="flex-1">
             <button
-              
               className="block w-full text-left px-2 py-2 text-sm text-gray-700"
             >
               View Details
@@ -77,10 +74,10 @@ const DropdownMenu = ({
 
 interface ClientTableProps {
   navigate: (path: string) => void;
+  clinicians?: ClinicalDto[];
 }
 
-
-export const DataListing = ({ navigate }: ClientTableProps) => {
+export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [toggleStates, setToggleStates] = useState<Record<string, boolean>>({});
   const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition>({
@@ -88,9 +85,9 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     left: 0,
   });
 
-  const handleRowClick = (row: any) => {
-      navigate(`${ROUTE_VIEW_DETAILS}`);
-    };
+  const handleRowClick = (row: ClinicalDto) => {
+    navigate(`${ROUTE_VIEW_DETAILS}`);
+  };
 
   const iconRefs = useRef<Record<string, HTMLSpanElement | null>>({});
 
@@ -115,19 +112,21 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
   }, []);
 
   useEffect(() => {
-    const initialStates: Record<string, boolean> = {};
-    PractitionerDummyData.forEach((practitioner) => {
-      initialStates[practitioner.id] = false;
-    });
-    setToggleStates(initialStates);
-  }, []);
+    if (clinicians && clinicians.length > 0) {
+      const initialStates: Record<string, boolean> = {};
+      clinicians.forEach((clinician) => {
+        initialStates[clinician._id as string] = clinician.isActive;
+      });
+      setToggleStates(initialStates);
+    }
+  }, [clinicians]);
 
-  const handleViewDetails = (row: PractitionerDataProps) => {
-    navigate(`/details/${row.id}`);
+  const handleViewDetails = (row: ClinicalDto) => {
+    navigate(`/details/${row._id}`); // Changed from row.id to row._id
     setOpenDropdownId(null);
   };
 
-  const handleReject = (row: PractitionerDataProps) => {
+  const handleReject = (row: ClinicalDto) => {
     console.log("Rejecting:", row);
     setOpenDropdownId(null);
   };
@@ -166,17 +165,15 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
 
   // Column configurations with proper sizing
   return [
-
     {
-      name: "Client Name",
-      selector: (row: PractitionerDataProps) => (
+      name: "Clinical Name",
+      selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
           className="cursor-pointer flex items-center"
         >
-          
           <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
-            {`${row.name} `}
+            {`${row?.clinicianName} `}
           </span>
         </div>
       ),
@@ -185,12 +182,11 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
   
     {
       name: "Contact Information",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
           className="cursor-pointer flex items-center"
         >
-          
           <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
             {`${row.contactInformation} `}
           </span>
@@ -200,12 +196,11 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     },
     {
       name: "Practice Name",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
           className="cursor-pointer flex items-center"
         >
-          
           <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
             {`${row.practiceName} `}
           </span>
@@ -215,12 +210,11 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     },
     {
       name: "Address",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
           className="cursor-pointer flex items-center"
         >
-          
           <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
             {`${row.address} `}
           </span>
@@ -231,14 +225,13 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     
     {
       name: "Join Date",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
           className="cursor-pointer flex items-center"
         >
-          
           <span className="text-sm sm:text-base truncate max-w-[80px] sm:max-w-[120px] lg:max-w-full">
-            {`${row.joinDate} `}
+            {`${row.joinedDate} `}
           </span>
         </div>
       ),
@@ -246,11 +239,11 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     },
     {
       name: "Active/In-active",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div className="flex justify-center items-center">
           <Toggle
-            checked={toggleStates[row.id] || false}
-            onChange={(value) => handleToggleChange(row.id, value)}
+            checked={toggleStates[row._id as string ] || false} // Changed from row.id to row._id
+            onChange={(value) => handleToggleChange(row._id as string, value)}
           />
         </div>
       ),
@@ -258,19 +251,19 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     },
     {
       name: "Details",
-      selector: (row: PractitionerDataProps) => (
+      selector: (row: ClinicalDto) => (
         <div className="flex justify-center items-center">
           <span
             ref={(el) => {
-              iconRefs.current[row.id] = el;
+              iconRefs.current[row._id as string] = el;
             }}
-            onClick={(e) => toggleDropdown(row.id, e)}
+            onClick={(e) => toggleDropdown(row._id as string, e)}
             className="p-1 cursor-pointer"
           >
             <ThreeDotIcon />
           </span>
           <DropdownMenu
-            isOpen={openDropdownId === row.id}
+            isOpen={openDropdownId === row._id}
             position={dropdownPosition}
             onViewDetails={() => handleViewDetails(row)}
             onReject={() => handleReject(row)}
