@@ -1,7 +1,7 @@
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import { Header } from "@components/Header";
 import { PractitionerDummyData } from "@data/data";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DataListing } from "@pages/clinicians/components/DataListing";
 import { useNavigate } from "react-router";
 import { BaseDataTable } from "@components/BaseDataTable";
@@ -9,10 +9,25 @@ import Flatpickr from "react-flatpickr";
 import "flatpickr/dist/themes/airbnb.css";
 import { CalenderRangeIcon } from "@svg";
 
+import { ClinicianApi } from "./api/cliniciansApi";
+import { ClinicalDto } from "./dtos/Clinical.dto";
+
+
+interface clinicianFilter{
+  search?: string;
+  is_active?: boolean;
+}
 const Clinicians = () => {
   const [activeTab, setActiveTab] = useState<"all" | "active" | "inactive">(
     "all"
   );
+  const [clinicians, setClinicians] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [page, setPage] = useState(1);
+  const [page_size, setPageSize] = useState(10);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const clinicianApi = new ClinicianApi();
   const navigate = useNavigate();
 
   const tabs: { key: "all" | "active" | "inactive"; label: string }[] = [
@@ -21,15 +36,51 @@ const Clinicians = () => {
     { key: "inactive", label: "Inactive" },
   ];
 
+  const fetchClinical = async () => {
+    try {
+      setIsLoading(true);
+      let filter: clinicianFilter = searchTerm ? {search : searchTerm} : {}
+      if(activeTab ==='active'){
+        filter= {...filter, is_active: true}
+      } else if(activeTab==='inactive'){
+        filter= {...filter, is_active: false}
+      }
+      const response = await clinicianApi.getAllClinicians(filter, page, page_size);
+      const clinicianDtos = response.data.items.map((item: any) =>
+        ClinicalDto.fromApiResponse(item)
+      );
+      setClinicians(clinicianDtos);
+    } catch (error) {
+      console.error("Error fetching clinicians:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  
+  const handleSearch = (term: string) =>{
+    setSearchTerm(term);
+    setPage(1); 
+
+  }
+
+  const handleTabChange= (tab: 'all' | 'active'  | 'inactive')=>{
+    setActiveTab(tab);
+    setPage(1)
+
+  }
+  useEffect(() => {
+    fetchClinical();
+  }, [page, page_size, searchTerm, activeTab]);
   return (
     <>
-   <div className="bg-white shadow-md py-2 md:py-4 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
+      <div className="bg-white shadow-md py-2 md:py-4 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
         <div className="flex flex-wrap gap-3 md:gap-6">
           {tabs.map(({ key, label }) => (
             <div
               key={key}
               className="relative"
-              onClick={() => setActiveTab(key)}
+              onClick={() => handleTabChange(key)}
             >
               <span
                 className={`${
@@ -51,7 +102,7 @@ const Clinicians = () => {
       <div className="bg-white shadow-md p-4 md:p-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6 my-4 md:my-6">
         <div className="mb-3 flex flex-col md:flex-row gap-4 md:gap-8">
           <div className="w-full md:w-1/2 flex items-center">
-            <BaseSearchBar placeholder="Search...." />
+            <BaseSearchBar placeholder="Search...." onSearch={handleSearch} />
           </div>
           <div className="flex flex-wrap gap-4">
             <div className="flex gap-2 border border-[#E4E8EE] rounded-[8px] p-3 w-full sm:w-auto">
@@ -124,8 +175,8 @@ const Clinicians = () => {
                 },
               },
             }}
-            columns={DataListing({ navigate })}
-            data={PractitionerDummyData}
+            columns={DataListing({ navigate, clinicians })}
+            data={clinicians}
             pagination
           />
         </div>
