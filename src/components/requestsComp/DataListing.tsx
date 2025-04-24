@@ -1,8 +1,6 @@
-import { ApproveIcon, GrayCircleIcon, PendingIcon, RejectIcon, SimpleEyeIcon, ThreeDotIcon } from "@svg";
-import { PractitionerDataProps } from "@data/data";
-import { ActionsMenu } from "@components/ActionMenu";
-import { useNavigate } from "react-router";
+import ActionsMenu from "@components/ActionMenu/ActionMenu";
 import { ROUTE_VIEW_DETAILS } from "@routes/Constants";
+import { ApproveIcon, PendingIcon, RejectIcon, ThreeDotIcon } from "@svg";
 
 interface ClientTableProps {
   navigate: (path: string) => void;
