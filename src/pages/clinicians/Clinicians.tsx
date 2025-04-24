@@ -23,7 +23,7 @@ const Clinicians = () => {
 
   return (
     <>
-      <div className="bg-white shadow-md py-1.5 md:py-2 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
+   <div className="bg-white shadow-md py-2 md:py-4 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
         <div className="flex flex-wrap gap-3 md:gap-6">
           {tabs.map(({ key, label }) => (
             <div
@@ -88,18 +88,17 @@ const Clinicians = () => {
               headRow: {
                 style: {
                   background: "#FCFCFC",
-                  color: "#78829D",
-                  borderRadius: "4px",
-                  fontSize: "11px",
-                  fontWeight: "500",
-                  minHeight: "32px",
+                  color: "#4B5675",
+                  fontSize: "13px", // Increased from 11px
+                  fontWeight: "600", // Bolder
+                  minHeight: "36px", // Slightly taller
                 },
               },
               headCells: {
                 style: {
                   borderRight: "1px solid #d1d5db",
                   "&:last-child": { borderRight: "none" },
-                  padding: "4px 6px",
+                  padding: "6px 8px", // Slightly more padding for better spacing
                 },
               },
               cells: {

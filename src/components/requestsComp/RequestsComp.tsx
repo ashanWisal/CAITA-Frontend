@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
-import { Header } from "@components/Header";
 import { PractitionerDummyData } from "@data/data";
 import { DataListing } from "./DataListing";
 import { BaseDataTable } from "@components/BaseDataTable";
@@ -18,7 +17,7 @@ const Clinicians = () => {
   return (
     <>
       <div className="bg-white shadow-md py-1.5 md:py-2 px-4 md:px-6 border border-[#E5E5E5] rounded-[12px] flex flex-col justify-between mx-2 md:mx-6">
-        <div className="flex flex-wrap gap-3 md:gap-6">
+      <div className="flex flex-wrap gap-3 md:gap-6 py-3">
           {(["all", "active", "inactive"] as const).map(
             (tab: "all" | "active" | "inactive") => {
               const tabLabel = {
