@@ -224,7 +224,9 @@ export const AppRoutes = () => {
           }
         />
         <Route
-          path={ROUTE_VIEW_DETAILS}
+          path={
+            `${ROUTE_VIEW_DETAILS}/:id`
+          }
           element={
             <DashboardLayout>
               <ViewDtetails />
