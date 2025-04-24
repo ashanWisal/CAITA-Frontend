@@ -11,7 +11,10 @@ import {
   ThreeDotIcon,
 } from "@svg";
 import { useNavigate } from "react-router";
-import { ROUTE_VIEW_DETAILS, ROUTE_VIEW_DETAILS_REQUEST } from "@routes/Constants";
+import {
+  ROUTE_VIEW_DETAILS,
+  ROUTE_VIEW_DETAILS_REQUEST,
+} from "@routes/Constants";
 
 interface ClientTableProps {
   navigate: (path: string) => void;
@@ -43,50 +46,49 @@ const DropdownMenu = ({
         width: "214px",
       }}
     >
-     <div className="w-[70%]">
-     <div className="py-1">
-        <div
-          className="flex items-center hover:bg-gray-100 cursor-pointer"
-          onClick={()=> navigate( ROUTE_VIEW_DETAILS_REQUEST)}
-        >
-          <div className="px-2">
-            <SimpleEyeIcon />
-          </div>
-          <div className="flex">
-            <div className="block w-full text-left px-2 py-2 text-sm text-[#475569F1]">
-              View Details
+      <div className="w-[70%]">
+        <div className="py-1">
+          <div
+            className="flex items-center hover:bg-gray-100 cursor-pointer"
+            onClick={() => navigate(ROUTE_VIEW_DETAILS_REQUEST)}
+          >
+            <div className="px-2">
+              <SimpleEyeIcon />
+            </div>
+            <div className="flex">
+              <div className="block w-full text-left px-2 py-2 text-sm text-[#475569F1]">
+                View Details
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          className="flex items-center hover:bg-gray-100 cursor-pointer"
-          onClick={onViewDetails}
-        >
-          <div className="px-2">
-            <GrayCircleIcon />
-          </div>
-          <div className="flex">
-            <div className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]">
-            Approve
+          <div
+            className="flex items-center hover:bg-gray-100 cursor-pointer"
+            onClick={onViewDetails}
+          >
+            <div className="px-2">
+              <GrayCircleIcon />
+            </div>
+            <div className="flex">
+              <div className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]">
+                Approve
+              </div>
             </div>
           </div>
-        </div>
-        <div className="flex items-center hover:bg-gray-100 cursor-pointer">
-          <div className="px-2">
-            <RejectIcon />
-          </div>
-          <div className="flex-1">
-            <div
-              onClick={onReject}
-              className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]"
-            >
-              Reject
+          <div className="flex items-center hover:bg-gray-100 cursor-pointer">
+            <div className="px-2">
+              <RejectIcon />
+            </div>
+            <div className="flex-1">
+              <div
+                onClick={onReject}
+                className="block w-full text-left px-2 py-2 text-sm  text-[#475569F1]"
+              >
+                Reject
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-     </div>
     </div>,
     document.body
   );
@@ -124,7 +126,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       const rect = icon.getBoundingClientRect();
       setDropdownPosition({
         top: rect.bottom + 5,
-        left: rect.left - 220 + rect.width / 2, 
+        left: rect.left - 220 + rect.width / 2,
       });
     }
 
@@ -145,18 +147,23 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
     {
       name: "First Name",
       selector: (row: PractitionerDataProps) => (
-        <div className="flex gap-2 items-center">
-          <span className="text-[#4B5675]">{row?.name}</span>
+        <div
+          onClick={() => navigate("/view-details-request")}
+          className="flex gap-2 items-center text-[#4B5675] cursor-pointer  hover:!underline-none hover:!border-0"
+        >
+          <span>{row?.name}</span>
         </div>
       ),
-      sortable: true,
     },
     {
       name: "Last Name",
       minWidth: "300px",
       grow: 0,
       selector: (row: PractitionerDataProps) => (
-        <div className="flex flex-col text-[#4B5675] py-2">       
+        <div
+          onClick={() => navigate("/view-details-request")}
+          className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
+        >
           <span>{row.lastName}</span>
         </div>
       ),
@@ -167,7 +174,10 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       minWidth: "300px",
       grow: 0,
       selector: (row: PractitionerDataProps) => (
-        <div className="flex flex-col text-[#4B5675] py-2">       
+        <div
+          onClick={() => navigate("/view-details-request")}
+          className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
+        >
           <span>{row.contactInformation}</span>
         </div>
       ),
@@ -178,7 +188,10 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       minWidth: "300px",
       grow: 0,
       selector: (row: PractitionerDataProps) => (
-        <div className="flex flex-col text-[#4B5675] py-2">
+        <div
+          onClick={() => navigate("/view-details-request")}
+          className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
+        >
           <span>{row.contactNo}</span>
         </div>
       ),
