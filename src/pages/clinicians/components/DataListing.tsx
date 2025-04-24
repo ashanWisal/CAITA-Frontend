@@ -1,14 +1,11 @@
 import { Toggle } from "@components/toggle";
 import { ROUTE_VIEW_DETAILS } from "@routes/Constants";
-import {
-  DeleteIcon,
-  EyeIcon,
-  ThreeDotIcon,
-} from "@svg";
-import { useState, useRef, useEffect } from "react";
+import { DeleteIcon, EyeIcon, ThreeDotIcon } from "@svg";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
 import { ClinicalDto } from "../dtos/Clinical.dto";
+import { ClientStatus } from "../types/index.types";
 
 interface DropdownMenuProps {
   isOpen: boolean;
@@ -41,14 +38,15 @@ const DropdownMenu = ({
       }}
     >
       <div className="py-1">
-        <div className="flex items-center hover:bg-gray-100" onClick={()=> navigate(ROUTE_VIEW_DETAILS)}>
-          <div className="px-2" >
+        <div
+          className="flex items-center hover:bg-gray-100"
+          onClick={() => navigate(ROUTE_VIEW_DETAILS)}
+        >
+          <div className="px-2">
             <EyeIcon />
           </div>
           <div className="flex-1">
-            <button
-              className="block w-full text-left px-2 py-2 text-sm text-gray-700"
-            >
+            <button className="block w-full text-left px-2 py-2 text-sm text-gray-700">
               View Details
             </button>
           </div>
@@ -75,9 +73,14 @@ const DropdownMenu = ({
 interface ClientTableProps {
   navigate: (path: string) => void;
   clinicians?: ClinicalDto[];
+  onStatusChange?: (clinician: ClinicalDto, isActive: boolean) => void;
 }
 
-export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
+export const DataListing = ({
+  navigate,
+  clinicians = [],
+  onStatusChange,
+}: ClientTableProps) => {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [toggleStates, setToggleStates] = useState<Record<string, boolean>>({});
   const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition>({
@@ -115,14 +118,16 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
     if (clinicians && clinicians.length > 0) {
       const initialStates: Record<string, boolean> = {};
       clinicians.forEach((clinician) => {
-        initialStates[clinician._id as string] = clinician.isActive;
+        // Set the toggle state based on the status
+        initialStates[clinician._id as string] =
+          clinician.status === ClientStatus.ACTIVE;
       });
       setToggleStates(initialStates);
     }
   }, [clinicians]);
 
   const handleViewDetails = (row: ClinicalDto) => {
-    navigate(`/details/${row._id}`); // Changed from row.id to row._id
+    navigate(`/details/${row._id}`);
     setOpenDropdownId(null);
   };
 
@@ -131,15 +136,19 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
     setOpenDropdownId(null);
   };
 
-  const handleToggleChange = (rowId: string, newState: boolean) => {
+  const handleToggleChange = (row: ClinicalDto, newState: boolean) => {
+    const rowId = row._id as string;
+
+    // Update the local state
     setToggleStates((prevStates) => ({
       ...prevStates,
       [rowId]: newState,
     }));
 
-    console.log(
-      `Status for row ${rowId} changed to ${newState ? "active" : "inactive"}`
-    );
+    // Call the parent handler
+    if (onStatusChange) {
+      onStatusChange(row, newState);
+    }
   };
 
   const toggleDropdown = (rowId: string, event: React.MouseEvent) => {
@@ -155,13 +164,6 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
 
     setOpenDropdownId(openDropdownId === rowId ? null : rowId);
   };
-
-  // Simple cell component for consistent rendering with specific text color
-  const TextCell = (content: string) => (
-    <div className="text-sm" style={{ color: "#4B5675" }}>
-      {content}
-    </div>
-  );
 
   // Column configurations with proper sizing
   return [
@@ -179,7 +181,7 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
       ),
       minWidth: "120px",
     },
-  
+
     {
       name: "Contact Information",
       selector: (row: ClinicalDto) => (
@@ -222,7 +224,7 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
       ),
       minWidth: "120px",
     },
-    
+
     {
       name: "Join Date",
       selector: (row: ClinicalDto) => (
@@ -242,8 +244,8 @@ export const DataListing = ({ navigate, clinicians=[] }: ClientTableProps) => {
       selector: (row: ClinicalDto) => (
         <div className="flex justify-center items-center">
           <Toggle
-            checked={toggleStates[row._id as string ] || false} // Changed from row.id to row._id
-            onChange={(value) => handleToggleChange(row._id as string, value)}
+            checked={toggleStates[row._id as string] || false}
+            onChange={(value) => handleToggleChange(row, value)}
           />
         </div>
       ),
