@@ -39,6 +39,7 @@ import {
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
   ROUTE_VIEW_DETAILS,
+  ROUTE_VIEW_DETAILS_CLINICIAN,
   ROUTE_VIEW_DETAILS_REQUEST,
   ROUTE_WHY_CAITA,
 } from "./Constants";
@@ -46,11 +47,12 @@ import { VactionMode } from "@pages/vactionMode";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
-import ViewDtetails from "@pages/ViewDetailsClinicians/ViewDtetailsClinicians";
+import ViewDtetails from "@pages/ViewRequestClinician/ViewDtetailsRequest";
 import RequestsPage from "@pages/requestsPage/RequestsPage";
 // import RequestsComp from "@components/requestsComp/requestsComp";
 import Clinicians from "@pages/clinicians/Clinicians";
-import ViewDetailsRequests from "@pages/ViewDetailsRequests/ViewDtetailsRequests";
+import ViewDetailsRequests from "@pages/ViewRequestClinician/ViewDtetailsRequest";
+import ViewClinicalDetails from "@pages/ViewDetailsClinicians/ViewDetailsClinicians";
 import { AdminProfile } from "@pages/AdminProfile";
 
 export const AppRoutes = () => {
@@ -233,10 +235,17 @@ export const AppRoutes = () => {
             </DashboardLayout>
           }
         />
+
         <Route
-          path={
-            `${ROUTE_VIEW_DETAILS}/:id`
+          path={`${ROUTE_VIEW_DETAILS_CLINICIAN}`}
+          element={
+            <DashboardLayout>
+              <ViewClinicalDetails />
+            </DashboardLayout>
           }
+        />
+        <Route
+          path={`${ROUTE_VIEW_DETAILS}/:id`}
           element={
             <DashboardLayout>
               <ViewDtetails />
