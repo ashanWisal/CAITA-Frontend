@@ -10,7 +10,10 @@ export class AdminApi extends BaseApi {
     console.log("Dashboard stats response:", data);
     return data;
   }
-   
+  async getAdminById(id: string) {
+    const { data } = await this.get(`${this.baseUrl}/${id}`);
+    return data;
+  }
 
   // to get all clinicians
   async getAllClinicians(filters = {}, page = 1, page_size = 10) {

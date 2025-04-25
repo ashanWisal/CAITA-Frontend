@@ -20,6 +20,7 @@ import PractitionerProfile from "@pages/practitioners/components/PractitionerPro
 import { Route, Routes } from "react-router-dom";
 import {
   ROUTE_ABOUT,
+  ROUTE_ADMIN_PROFILE,
   ROUTE_CAITA_CHAT,
   ROUTE_CLIENTS,
   ROUTE_CLIENTS_DETAILS,
@@ -50,6 +51,7 @@ import RequestsPage from "@pages/requestsPage/RequestsPage";
 // import RequestsComp from "@components/requestsComp/requestsComp";
 import Clinicians from "@pages/clinicians/Clinicians";
 import ViewDetailsRequests from "@pages/ViewDetailsRequests/ViewDtetailsRequests";
+import { AdminProfile } from "@pages/AdminProfile";
 
 export const AppRoutes = () => {
   const userInfo = useSelector(
@@ -168,6 +170,14 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <Profile />
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path={`${ROUTE_ADMIN_PROFILE}/:id`}
+          element={
+            <DashboardLayout>
+              <AdminProfile />
             </DashboardLayout>
           }
         />
