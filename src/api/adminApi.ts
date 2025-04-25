@@ -4,6 +4,14 @@ import { ClientStatus } from "@pages/clinicians/types/index.types";
 export class AdminApi extends BaseApi {
   private baseUrl: string = "admin";
 
+
+  async getAdminDashboardStats() {
+    const { data } = await this.get(`${this.baseUrl}/dashboard`);
+    console.log("Dashboard stats response:", data);
+    return data;
+  }
+   
+
   // to get all clinicians
   async getAllClinicians(filters = {}, page = 1, page_size = 10) {
     const queryParams = new URLSearchParams({
