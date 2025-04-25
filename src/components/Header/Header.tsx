@@ -116,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title, toggleSidebar, isSi
               aria-haspopup="true"
             >
               <img 
-                src={user?.profilePicture || ProfileImage} 
+                src={user.profilePicture || ProfileImage} 
                 alt="Profile" 
                 className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover"
               />
