@@ -21,10 +21,12 @@ export const ROUTE_SUBSCRIPTION_BILLING = '/subscription&billing';
 export const ROUTE_PROFILE='/profile';
 export const ROUTE_ADMIN_PROFILE='/adminprofile';
 export const ROUTE_CAITA_CHAT="/caita-chat";
-export const ROUTE_VIEW_DETAILS="/view-details";
+// export const ROUTE_VIEW_DETAILS="/view-details";
+export const ROUTE_VIEW_DETAILS = "/view-details/:id";
 
 export const ROUTE_REQUESTS ="/requests"
 export const ROUTE_CLINICIANS="/clinicians";
+export const ROUTE_VIEW_DETAILS_CLINICIAN="/view-details-clinician/:id";
 export const ROUTE_VIEW_DETAILS_REQUEST="/view-details-request";
 
 

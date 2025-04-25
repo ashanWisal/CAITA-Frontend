@@ -77,7 +77,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         case 'profile':
           return 'Profile';
         default:
-          return 'Dashboard';
+          return 'Requests';
       }
     };
 
