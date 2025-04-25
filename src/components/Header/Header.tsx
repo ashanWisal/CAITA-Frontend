@@ -8,7 +8,7 @@ import { logout } from "@redux/slices/userSlice";
 
 import BaseSearchBar from "@components/BaseSearch/BaseSearch";
 import ProfileImage from "@assets/Images/ProfileImage.png";
-import { PlusIcon } from "@svg";
+import { PlusIcon, MenuIcon } from "@svg";
 
 import {
   ROUTE_LOGIN,
@@ -20,9 +20,11 @@ import {
 interface HeaderProps {
   isSearchBar?: boolean;
   title: string;
+  toggleSidebar?: () => void;
+  isSidebarOpen?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
+const Header: React.FC<HeaderProps> = ({ isSearchBar, title, toggleSidebar, isSidebarOpen }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -78,8 +80,15 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
   return (
     <div className="mt-2 sm:mt-3">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center w-full gap-3 sm:gap-0">
-        <div>
-          <h1 className="text-[14px] font-bold text-[#6a6c6ee1]">{title}</h1>
+        <div className="w-full flex flex-col">
+          <div className="flex items-center gap-2">
+            {toggleSidebar && (
+              <button className="p-1" onClick={toggleSidebar}>
+                <MenuIcon />
+              </button>
+            )}
+            <h1 className="text-lg font-semibold text-primary">{title}</h1>
+          </div>
         </div>
 
         {/* Search bar - responsive width */}
@@ -107,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ isSearchBar, title }) => {
               aria-haspopup="true"
             >
               <img 
-                src={user?.profilePicture || ProfileImage} 
+                src={user.profilePicture || ProfileImage} 
                 alt="Profile" 
                 className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover"
               />

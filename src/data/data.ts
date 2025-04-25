@@ -11,25 +11,61 @@ import {
 export const CrisisAlertData = [
   {
     name: "Melody Macy",
-    timestamp: "March 7, 2025 - 3:30 AM",
+    email: "melody.macy@example.com",
     message: "I want to Die ...",
     profileImage: ProfileImage,
   },
   {
     name: "Kate Morrison",
-    timestamp: "March 7, 2025 - 3:30 AM",
+    email: "melody.macy@example.com",
     message: "I want to Die ...",
     profileImage: ProfileImage,
   },
   {
     name: "Melody Macy",
-    timestamp: "March 7, 2025 - 3:30 AM",
+    email: "melody.macy@example.com",
     message: "I want to Die ...",
     profileImage: ProfileImage,
   },
   {
     name: "Kate Morrison",
-    timestamp: "March 7, 2025 - 3:30 AM",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Kate Morrison",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Melody Macy",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Melody Macy",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Kate Morrison",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Kate Morrison",
+    email: "melody.macy@example.com",
+    message: "I want to Die ...",
+    profileImage: ProfileImage,
+  },
+  {
+    name: "Melody Macy",
+    email: "melody.macy@example.com",
     message: "I want to Die ...",
     profileImage: ProfileImage,
   },
@@ -59,52 +95,80 @@ export const contactDetails = [
 export type PractitionerDataProps = {
   id: string;
   name: string;
+  lastName?: string;
   contactInformation: string;
-  address: string;
-  clients: string;
+  address: string; 
+  clients: string; 
   action: string;
+  contactNo?: string;
+  practiceName: string;
+  joinDate: string; 
+  requestDate?: string;
+  status?: string; 
 };
 export const PractitionerDummyData: PractitionerDataProps[] = [
   {
     id: "1",
-    name: "John Doe",
+    name: "John ",
+    lastName: "Doe",
+    contactNo:"(312) 555-7842",
     contactInformation: "john.doe@example.com",
-    address: "Street 5 Block D Newyork, NY, 12345",
+    address: "Street 5 Block D Newyork,NY, 12345",
+    practiceName: "ABC Clinic",
     action: "View Details",
-    clients: "12/20",
+    joinDate: "March 7, 2025",
+    clients: "3",
   },
   {
     id: "2",
-    name: "Jane Smith",
+    name: "Jane ",
+    lastName: "Smith",
+    contactNo:"(312) 555-7842",
     contactInformation: "jane.smith@example.com",
-    address: "Street 5 Block D Newyork, NY, 12345",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "12/20",
+    joinDate: "March 7, 2025",
+    clients: "2",
   },
   {
     id: "3",
-    name: "Michael Johnson",
-    contactInformation: "michael.johnson@example.com",
-    address: "Street 5 Block D Newyork, NY, 12345",
+    name: "Jane ",
+    lastName: "Smith",
+    contactNo:"(312) 555-7842",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "12/20",
+    joinDate: "March 7, 2025",
+    clients: "5",
   },
   {
     id: "4",
-    name: "Emily Davis",
-    contactInformation: "emily.davis@example.com",
-    address: "Street 5 Block D Newyork, NY, 12345",
+    name: "Jane",
+    lastName: "Smith",
+    contactNo:"(312) 555-7842",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "12/20",
+    joinDate: "March 7, 2025",
+    clients: "5",
   },
   {
     id: "5",
-    name: "Robert Wilson",
-    contactInformation: "robert.wilson@example.com",
-    address: "Street 5 Block D Newyork, NY, 12345",
+    name: "Jane ",
+    lastName: "Smith",
+    contactNo:"(312) 555-7842",
+    contactInformation: "jane.smith@example.com",
+    practiceName: "ABC Clinic",
+    address: "Street 5 Block D Newyork,NY, 12345",
     action: "View Details",
-    clients: "12/20",
+    joinDate: "March 7, 2025",
+    clients: "5",//Ethan Roberts
   },
+  
+  
 ];
 
 // US States and Cities data for dropdown selection

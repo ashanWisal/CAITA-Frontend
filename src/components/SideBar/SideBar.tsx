@@ -1,24 +1,26 @@
 import { Link, useLocation } from "react-router-dom";
+import CAITA_logo from "@assets/Images/CAITA_logo.svg";
 import {
   ROUTE_DASHBOARD,
   ROUTE_VACATION_MODE,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_CLIENTS,
   ROUTE_PRACTITIONER,
-  ROUTE_PROFILE,
   ROUTE_CAITA_CHAT,
   ROUTE_CLINICIANS,
+  ROUTE_VIEW_DETAILS,
+  ROUTE_REQUESTS,
 } from "../../routes/Constants";
 import {
   CaitaChat,
   ClientsIcon,
   ClinicainIcon,
   DashBoardIcon,
-  Logo,
   MenuIcon,
   NotificationSettingsIcon,
   PractitionerIcon,
   VacationModeIcon,
+  RequestsIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -46,89 +48,92 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     (state: RootState) => state.user_store?.user_info.role
   );
 
-  const baseMenuItems: MenuItem[] = [
-    // Dashboard is available for ALL users now, including clients
-    {
-      id: "dashboard",
-      label: "Dashboard",
-      link: ROUTE_DASHBOARD,
-      icon: DashBoardIcon,
-    },
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "clients",
-            label: "Clients",
-            link: ROUTE_CLIENTS,
-            icon: ClientsIcon,
-          },
-        ]
-      : []),
+  const getMenuItems = (): MenuItem[] => {
+    if (userRole === "SUPER_ADMIN") {
+      return [
+        {
+          id: "dashboard",
+          label: "Dashboard",
+          link: ROUTE_DASHBOARD,
+          icon: DashBoardIcon,
+        },
+        {
+          id: "clinical",
+          label: "Clinicians",
+          link: ROUTE_CLINICIANS,
+          icon: ClinicainIcon,
+        },
+        {
+          id: "Requests",
+          label: "Requests",
+          link: ROUTE_REQUESTS,
+          icon: RequestsIcon,
+        },
+      
+      ];
+    }
 
-    ...(userRole !== "CLINICAL"
-      ? [
-          {
-            id: "caita-chat",
-            label: "CAITA Chat",
-            link: ROUTE_CAITA_CHAT,
-            icon: CaitaChat,
-          },
-        ]
-      : []),
+    return [
+      {
+        id: "dashboard",
+        label: "Dashboard",
+        link: ROUTE_DASHBOARD,
+        icon: DashBoardIcon,
+      },
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "clients",
+              label: "Clients",
+              link: ROUTE_CLIENTS,
+              icon: ClientsIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLINICAL"
+        ? [
+            {
+              id: "caita-chat",
+              label: "CAITA Chat",
+              link: ROUTE_CAITA_CHAT,
+              icon: CaitaChat,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "practitioner",
+              label: "Practitioner",
+              link: ROUTE_PRACTITIONER,
+              icon: PractitionerIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "vacation-mode",
+              label: "Vacation Mode",
+              link: ROUTE_VACATION_MODE,
+              icon: VacationModeIcon,
+            },
+          ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+            {
+              id: "notification-setting",
+              label: "Notification Setting",
+              link: ROUTE_NOTIFICATION_SETTING,
+              icon: NotificationSettingsIcon,
+            },
+          ]
+        : []),
+    ];
+  };
 
-    // {
-    //   id: "clients-interventions",
-    //   label: "Clients Interventions",
-    //   link: ROUTE_CLIENTS_INTERVENTIONS,
-    //   icon: ClientInterventionsIcon,
-    // },
-    // {
-    //     id: "crisis-alert",
-    //     label: "Crisis Alert",
-    //     link: ROUTE_CRISIS_ALERT,
-    //     icon: CrisisAlertsIcon,
-    //  },
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "practitioner",
-            label: "Practitioner",
-            link: ROUTE_PRACTITIONER,
-            icon: PractitionerIcon,
-          },
-        ]
-      : []),
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "vacation-mode",
-            label: "Vacation Mode",
-            link: ROUTE_VACATION_MODE,
-            icon: VacationModeIcon,
-          },
-        ]
-      : []),
-    ...(userRole !== "CLIENT"
-      ? [
-          {
-            id: "notification-setting",
-            label: "Notification Setting",
-            link: ROUTE_NOTIFICATION_SETTING,
-            icon: NotificationSettingsIcon,
-          },
-        ]
-      : []),
-    ...(userRole === "ADMIN"
-      ? [
-          {
-            id: "clinical",
-            label: "Clinicians",
-            link: ROUTE_CLINICIANS,
-            icon: ClinicainIcon,
-          },
-        ]
-      : []),
-  ];
+  const baseMenuItems = getMenuItems();
 
   return (
     <div className="min-h-screen bg-white w-[200px] overflow-x-hidden lg:w-full md:w-full ">
@@ -141,7 +146,16 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           <MenuIcon />
         </button>
         <div className="ml-2 ">
-          <Logo />
+          <div>
+            <img
+              src={CAITA_logo}
+              alt="CAITA Logo"
+              className="h-10 cursor-pointer"
+            />
+            <p className="text-center text-[#111827] text-xs md:text-sm font-normal">
+              ThinkAITA LLC
+            </p>
+          </div>
         </div>
       </div>
 

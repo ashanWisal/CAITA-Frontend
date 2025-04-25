@@ -1,5 +1,4 @@
 import ClientsDetail from "@components/ClientsDetail/ClientsDetail";
-import { Clinicians } from "@components/Clinicians";
 import { CaitaChat } from "@pages/Client_Chat";
 import NotificationsSettings from "@pages/notification-setting/NotificationSetting";
 import { Profile } from "@components/profile";
@@ -21,6 +20,7 @@ import PractitionerProfile from "@pages/practitioners/components/PractitionerPro
 import { Route, Routes } from "react-router-dom";
 import {
   ROUTE_ABOUT,
+  ROUTE_ADMIN_PROFILE,
   ROUTE_CAITA_CHAT,
   ROUTE_CLIENTS,
   ROUTE_CLIENTS_DETAILS,
@@ -35,17 +35,30 @@ import {
   ROUTE_PRACTITIONERS_DETAILS,
   ROUTE_PRICING,
   ROUTE_PROFILE,
+  ROUTE_REQUESTS,
   ROUTE_SIGNUP,
   ROUTE_VACATION_MODE,
+  ROUTE_VIEW_DETAILS,
+  ROUTE_VIEW_DETAILS_CLINICIAN,
+  ROUTE_VIEW_DETAILS_REQUEST,
   ROUTE_WHY_CAITA,
 } from "./Constants";
 import { VactionMode } from "@pages/vactionMode";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/store";
 import ClientDashboard from "@pages/clients/components/ClientDashboard";
+import ViewDtetails from "@pages/ViewRequestClinician/ViewDtetailsRequest";
+import RequestsPage from "@pages/requestsPage/RequestsPage";
+// import RequestsComp from "@components/requestsComp/requestsComp";
+import Clinicians from "@pages/clinicians/Clinicians";
+import ViewDetailsRequests from "@pages/ViewRequestClinician/ViewDtetailsRequest";
+import ViewClinicalDetails from "@pages/ViewDetailsClinicians/ViewDetailsClinicians";
+import { AdminProfile } from "@pages/AdminProfile";
 
 export const AppRoutes = () => {
-   const userInfo = useSelector((state: RootState) => state.user_store?.user_info);
+  const userInfo = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const userRole = userInfo?.role;
   const isClient = userRole === "CLIENT";
 
@@ -105,23 +118,9 @@ export const AppRoutes = () => {
           }
         />
 
-        <Route
-          path={ROUTE_LOGIN}
-          element={
-            <BaseLayout>
-              <Login />
-            </BaseLayout>
-          }
-        />
+        <Route path={ROUTE_LOGIN} element={<Login />} />
 
-        <Route
-          path={ROUTE_SIGNUP}
-          element={
-            <BaseLayout>
-              <SignUp />
-            </BaseLayout>
-          }
-        />
+        <Route path={ROUTE_SIGNUP} element={<SignUp />} />
 
         <Route
           path={ROUTE_DASHBOARD}
@@ -169,10 +168,18 @@ export const AppRoutes = () => {
         />
 
         <Route
-           path={`${ROUTE_PROFILE}/:id`}
+          path={`${ROUTE_PROFILE}/:id`}
           element={
             <DashboardLayout>
               <Profile />
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path={`${ROUTE_ADMIN_PROFILE}/:id`}
+          element={
+            <DashboardLayout>
+              <AdminProfile />
             </DashboardLayout>
           }
         />
@@ -217,6 +224,49 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <Clinicians />
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path={ROUTE_CLINICIANS}
+          element={
+            <DashboardLayout>
+              <Clinicians />
+            </DashboardLayout>
+          }
+        />
+
+        <Route
+          path={`${ROUTE_VIEW_DETAILS_CLINICIAN}`}
+          element={
+            <DashboardLayout>
+              <ViewClinicalDetails />
+            </DashboardLayout>
+          }
+        />
+        <Route
+          path={`${ROUTE_VIEW_DETAILS}/:id`}
+          element={
+            <DashboardLayout>
+              <ViewDtetails />
+            </DashboardLayout>
+          }
+        />
+
+        <Route
+          path={ROUTE_REQUESTS}
+          element={
+            <DashboardLayout>
+              <RequestsPage />
+            </DashboardLayout>
+          }
+        />
+
+        <Route
+          path={ROUTE_VIEW_DETAILS_REQUEST}
+          element={
+            <DashboardLayout>
+              <ViewDetailsRequests />
             </DashboardLayout>
           }
         />
