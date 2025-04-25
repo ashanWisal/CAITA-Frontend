@@ -17,6 +17,7 @@ import {
   ROUTE_PROFILE,
   ROUTE_CLIENTS_DETAILS,
   ROUTE_PRACTITIONERS_DETAILS,
+  ROUTE_ADMIN_PROFILE,
 } from "@routes/Constants";
 
 interface DashboardLayoutProps {
@@ -96,7 +97,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   }, []);
 
   const handleProfileClick = () => {
-    if (userRole === "CLIENT") {
+    if (userRole === "SUPER_ADMIN") {
+      if (userId) {
+        navigate(`${ROUTE_ADMIN_PROFILE}/${userId}`);
+      } else {
+        toast.error("User ID not found.");
+      }
+    } else if (userRole === "CLIENT") {
       if (userId) {
         navigate(`${ROUTE_CLIENTS_DETAILS}/${userId}`);
       } else {
@@ -109,12 +116,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
         toast.error("User ID not found.");
       }
     } else {
-       navigate(`${ROUTE_PROFILE}/${userId}`);
-     }
+      navigate(`${ROUTE_PROFILE}/${userId}`);
+    }
+  
     scrollTo(0, 0);
     setIsDropdownOpen(false);
   };
-
+  
   return (
     <div className={`flex flex-col md:flex-row bg-[#F6F6F6] h-screen`}>
       {/* Sidebar */}
