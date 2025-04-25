@@ -1,5 +1,5 @@
 import { Toggle } from "@components/toggle";
-import { ROUTE_VIEW_DETAILS } from "@routes/Constants";
+import { ROUTE_VIEW_DETAILS, ROUTE_VIEW_DETAILS_CLINICIAN } from "@routes/Constants";
 import { DeleteIcon, EyeIcon, ThreeDotIcon } from "@svg";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -40,7 +40,7 @@ const DropdownMenu = ({
       <div className="py-1">
         <div
           className="flex items-center hover:bg-gray-100"
-          onClick={() => navigate(ROUTE_VIEW_DETAILS)}
+          onClick={() => navigate(ROUTE_VIEW_DETAILS_CLINICIAN)}
         >
           <div className="px-2">
             <EyeIcon />
@@ -89,7 +89,7 @@ export const DataListing = ({
   });
 
   const handleRowClick = (row: ClinicalDto) => {
-    navigate(`${ROUTE_VIEW_DETAILS}`);
+    navigate(`${ROUTE_VIEW_DETAILS_CLINICIAN?.replace(":id", row._id as string)}`);
   };
 
   const iconRefs = useRef<Record<string, HTMLSpanElement | null>>({});
@@ -127,9 +127,10 @@ export const DataListing = ({
   }, [clinicians]);
 
   const handleViewDetails = (row: ClinicalDto) => {
-    navigate(`/details/${row._id}`);
+    navigate(`${ROUTE_VIEW_DETAILS_CLINICIAN}/${row._id}`);
     setOpenDropdownId(null);
   };
+  
 
   const handleReject = (row: ClinicalDto) => {
     console.log("Rejecting:", row);
@@ -183,7 +184,7 @@ export const DataListing = ({
     },
 
     {
-      name: "Contact Information",
+      name: "Email",
       selector: (row: ClinicalDto) => (
         <div
           onClick={() => handleRowClick(row)}
