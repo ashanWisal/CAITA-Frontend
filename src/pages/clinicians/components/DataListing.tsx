@@ -1,5 +1,5 @@
 import { Toggle } from "@components/toggle";
-import { ROUTE_VIEW_DETAILS, ROUTE_VIEW_DETAILS_CLINICIAN } from "@routes/Constants";
+import { ROUTE_VIEW_DETAILS_CLINICIAN } from "@routes/Constants";
 import { DeleteIcon, EyeIcon, ThreeDotIcon } from "@svg";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
