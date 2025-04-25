@@ -68,7 +68,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       name: "First Name",
       selector: (row: requestData) => (
         <div
-          onClick={() => navigate("/view-details-request")}
+          onClick={() => navigate(`${ROUTE_VIEW_DETAILS}/${row?._id}`)}
           className="flex gap-2 items-center text-[#4B5675] cursor-pointer"
         >
           <span>{row?.firstName}</span>
@@ -81,7 +81,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       grow: 0,
       selector: (row: requestData) => (
         <div
-          onClick={() => navigate("/view-details-request")}
+          onClick={() => navigate(`${ROUTE_VIEW_DETAILS}/${row?._id}`)}
           className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
         >
           <span>{row?.lastName}</span>
@@ -95,7 +95,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       grow: 0,
       selector: (row: requestData) => (
         <div
-          onClick={() => navigate("/view-details-request")}
+          onClick={() => navigate(`${ROUTE_VIEW_DETAILS}/${row?._id}`)}
           className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
         >
           <span>{row?.email}</span>
@@ -109,7 +109,7 @@ export const DataListing = ({ navigate }: ClientTableProps) => {
       grow: 0,
       selector: (row: requestData) => (
         <div
-          onClick={() => navigate("/view-details-request")}
+          onClick={() => navigate(`${ROUTE_VIEW_DETAILS}/${row?._id}`)}
           className="flex flex-col text-[#4B5675] py-2 cursor-pointer"
         >
           <span>{row?.phoneNumber}</span>
