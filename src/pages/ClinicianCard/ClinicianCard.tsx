@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CrisiAlertRightIcon } from "@svg";
 import { AdminApi } from "@api/adminApi";
+import profileImage from "@assets/Images/ProfileImage.png";
 
 interface ClinicalData {
   _id: string;
@@ -138,9 +139,14 @@ const ClinicianCard = () => {
                 <div className="flex items-center justify-between gap-2 border-t-[0.5px] border-[#111827]/10">
                   <div className="flex items-center gap-2 py-4">
                     <img
-                      src={clinician.license_image}
+                      src={clinician?.license_image || profileImage}
                       alt="Profile"
                       className="w-8 h-8 rounded-full"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        img.onerror = null;
+                        img.src = profileImage;
+                      }}
                     />
                     <div>
                       <p className="font-medium mb-0">{clinician.full_name}</p>

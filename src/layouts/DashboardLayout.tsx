@@ -29,12 +29,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [pageTitle, setPageTitle] = useState("Dashboard");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = React.useRef<HTMLDivElement>(null);
-  
+
   const loader = useSelector(isLoader);
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  
+
   const user = useSelector(
     (state: RootState) => state.user_store?.user_info?.user
   );
@@ -46,7 +46,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const userName =
     userRole === "CLINICAL"
       ? user?.full_name || "User"
-      : `${user?.firstName || ""} ${user?.lastName || ""}`.trim() || `${user?.practice_name || ""}` || "User";
+      : `${user?.firstName || ""} ${user?.lastName || ""}`.trim() ||
+        `${user?.practice_name || ""}` ||
+        "User";
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -57,37 +59,42 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     // Function to get title based on path
     const getTitleFromPath = (path: string) => {
       // Extract the base path (remove any IDs)
-      const basePath = path.split('/').filter(segment => !segment.match(/^[0-9a-fA-F]+$/))[1];
-      
+      const basePath = path
+        .split("/")
+        .filter((segment) => !segment.match(/^[0-9a-fA-F]+$/))[1];
+
       switch (basePath) {
-        case 'dashboard':
-          return 'Dashboard';
-        case 'clients':
-          return 'Clients';
-        case 'practitioners':
-          return 'Practitioners';
-        case 'caita-chat':
-          return 'Caita Chat';
-        case 'vacation-mode':
-          return 'Vacation Mode';
-        case 'notification-setting':
-          return 'Notification Settings';
-        case 'clinicians':
-          return 'Clinicians';
-        case 'profile':
-          return 'Profile';
+        case "dashboard":
+          return "Dashboard";
+        case "clients":
+          return "Clients";
+        case "practitioners":
+          return "Practitioners";
+        case "caita-chat":
+          return "Caita Chat";
+        case "vacation-mode":
+          return "Vacation Mode";
+        case "notification-setting":
+          return "Notification Settings";
+        case "clinicians":
+          return "Clinicians";
+        case "profile":
+          return "Profile";
         default:
-          return 'Dashboard';
+          return "Dashboard";
       }
     };
 
     setPageTitle(getTitleFromPath(location.pathname));
   }, [location.pathname]);
-  
+
   // Handle clicking outside dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsDropdownOpen(false);
       }
     };
@@ -118,11 +125,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     } else {
       navigate(`${ROUTE_PROFILE}/${userId}`);
     }
-  
+
     scrollTo(0, 0);
     setIsDropdownOpen(false);
   };
-  
+
   return (
     <div className={`flex flex-col md:flex-row bg-[#F6F6F6] h-screen`}>
       {/* Sidebar */}
@@ -133,7 +140,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       >
         <SideBar toggleSidebar={toggleSidebar} />
       </div>
-      
+
       {/* Mobile overlay */}
       {isSidebarOpen && (
         <div
@@ -141,7 +148,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           onClick={toggleSidebar}
         />
       )}
-      
+
       {/* Main content area */}
       <div
         className={`flex-1 transition-all ${
@@ -154,13 +161,15 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             <div className="flex items-center">
               {!isSidebarOpen && (
                 <button className="p-1 mr-2" onClick={toggleSidebar}>
-                <MenuIcon />
-              </button>
+                  <MenuIcon />
+                </button>
               )}
-              
-              <h1 className="text-[14px] font-bold text-[#6a6c6ee1]">{pageTitle}</h1>
+
+              <h1 className="text-[14px] font-bold text-[#6a6c6ee1]">
+                {pageTitle}
+              </h1>
             </div>
-            
+
             <div className="flex items-center">
               {location.pathname === "/caita-chat" && (
                 <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 rounded-lg bg-gradient-to-r from-[#EDE7F6] to-[#FCE4EC] mr-2 sm:mr-4 md:mr-16 w-auto sm:w-[170px] md:w-[201px] h-[36px] sm:h-[44px]">
@@ -170,7 +179,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                   </p>
                 </div>
               )}
-              
+
               <div className="relative" ref={dropdownRef}>
                 <div
                   className="flex items-center gap-1 sm:gap-2 cursor-pointer"
@@ -178,10 +187,15 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
                   aria-expanded={isDropdownOpen}
                   aria-haspopup="true"
                 >
-                  <img 
-                    src={user?.profilePicture || ProfileImage} 
-                    alt="Profile" 
+                  <img
+                    src={user?.profilePicture || ProfileImage}
+                    alt="Profile"
                     className="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover"
+                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                      const img = e.currentTarget;
+                      img.onerror = null;
+                      img.src = ProfileImage;
+                    }}
                   />
                   <p className="text-[#6a6c6ee1] text-xs sm:text-sm max-w-[80px] sm:max-w-none truncate">
                     {userName}
@@ -213,7 +227,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
             </div>
           </div>
         </div>
-        
+
         {/* Content area */}
         <div className="p-4">
           {loader && <Loader />}
