@@ -56,10 +56,6 @@ const ClinicianInfo = () => {
   };
   return (
     <>
-      <div className="bg-white p-4 px-5">
-        <Header isSearchBar={false} title={"Profile"} />
-      </div>
-
       <div className="p-4 space-y-6 px-5">
         <div className="bg-white shadow-md rounded-xl p-6 relative">
           <div className="text-[20px] font-bold text-[#111827] mb-4 flex justify-between flex-wrap">
