@@ -110,7 +110,7 @@ export const DataListing = ({
     {
       name: "Actions",
       cell: (row: any) => (
-        <div className="flex gap-1 sm:gap-2 items-center">
+        <div className="flex gap-1 sm:gap-1 items-center">
           {userRole === "CLINICAL" && (
             <>
               <div
@@ -149,7 +149,7 @@ export const DataListing = ({
       ),
       width: "120px",
       minWidth: "120px",
-      right: true,
+      left: true,
     },
   ];
 };

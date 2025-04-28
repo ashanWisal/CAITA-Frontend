@@ -131,7 +131,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className={`flex flex-col md:flex-row bg-[#F6F6F6] h-screen`}>
+    <div className={`flex flex-col w-full  bg-[#F6F6F6] min-h-screen`}>
       {/* Sidebar */}
       <div
         className={`fixed top-0 left-0 h-full transition-all transform z-30 ${
