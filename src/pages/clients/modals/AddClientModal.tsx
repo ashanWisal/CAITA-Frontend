@@ -417,10 +417,10 @@ export const AddNewClientModel = ({
             )}
           </div>
 
-          <div className="flex flex-col xs:flex-row space-y-2 xs:space-y-0 xs:space-x-2 mt-4">
+          <div className="flex md:flex-row flex-col md:gap-2 gap-1 md:w-1/2 mt-4">
             <Button
               type="submit"
-              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
+              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-2.5 md:py-[1px] px-3 sm:px-4 md:px- w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
               disabled={isSubmitting}
             >
               {isSubmitting
