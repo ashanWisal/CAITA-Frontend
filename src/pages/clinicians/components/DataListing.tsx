@@ -12,11 +12,13 @@ interface DropdownMenuProps {
   position: { top: number; left: number };
   onViewDetails: () => void;
   onReject: () => void;
+  clinician: ClinicalDto;
 }
 
 interface DropdownPosition {
   top: number;
   left: number;
+  
 }
 
 const DropdownMenu = ({
@@ -40,7 +42,7 @@ const DropdownMenu = ({
       <div className="py-1">
         <div
           className="flex items-center hover:bg-gray-100"
-          onClick={() => navigate(ROUTE_VIEW_DETAILS_CLINICIAN)}
+          onClick={() => onViewDetails()}
         >
           <div className="px-2">
             <EyeIcon />
@@ -127,8 +129,8 @@ export const DataListing = ({
   }, [clinicians]);
 
   const handleViewDetails = (row: ClinicalDto) => {
-    navigate(`${ROUTE_VIEW_DETAILS_CLINICIAN}/${row._id}`);
-    setOpenDropdownId(null);
+    navigate(`${ROUTE_VIEW_DETAILS_CLINICIAN?.replace(":id", row._id as string)}`);
+  setOpenDropdownId(null);
   };
   
 
@@ -270,6 +272,7 @@ export const DataListing = ({
             position={dropdownPosition}
             onViewDetails={() => handleViewDetails(row)}
             onReject={() => handleReject(row)}
+            clinician={row}
           />
         </div>
       ),
