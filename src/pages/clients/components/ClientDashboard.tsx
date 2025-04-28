@@ -8,6 +8,7 @@ import { DashboardStatsResponse } from "../types/index.type";
 import VacationModeAlert from "./VacationModeAlert";
 import clinicalApi from "@api/clinicalApi";
 import { Header } from "@components/Header";
+import MoodTracker from "@components/MoodTracker/MoodTracker";
 
 const ClientDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -100,6 +101,9 @@ const ClientDashboard = () => {
           />
         </div>
       </div>
+    <div className="mt-6">
+      <MoodTracker/>
+    </div>
     </div>
     </>
   );
