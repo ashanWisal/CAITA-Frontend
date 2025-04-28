@@ -231,12 +231,12 @@ const Practitioners = () => {
       </div> */}
 
       <div className="flex-1 bg-white shadow-md p-3 sm:p-4 md:p-6 border border-[#E5E5E5] rounded-lg sm:rounded-xl md:rounded-2xl m-2 sm:m-4 md:m-6 flex flex-col gap-3 sm:gap-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-2 sm:mb-3">
+        <div className="flex flex-wrap md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 mb-2 sm:mb-3">
           <div className="w-full sm:w-auto sm:flex-1 max-w-full sm:max-w-md">
             <BaseSearchBar placeholder="Search...." onSearch={handleSearch} />
           </div>
 
-          <div className="flex gap-2 items-center justify-end w-full sm:w-auto">
+          <div className="flex gap-2 md:items-center md:justify-end w-full sm:w-auto">
             <button className="transform scale-75 sm:scale-90 md:scale-100 origin-center">
               <FilterIcon />
             </button>

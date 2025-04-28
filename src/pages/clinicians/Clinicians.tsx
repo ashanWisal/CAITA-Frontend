@@ -245,7 +245,7 @@ const Clinicians = () => {
                     <input
                       {...props}
                       ref={ref}
-                      className="focus:outline-none text-xs text-[#78829D] placeholder:text-xs w-full sm:w-[170px]"
+                      className="focus:outline-none text-xs text-[#78829D] placeholder:text-xs w-full lg:w-[170px]"
                       placeholder="mm/dd/yyyy - mm/dd/yyyy"
                     />
                   );
