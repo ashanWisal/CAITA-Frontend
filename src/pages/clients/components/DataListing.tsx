@@ -60,8 +60,8 @@ export const DataListing = ({
     {
       name: "Email",
       selector: (row: any) => (
-        <div 
-          onClick={() => handleRowClick(row)} 
+        <div
+          onClick={() => handleRowClick(row)}
           className="cursor-pointer text-sm sm:text-base truncate max-w-[100px] sm:max-w-[150px] lg:max-w-full"
         >
           {row.email}
@@ -72,8 +72,8 @@ export const DataListing = ({
     {
       name: "Phone",
       selector: (row: any) => (
-        <div 
-          onClick={() => handleRowClick(row)} 
+        <div
+          onClick={() => handleRowClick(row)}
           className="cursor-pointer text-sm sm:text-base truncate max-w-[80px] sm:max-w-full"
         >
           {row.phoneNumber}
@@ -84,8 +84,8 @@ export const DataListing = ({
     {
       name: "Gender",
       selector: (row: any) => (
-        <div 
-          onClick={() => handleRowClick(row)} 
+        <div
+          onClick={() => handleRowClick(row)}
           className="cursor-pointer text-sm sm:text-base"
         >
           {row.gender
@@ -98,8 +98,8 @@ export const DataListing = ({
     {
       name: "Date of Birth",
       selector: (row: any) => (
-        <div 
-          onClick={() => handleRowClick(row)} 
+        <div
+          onClick={() => handleRowClick(row)}
           className="cursor-pointer text-sm sm:text-base"
         >
           {row.dob ? new Date(row.dob).toLocaleDateString() : "N/A"}
@@ -153,4 +153,3 @@ export const DataListing = ({
     },
   ];
 };
-
