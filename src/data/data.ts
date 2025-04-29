@@ -543,3 +543,35 @@ export const statesAndCities: StatesData = {
 };
 
 
+export const moodData = [
+  {
+    date: { month: "April", day: "21", year: "2025" },
+    hasMood: false,
+    moodColor: "#9c4e97",
+    message: "No mood recorded for this day",
+  },
+  {
+    date: { month: "April", day: "23", year: "2025" },
+    hasMood: true,
+    moodColor: "from-orange-300 to-orange-500",
+    message: "I did greate Today",
+  },
+  {
+    date: { month: "April", day: "22", year: "2025" },
+    hasMood: false,
+    moodColor: "#9c4e97",
+    message: "No mood recorded for this day",
+  },
+  {
+    date: { month: "April", day: "1", year: "2025" },
+    hasMood: true,
+    moodColor: "from-orange-300 to-orange-500",
+    message: "Testing",
+  },
+  {
+    date: { month: "April", day: "22", year: "2025" },
+    hasMood: false,
+    moodColor: "#9c4e97",
+    message: "i Had a greate Day to day",
+  },
+];
