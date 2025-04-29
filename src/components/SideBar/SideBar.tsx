@@ -22,6 +22,7 @@ import {
   PractitionerIcon,
   VacationModeIcon,
   RequestsIcon,
+  MoodHistoryIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -108,7 +109,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
                 id: " mood-history",
                 label: " Mood istory",
                 link: ROUTE_MOOD_HISTORY,
-                icon: ClinicainIcon,
+                icon: MoodHistoryIcon,
               },
             ]
           : []),
