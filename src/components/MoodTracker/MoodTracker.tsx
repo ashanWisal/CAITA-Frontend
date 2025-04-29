@@ -1,11 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { TextArea } from '@components/common';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const MoodTrackerModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedMood, setSelectedMood] = useState<number | null>(null);
   const [journalEntry, setJournalEntry] = useState("");
+
+  const client_id = useSelector(
+      (state: RootState) => state.user_store?.user_info?.user?._id
+    );
+     
 
   const moods = [
     { emoji: "😢", label: "Awful" },
@@ -16,14 +23,17 @@ const MoodTrackerModal = () => {
   ];
 
   useEffect(() => {
-    const lastShownDate = localStorage.getItem('moodTrackerModalDate');
+    if (!client_id) return;
+  
     const today = new Date().toDateString();
-
+    const localStorageKey = `moodTrackerModalDate_${client_id}`;
+    const lastShownDate = localStorage.getItem(localStorageKey);
+  
     if (lastShownDate !== today) {
       setIsOpen(true);
-      localStorage.setItem('moodTrackerModalDate', today);
+      localStorage.setItem(localStorageKey, today);
     }
-  }, []);
+  }, [client_id]);
 
   const handleMoodSelect = (index: number) => {
     setSelectedMood(index);
@@ -35,10 +45,10 @@ const MoodTrackerModal = () => {
 
   const handleSave = () => {
     if (selectedMood !== null) {
-      alert(`Mood saved successfully! Selected mood: ${moods[selectedMood].label}`);
+      // alert(`Mood saved successfully! Selected mood: ${moods[selectedMood].label}`);
       setIsOpen(false);
     } else {
-      alert("Please select a mood before saving.");
+      // alert("Please select a mood before saving.");
     }
   };
 
