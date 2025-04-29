@@ -36,10 +36,10 @@ const ClientDashboard = () => {
 
         // Fetch dashboard stats
         const statsResponse = await ClinicalApi.getClientDashboardStats();
-        if (statsResponse.success) {
+        if (statsResponse?.success) {
           setStats(statsResponse);
         } else {
-          toast.error(statsResponse.message || "Failed to load dashboard data");
+          toast.error(statsResponse?.message || "Failed to load dashboard data");
         }
 
         // Check if client has a clinical user, but don't try to fetch clinician details
@@ -51,14 +51,14 @@ const ClientDashboard = () => {
           if (vacationResponse.success && vacationResponse.data) {
             // Just use "Your clinician" instead of trying to get the actual name
             setVacationMode({
-              enabled: vacationResponse.data.enabled,
+              enabled: vacationResponse?.data?.enabled,
               startDate: new Date(
-                vacationResponse.data.startDate
+                vacationResponse?.data?.startDate
               ).toLocaleDateString(),
               returnDate: new Date(
-                vacationResponse.data.returnDate
+                vacationResponse?.data?.returnDate
               ).toLocaleDateString(),
-              message: vacationResponse.data.message || "",
+              message: vacationResponse?.data?.message || "",
               clinicalName: "Your clinician", // Use generic name to avoid additional API calls
             });
           }
@@ -76,35 +76,49 @@ const ClientDashboard = () => {
 
   return (
     <>
-            <div className=" p-4 py-6">
+      <div className=" p-4 py-6">
 
-      {/* Vacation Mode Alert - shown only if enabled */}
-      <div className="mt-3">
-      {vacationMode.enabled && (
-        <VacationModeAlert
-          clinicalName={vacationMode.clinicalName}
-          startDate={vacationMode.startDate}
-          returnDate={vacationMode.returnDate}
-          message={vacationMode.message}
-        />
-      )}
-      </div>
-   
+        {/* Vacation Mode Alert - shown only if enabled */}
+        <div className="mt-3">
+          {vacationMode?.enabled && (
+            <VacationModeAlert
+              clinicalName={vacationMode?.clinicalName}
+              startDate={vacationMode?.startDate}
+              returnDate={vacationMode?.returnDate}
+              message={vacationMode?.message}
+            />
+          )}
+        </div>
 
-      {/* Stats Section */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* CAITA Usage Chart */}
-        <div className="col-span-1 md:col-span-2">
-          <LineChart
-            weeklyStats={stats?.data?.weeklyCAITAStats || []}
-            loading={loading}
-          />
+
+         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+           <div className="col-span-1 md:col-span-2">
+            <LineChart
+              weeklyStats={stats?.data?.weeklyCAITAStats || []}
+              loading={loading}
+            />
+          </div>
+          <div className="col-span-1 md:col-span-2">
+            <LineChart
+              weeklyStats={[
+                { day: "Mon", usage: 0 },
+                { day: "Tue", usage: 1 },
+                { day: "Wed", usage: 2 },
+                { day: "Thu", usage: 3 },
+                { day: "Fri", usage: 4 },
+                { day: "Sat", usage: 2 },
+                { day: "Sun", usage: 1 },
+              ]}
+              loading={false}
+              customYAxisLabels={["😭", "😢", "😐", "😊", "😄"]}
+              chartType="mood"
+            />
+          </div>
+        </div>
+        <div className="mt-6">
+          <MoodTracker />
         </div>
       </div>
-    <div className="mt-6">
-      <MoodTracker/>
-    </div>
-    </div>
     </>
   );
 };
