@@ -10,6 +10,7 @@ import {
   ROUTE_CLINICIANS,
   ROUTE_VIEW_DETAILS,
   ROUTE_REQUESTS,
+  ROUTE_MOOD_HISTORY,
 } from "../../routes/Constants";
 import {
   CaitaChat,
@@ -21,6 +22,7 @@ import {
   PractitionerIcon,
   VacationModeIcon,
   RequestsIcon,
+  MoodHistoryIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -100,6 +102,17 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
+
+        ...(userRole !== "CLINICAL"
+          ? [
+              {
+                id: " mood-history",
+                label: " Mood istory",
+                link: ROUTE_MOOD_HISTORY,
+                icon: MoodHistoryIcon,
+              },
+            ]
+          : []),
       ...(userRole !== "CLIENT"
         ? [
             {
