@@ -265,6 +265,14 @@ export const AppRoutes = () => {
         />
 
         <Route
+          path={ROUTE_VIEW_DETAILS_REQUEST}
+          element={
+            <DashboardLayout>
+              <ViewDetailsRequests />
+            </DashboardLayout>
+          }
+        />
+          <Route
           path={ROUTE_MOOD_HISTORY}
           element={
             <DashboardLayout>
