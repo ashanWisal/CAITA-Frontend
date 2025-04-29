@@ -1,2 +1,1 @@
-
-export {default as moodHistory } from './MoodHistory';
+export { default as moodHistory } from './MoodHistory';

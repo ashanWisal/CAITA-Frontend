@@ -1,6 +1,5 @@
 import BaseApi from "@api/baseApi";
 import { CreateClientDto } from "../dtos/Client.dto";
-import { DashboardStatsResponse } from "@pages/Dashboard/types/dashboard.types";
 
 export class ClientApi extends BaseApi {
   private baseUrl: string = "clients";
