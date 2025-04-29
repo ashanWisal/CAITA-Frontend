@@ -10,6 +10,7 @@ import {
   ROUTE_CLINICIANS,
   ROUTE_VIEW_DETAILS,
   ROUTE_REQUESTS,
+  ROUTE_MOOD_HISTORY,
 } from "../../routes/Constants";
 import {
   CaitaChat,
@@ -100,6 +101,17 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
+
+        ...(userRole !== "CLINICAL"
+          ? [
+              {
+                id: " mood-history",
+                label: " Mood istory",
+                link: ROUTE_MOOD_HISTORY,
+                icon: ClinicainIcon,
+              },
+            ]
+          : []),
       ...(userRole !== "CLIENT"
         ? [
             {

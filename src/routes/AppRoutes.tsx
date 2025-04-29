@@ -30,6 +30,7 @@ import {
   ROUTE_FEATURES,
   ROUTE_HOME,
   ROUTE_LOGIN,
+  ROUTE_MOOD_HISTORY,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_PRACTITIONER,
   ROUTE_PRACTITIONERS_DETAILS,
@@ -54,6 +55,7 @@ import Clinicians from "@pages/clinicians/Clinicians";
 import ViewDetailsRequests from "@pages/ViewRequestClinician/ViewDtetailsRequest";
 import ViewClinicalDetails from "@pages/ViewDetailsClinicians/ViewDetailsClinicians";
 import { AdminProfile } from "@pages/AdminProfile";
+import MoodHistory from "@pages/moodHistory/MoodHistory";
 
 export const AppRoutes = () => {
   const userInfo = useSelector(
@@ -263,10 +265,10 @@ export const AppRoutes = () => {
         />
 
         <Route
-          path={ROUTE_VIEW_DETAILS_REQUEST}
+          path={ROUTE_MOOD_HISTORY}
           element={
             <DashboardLayout>
-              <ViewDetailsRequests />
+              <MoodHistory />
             </DashboardLayout>
           }
         />
