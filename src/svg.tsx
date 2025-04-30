@@ -1386,3 +1386,25 @@ export const MoodHistoryIcon = ({ color }: { color: string }) => {
     </svg>
   );
 };
+
+
+export const PinkCircleIcon = ({ color }: { color: string }) => {
+  return (
+    <svg
+      width="45"
+      height="30"
+      viewBox="0 0 50 50"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        cx="25"
+        cy="25"
+        r="25"
+        stroke={color}
+        strokeWidth="2"
+        fill="#D291BC"
+      />
+    </svg>
+  );
+};

@@ -106,7 +106,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         ...(userRole !== "CLINICAL"
           ? [
               {
-                id: "mood-history",
+                id: " mood-history",
                 label: " Mood History",
                 link: ROUTE_MOOD_HISTORY,
                 icon: MoodHistoryIcon,
