@@ -1,32 +1,32 @@
-import { Link, useLocation } from "react-router-dom";
 import CAITA_logo from "@assets/Images/CAITA_logo.svg";
-import {
-  ROUTE_DASHBOARD,
-  ROUTE_VACATION_MODE,
-  ROUTE_NOTIFICATION_SETTING,
-  ROUTE_CLIENTS,
-  ROUTE_PRACTITIONER,
-  ROUTE_CAITA_CHAT,
-  ROUTE_CLINICIANS,
-  ROUTE_VIEW_DETAILS,
-  ROUTE_REQUESTS,
-  ROUTE_MOOD_HISTORY,
-} from "../../routes/Constants";
+import { RootState } from "@redux/store";
 import {
   CaitaChat,
   ClientsIcon,
   ClinicainIcon,
   DashBoardIcon,
   MenuIcon,
+  MoodHistoryIcon,
   NotificationSettingsIcon,
   PractitionerIcon,
-  VacationModeIcon,
   RequestsIcon,
-  MoodHistoryIcon,
+  VacationModeIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "@redux/store";
+import { Link, useLocation } from "react-router-dom";
+import {
+  ROUTE_CAITA_CHAT,
+  ROUTE_CLIENTS,
+  ROUTE_CLINICIANS,
+  ROUTE_DASHBOARD,
+  ROUTE_MOOD_HISTORY,
+  ROUTE_NOTIFICATION_SETTING,
+  ROUTE_PRACTITIONER,
+  ROUTE_REQUESTS,
+  ROUTE_VACATION_MODE
+} from "../../routes/Constants";
+import { UserRoleEnum } from "@utils/user-enum";
 
 interface MenuItem {
   id: string;
@@ -49,6 +49,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
   const userRole = useSelector(
     (state: RootState) => state.user_store?.user_info.role
   );
+
 
   const getMenuItems = (): MenuItem[] => {
     if (userRole === "SUPER_ADMIN") {
@@ -82,7 +83,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         link: ROUTE_DASHBOARD,
         icon: DashBoardIcon,
       },
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
             {
               id: "clients",
@@ -103,7 +104,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           ]
         : []),
 
-        ...(userRole !== "CLINICAL"
+        ...(userRole !== UserRoleEnum.CLINICAL
           ? [
               {
                 id: "mood-history",
@@ -113,7 +114,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
               },
             ]
           : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
             {
               id: "practitioner",
@@ -123,7 +124,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
             {
               id: "vacation-mode",
@@ -133,7 +134,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
             {
               id: "notification-setting",
