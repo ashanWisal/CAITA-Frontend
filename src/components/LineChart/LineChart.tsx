@@ -345,12 +345,12 @@ export const LineChart = ({
       height={450}
     />
 
-    {chartType === "mood" && (
+    {/* {chartType === "mood" && (
       <div className="mt-4 text-center text-[#B22222] text-sm font-medium">
         Your mood has been lower recently <br />
         Base on your last 7 days check-Inn
       </div>
-    )}
+    )} */}
   </div>
   )
 };
