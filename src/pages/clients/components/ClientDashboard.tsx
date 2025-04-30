@@ -9,6 +9,7 @@ import VacationModeAlert from "./VacationModeAlert";
 import clinicalApi from "@api/clinicalApi";
 import { Header } from "@components/Header";
 import MoodTracker from "@components/MoodTracker/MoodTracker";
+import { MoodApi } from "@api/moodApi"; // 👈 Mood API import
 
 const ClientDashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -20,21 +21,23 @@ const ClientDashboard = () => {
     clinicalName: "",
   });
   const [stats, setStats] = useState<DashboardStatsResponse | null>(null);
+  const [moodStats, setMoodStats] = useState<{ day: string; usage: number }[]>([]); // 👈 Mood stats state
 
-  // Get current user data from Redux store
   const currentUser = useSelector(
     (state: RootState) => state.user_store?.user_info
   );
   const clinicalId = currentUser?.user?.clinicalId;
+
   const vacationModeApi = new VacationModeApi();
   const ClinicalApi = new clinicalApi();
+  const moodApi = new MoodApi(); // 👈 Initialize MoodApi
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
 
-        // Fetch dashboard stats
+        // Fetch general dashboard stats
         const statsResponse = await ClinicalApi.getClientDashboardStats();
         if (statsResponse?.success) {
           setStats(statsResponse);
@@ -42,24 +45,31 @@ const ClientDashboard = () => {
           toast.error(statsResponse?.message || "Failed to load dashboard data");
         }
 
-        // Check if client has a clinical user, but don't try to fetch clinician details
+        // Fetch mood stats
+        const moodStatsResponse = await moodApi.getWeeklyMoodStats();
+        if (moodStatsResponse?.success) {
+          const normalizedMoodStats = moodStatsResponse.data.weeklyStats.map(
+            (entry: { day: string; usage: number | null }) => ({
+              day: entry.day,
+              usage: entry.usage ?? 0, // Convert null to 0
+            })
+          );
+          setMoodStats(normalizedMoodStats);
+        } else {
+          toast.error(moodStatsResponse?.message || "Failed to load mood stats");
+        }
+
+        // Vacation mode settings
         if (clinicalId) {
-          // Only fetch vacation mode settings, don't try to get clinician details
-          const vacationResponse =
-            await vacationModeApi.getVacationModeSettings(clinicalId);
+          const vacationResponse = await vacationModeApi.getVacationModeSettings(clinicalId);
 
           if (vacationResponse.success && vacationResponse.data) {
-            // Just use "Your clinician" instead of trying to get the actual name
             setVacationMode({
               enabled: vacationResponse?.data?.enabled,
-              startDate: new Date(
-                vacationResponse?.data?.startDate
-              ).toLocaleDateString(),
-              returnDate: new Date(
-                vacationResponse?.data?.returnDate
-              ).toLocaleDateString(),
+              startDate: new Date(vacationResponse?.data?.startDate).toLocaleDateString(),
+              returnDate: new Date(vacationResponse?.data?.returnDate).toLocaleDateString(),
               message: vacationResponse?.data?.message || "",
-              clinicalName: "Your clinician", // Use generic name to avoid additional API calls
+              clinicalName: "Your clinician",
             });
           }
         }
@@ -76,8 +86,7 @@ const ClientDashboard = () => {
 
   return (
     <>
-      <div className=" p-4 py-6">
-
+      <div className="p-4 py-6">
         {/* Vacation Mode Alert - shown only if enabled */}
         <div className="mt-3">
           {vacationMode?.enabled && (
@@ -90,31 +99,28 @@ const ClientDashboard = () => {
           )}
         </div>
 
-
-         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-           <div className="col-span-1 md:col-span-2">
+        {/* Charts Section */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* General Dashboard Stats Chart (if any) */}
+          <div className="col-span-1 md:col-span-2">
             <LineChart
               weeklyStats={stats?.data?.weeklyCAITAStats || []}
               loading={loading}
             />
           </div>
+
+          {/* Mood Stats Chart */}
           <div className="col-span-1 md:col-span-2">
             <LineChart
-              weeklyStats={[
-                { day: "Mon", usage: 0 },
-                { day: "Tue", usage: 1 },
-                { day: "Wed", usage: 2 },
-                { day: "Thu", usage: 3 },
-                { day: "Fri", usage: 4 },
-                { day: "Sat", usage: 2 },
-                { day: "Sun", usage: 1 },
-              ]}
-              loading={false}
+              weeklyStats={moodStats}
+              loading={loading}
               customYAxisLabels={["😭", "😢", "😐", "😊", "😄"]}
               chartType="mood"
             />
           </div>
         </div>
+
+        {/* Mood Tracker Modal */}
         <div className="mt-6">
           <MoodTracker />
         </div>
