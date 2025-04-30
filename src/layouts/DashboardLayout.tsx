@@ -80,6 +80,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           return "Clinicians";
         case "profile":
           return "Profile";
+          case "mood-history":
+            return "Mood History";
         default:
           return 'Requests';
       }
