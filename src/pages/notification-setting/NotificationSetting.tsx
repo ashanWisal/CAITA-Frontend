@@ -95,9 +95,6 @@ const NotificationsSettings = () => {
 
   return (
     <>
-      {/* <div className="p-2 border-b-[0.5px] border-[#111827]/10 bg-white">
-        <Header isSearchBar={false} title={"Notification Settings"} />
-      </div> */}
       <div className="p-6 mx-auto">
         {isLoading && <div className="text-center">Loading settings...</div>}
 

@@ -86,7 +86,7 @@ const MoodTrackerModal = () => {
       <div className="relative w-full max-w-md bg-white rounded-xl shadow-2xl p-6">
         <button 
           onClick={handleClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+          className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 focus:outline-none cursor-pointer"
         >
           <X className="h-6 w-6" />
         </button>
@@ -128,7 +128,10 @@ const MoodTrackerModal = () => {
         <div className="flex justify-end">
           <button
             onClick={handleSave}
-            className="bg-gradient-to-r from-purple-600 to-red-500 text-white px-6 py-3 rounded-lg flex items-center"
+            className="bg-gradient-to-r from-purple-600 to-red-500 text-white 
+              px-6 py-3 rounded-lg flex items-center 
+              transition transform hover:scale-105 focus:outline-none 
+              focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 cursor-pointer"
           >
             <svg
               className="h-5 w-5 mr-2"

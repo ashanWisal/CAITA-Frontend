@@ -8,6 +8,7 @@ import {
   PhoneIcon,
 } from "@svg";
 
+
 export const CrisisAlertData = [
   {
     name: "Melody Macy",
@@ -574,4 +575,98 @@ export const moodData = [
     moodColor: "#9c4e97",
     message: "i Had a greate Day to day",
   },
+];
+
+
+// data.ts
+export type Invoice = {
+  id: string;
+  plan: string;
+  price: string;
+  addOns: string;
+  addOnsPrice: string;
+  addOnsQuantity: string | number;
+  total: string;
+  billingDate: string;
+  status: 'Paid' | 'Pending';
+};
+
+export const invoiceData: Invoice[] = [
+  {
+    id: "#23456",
+    plan: "Premier Plan",
+    price: "$399.00",
+    addOns: "Additional Practitioner Accounts",
+    addOnsPrice: "$60.00",
+    addOnsQuantity: 2,
+    total: "$219.00",
+    billingDate: "23 Jan 2023",
+    status: "Paid"
+  },
+  {
+    id: "#56489",
+    plan: "Premier Plan",
+    price: "$399.00",
+    addOns: "-",
+    addOnsPrice: "-",
+    addOnsQuantity: "-",
+    total: "$99.00",
+    billingDate: "23 Feb 2023",
+    status: "Paid"
+  },
+  {
+    id: "#56489",
+    plan: "Premier Plan",
+    price: "$399.00",
+    addOns: "-",
+    addOnsPrice: "-",
+    addOnsQuantity: "-",
+    total: "$99.00",
+    billingDate: "23 Mar 2023",
+    status: "Paid"
+  },
+  {
+    id: "#98380",
+    plan: "Growth Plan",
+    price: "$99.00",
+    addOns: "Additional Practitioner Accounts",
+    addOnsPrice: "$60.00",
+    addOnsQuantity: 1,
+    total: "$159.00",
+    billingDate: "23 Apr 2023",
+    status: "Paid"
+  },
+  {
+    id: "#90394",
+    plan: "Premier Plan",
+    price: "$399.00",
+    addOns: "Additional Practitioner Accounts",
+    addOnsPrice: "$60.00",
+    addOnsQuantity: 2,
+    total: "$219.00",
+    billingDate: "23 May 2023",
+    status: "Paid"
+  },
+  {
+    id: "#929348",
+    plan: "Growth Plan",
+    price: "$99.00",
+    addOns: "Additional Practitioner Accounts",
+    addOnsPrice: "$60.00",
+    addOnsQuantity: 2,
+    total: "$219.00",
+    billingDate: "23 Jun 2023",
+    status: "Paid"
+  },
+  {
+    id: "#48394",
+    plan: "Growth Plan",
+    price: "$99.00",
+    addOns: "Additional Practitioner Accounts",
+    addOnsPrice: "$60.00",
+    addOnsQuantity: 2,
+    total: "$219.00",
+    billingDate: "23 Jul 2023",
+    status: "Pending"
+  }
 ];

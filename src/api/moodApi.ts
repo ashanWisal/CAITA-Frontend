@@ -1,4 +1,5 @@
 import BaseApi from "@api/baseApi";
+import { ReactNode } from "react";
 
 export enum MoodLevel {
     AWFUL = 0,
@@ -15,6 +16,11 @@ export interface CreateMoodDto {
 }
 
 export interface MoodHistoryItem {
+    startDate: any;
+    endDate: any;
+    hasMood: any;
+    moodColor: any;
+    message: ReactNode;
     id: string;
     clientId: string;
     level: MoodLevel;

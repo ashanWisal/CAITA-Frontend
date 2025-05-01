@@ -10,8 +10,10 @@ import {
   NotificationSettingsIcon,
   PractitionerIcon,
   RequestsIcon,
+  SubscriptionIcon,
   VacationModeIcon,
 } from "@svg";
+import { UserRoleEnum } from "@utils/user-enum";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
@@ -24,9 +26,9 @@ import {
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_PRACTITIONER,
   ROUTE_REQUESTS,
+  ROUTE_SUBSCRIPTION,
   ROUTE_VACATION_MODE
 } from "../../routes/Constants";
-import { UserRoleEnum } from "@utils/user-enum";
 
 interface MenuItem {
   id: string;
@@ -72,7 +74,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           link: ROUTE_REQUESTS,
           icon: RequestsIcon,
         },
-      
+
       ];
     }
 
@@ -85,64 +87,75 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
       },
       ...(userRole !== UserRoleEnum.CLIENT
         ? [
-            {
-              id: "clients",
-              label: "Clients",
-              link: ROUTE_CLIENTS,
-              icon: ClientsIcon,
-            },
-          ]
+          {
+            id: "clients",
+            label: "Clients",
+            link: ROUTE_CLIENTS,
+            icon: ClientsIcon,
+          },
+        ]
         : []),
       ...(userRole !== "CLINICAL"
         ? [
-            {
-              id: "caita-chat",
-              label: "CAITA Chat",
-              link: ROUTE_CAITA_CHAT,
-              icon: CaitaChat,
-            },
-          ]
+          {
+            id: "caita-chat",
+            label: "CAITA Chat",
+            link: ROUTE_CAITA_CHAT,
+            icon: CaitaChat,
+          },
+        ]
         : []),
 
-        ...(userRole !== UserRoleEnum.CLINICAL
-          ? [
-              {
-                id: "mood-history",
-                label: " Mood History",
-                link: ROUTE_MOOD_HISTORY,
-                icon: MoodHistoryIcon,
-              },
-            ]
-          : []),
-      ...(userRole !== UserRoleEnum.CLIENT
+      ...(userRole !== UserRoleEnum.CLINICAL
         ? [
-            {
-              id: "practitioner",
-              label: "Practitioner",
-              link: ROUTE_PRACTITIONER,
-              icon: PractitionerIcon,
-            },
-          ]
+          {
+            id: "mood-history",
+            label: " Mood History",
+            link: ROUTE_MOOD_HISTORY,
+            icon: MoodHistoryIcon,
+          },
+        ]
         : []),
       ...(userRole !== UserRoleEnum.CLIENT
         ? [
-            {
-              id: "vacation-mode",
-              label: "Vacation Mode",
-              link: ROUTE_VACATION_MODE,
-              icon: VacationModeIcon,
-            },
-          ]
+          {
+            id: "practitioner",
+            label: "Practitioner",
+            link: ROUTE_PRACTITIONER,
+            icon: PractitionerIcon,
+          },
+        ]
         : []),
       ...(userRole !== UserRoleEnum.CLIENT
         ? [
-            {
-              id: "notification-setting",
-              label: "Notification Setting",
-              link: ROUTE_NOTIFICATION_SETTING,
-              icon: NotificationSettingsIcon,
-            },
-          ]
+          {
+            id: "vacation-mode",
+            label: "Vacation Mode",
+            link: ROUTE_VACATION_MODE,
+            icon: VacationModeIcon,
+          },
+        ]
+        : []),
+      ...(userRole !== UserRoleEnum.CLIENT
+        ? [
+          {
+            id: "notification-setting",
+            label: "Notification Setting",
+            link: ROUTE_NOTIFICATION_SETTING,
+            icon: NotificationSettingsIcon,
+          },
+        ]
+        : []),
+
+      ...(userRole !== "CLIENT"
+        ? [
+          {
+            id: "Subscription & Billing",
+            label: "Subscription & Billing",
+            link: ROUTE_SUBSCRIPTION,
+            icon: SubscriptionIcon,
+          },
+        ]
         : []),
     ];
   };
@@ -177,11 +190,10 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         {baseMenuItems.map((item) => (
           <Link key={item?.id} to={item?.link || ""}>
             <div
-              className={`flex items-center py-3 px-6 text-sm cursor-pointer transition-colors duration-300 ${
-                location?.pathname === item?.link
-                  ? "text-[#3C2998] border-r-4 border-[#3C2998] bg-purple-50 font-semibold"
-                  : "text-gray-600 hover:text-[#3C2998] hover:bg-gray-50"
-              }`}
+              className={`flex items-center py-3 px-6 text-sm cursor-pointer transition-colors duration-300 ${location?.pathname === item?.link
+                ? "text-[#3C2998] border-r-4 border-[#3C2998] bg-purple-50 font-semibold"
+                : "text-gray-600 hover:text-[#3C2998] hover:bg-gray-50"
+                }`}
             >
               <div className="h-5 w-5 mr-3 flex items-center justify-center">
                 {item?.icon && (
