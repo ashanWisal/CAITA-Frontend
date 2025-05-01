@@ -1,7 +1,7 @@
-import React, { useState } from "react";
-import credit_card from "@assets/images/credit-card.svg";
-import visa from "@assets/images/visa.svg";
+import credit_card from "@assets/Images/credit-card.svg";
+import visa from "@assets/Images/visa.svg";
 import { CrossIcon } from "@svg";
+import { useState } from "react";
 
 const ChangeCardModal = ({ onClose }: any) => {
   const [cardHolderName, setCardHolderName] = useState("");
@@ -27,7 +27,7 @@ const ChangeCardModal = ({ onClose }: any) => {
             onClick={onClose}
             className="text-gray-500 hover:text-gray-700 cursor-pointer"
           >
-           <CrossIcon/>
+            <CrossIcon />
           </button>
         </div>
 

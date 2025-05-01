@@ -47,8 +47,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     userRole === "CLINICAL"
       ? user?.full_name || "User"
       : `${user?.firstName || ""} ${user?.lastName || ""}`.trim() ||
-        `${user?.practice_name || ""}` ||
-        "User";
+      `${user?.practice_name || ""}` ||
+      "User";
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -80,13 +80,10 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           return "Clinicians";
         case "profile":
           return "Profile";
-<<<<<<< Updated upstream
-          case "mood-history":
-            return "Mood History";
-=======
-          case "subscription":
+        case "mood-history":
+          return "Mood History";
+        case "subscription":
           return "Subscription & Billing";
->>>>>>> Stashed changes
         default:
           return 'Requests';
       }
@@ -141,9 +138,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     <div className={`flex flex-col w-full  bg-[#F6F6F6] min-h-screen`}>
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full transition-all transform z-30 ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0 ${isSidebarOpen ? "md:w-[260px]" : "md:w-0"}`}
+        className={`fixed top-0 left-0 h-full transition-all transform z-30 ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } md:translate-x-0 ${isSidebarOpen ? "md:w-[260px]" : "md:w-0"}`}
       >
         <SideBar toggleSidebar={toggleSidebar} />
       </div>
@@ -158,9 +154,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
 
       {/* Main content area */}
       <div
-        className={`flex-1 transition-all ${
-          isSidebarOpen ? "md:ml-[250px]" : "md:ml-0"
-        }`}
+        className={`flex-1 transition-all ${isSidebarOpen ? "md:ml-[250px]" : "md:ml-0"
+          }`}
       >
         {/* Unified header */}
         <div className="p-4 border-b border-gray-200 bg-white">
