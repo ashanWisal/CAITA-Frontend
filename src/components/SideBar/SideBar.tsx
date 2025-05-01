@@ -11,6 +11,7 @@ import {
   ROUTE_VIEW_DETAILS,
   ROUTE_REQUESTS,
   ROUTE_MOOD_HISTORY,
+  ROUTE_SUBSCRIPTION,
 } from "../../routes/Constants";
 import {
   CaitaChat,
@@ -23,6 +24,7 @@ import {
   VacationModeIcon,
   RequestsIcon,
   MoodHistoryIcon,
+  SubscriptionIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
@@ -143,6 +145,17 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
             },
           ]
         : []),
+
+        ...(userRole !== "CLIENT"
+          ? [
+              {
+                id: "Subscription & Billing",
+                label: "Subscription & Billing",
+                link: ROUTE_SUBSCRIPTION,
+                icon: SubscriptionIcon,
+              },
+            ]
+          : []),
     ];
   };
 

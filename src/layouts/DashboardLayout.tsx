@@ -72,16 +72,21 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           return "Practitioners";
         case "caita-chat":
           return "Caita Chat";
-        case "vacation-mode":
+        case "vacationmode":
           return "Vacation Mode";
-        case "notification-setting":
+        case "notificationsetting":
           return "Notification Settings";
         case "clinicians":
           return "Clinicians";
         case "profile":
           return "Profile";
+<<<<<<< Updated upstream
           case "mood-history":
             return "Mood History";
+=======
+          case "subscription":
+          return "Subscription & Billing";
+>>>>>>> Stashed changes
         default:
           return 'Requests';
       }
