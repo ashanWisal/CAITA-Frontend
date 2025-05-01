@@ -1,11 +1,10 @@
+import StripeWrapper from "@components/common/stripe/StripeWrapper";
 import React, { useState } from "react";
+import InvoiceTable from "./components/InvoiceTable";
 import PayementCards from "./components/PayementCards";
-import { BaseDataTable } from "@components/BaseDataTable";
-import InvoiceData from "./components/InvoiceData";
-import { invoiceData } from "@data/data";
 
-const Subscription = () => {
-  const [showPricing, setShowPricing] = useState(false); // Lifted showPricing state
+const Subscription: React.FC = () => {
+  const [showPricing, setShowPricing] = useState(false);
 
   const togglePricing = () => {
     setShowPricing((prev) => !prev);
@@ -13,7 +12,9 @@ const Subscription = () => {
 
   return (
     <div className="p-8">
-      <PayementCards showPricing={showPricing} togglePricing={togglePricing} />
+      <StripeWrapper>
+        <PayementCards showPricing={showPricing} togglePricing={togglePricing} />
+      </StripeWrapper>
 
       {!showPricing && (
         <div className="mt-8">
@@ -24,67 +25,7 @@ const Subscription = () => {
         </div>
       )}
 
-      {!showPricing && (
-        <div className="mt-8">
-          <div className="overflow-x-auto flex-1 -mx-3 sm:mx-0">
-            <div className="min-w-full">
-              <BaseDataTable
-                customStyles={{
-                  headRow: {
-                    style: {
-                      background: "#FCFCFC",
-                      color: "#78829D",
-                      borderRadius: "5px",
-                      fontSize: "12px",
-                      fontWeight: "500",
-                    },
-                  },
-                  headCells: {
-                    style: {
-                      borderRight: "1px solid #d1d5db",
-                      padding: "8px 4px",
-                      "&:last-child": {
-                        borderRight: "none",
-                      },
-                    },
-                  },
-                  cells: {
-                    style: {
-                      borderRight: "1px solid #d1d5db",
-                      padding: "8px 4px",
-                      fontSize: "12px",
-                      "&:last-child": {
-                        borderRight: "none",
-                      },
-                    },
-                  },
-                  pagination: {
-                    style: {
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      borderTopStyle: "solid",
-                      borderTopWidth: "1px",
-                      borderTopColor: "#e5e7eb",
-                      padding: "12px 4px",
-                    },
-                  },
-                }}
-                columns={InvoiceData()}
-                data={invoiceData}
-                pagination
-                paginationServer
-                progressPending={false}
-                paginationTotalRows={invoiceData.length}
-                onChangePage={(page) => console.log("Page changed to:", page)}
-                onChangeRowsPerPage={(perPage) =>
-                  console.log("Rows per page changed to:", perPage)
-                }
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      {!showPricing && <InvoiceTable />}
     </div>
   );
 };
