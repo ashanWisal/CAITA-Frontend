@@ -13,6 +13,7 @@ import {
   SubscriptionIcon,
   VacationModeIcon,
 } from "@svg";
+import { UserRoleEnum } from "@utils/user-enum";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
@@ -51,6 +52,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     (state: RootState) => state.user_store?.user_info.role
   );
 
+
   const getMenuItems = (): MenuItem[] => {
     if (userRole === "SUPER_ADMIN") {
       return [
@@ -83,7 +85,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         link: ROUTE_DASHBOARD,
         icon: DashBoardIcon,
       },
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
           {
             id: "clients",
@@ -104,17 +106,17 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         ]
         : []),
 
-      ...(userRole !== "CLINICAL"
+      ...(userRole !== UserRoleEnum.CLINICAL
         ? [
           {
-            id: " mood-history",
+            id: "mood-history",
             label: " Mood History",
             link: ROUTE_MOOD_HISTORY,
             icon: MoodHistoryIcon,
           },
         ]
         : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
           {
             id: "practitioner",
@@ -124,7 +126,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
         : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
           {
             id: "vacation-mode",
@@ -134,7 +136,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           },
         ]
         : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== UserRoleEnum.CLIENT
         ? [
           {
             id: "notification-setting",
@@ -189,8 +191,8 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           <Link key={item?.id} to={item?.link || ""}>
             <div
               className={`flex items-center py-3 px-6 text-sm cursor-pointer transition-colors duration-300 ${location?.pathname === item?.link
-                  ? "text-[#3C2998] border-r-4 border-[#3C2998] bg-purple-50 font-semibold"
-                  : "text-gray-600 hover:text-[#3C2998] hover:bg-gray-50"
+                ? "text-[#3C2998] border-r-4 border-[#3C2998] bg-purple-50 font-semibold"
+                : "text-gray-600 hover:text-[#3C2998] hover:bg-gray-50"
                 }`}
             >
               <div className="h-5 w-5 mr-3 flex items-center justify-center">

@@ -19,17 +19,25 @@ interface ClinicianFilter {
   end_date?: string;
 }
 
+
+enum tabTypeEnum{
+  ALL="all",
+  ACTIVE="active",
+  IN_ACTIVE="inactive"
+}
+
 const Clinicians = () => {
-  const [activeTab, setActiveTab] = useState<"all" | "active" | "inactive">(
-    "all"
-  );
-  const [clinicians, setClinicians] = useState<ClinicalDto[]>([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [page, setPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [page, setPage] = useState<number>(1);
   const [page_size, setPageSize] = useState(10);
   const [totalRows, setTotalRows] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
-  const [isLoading, setIsLoading] = useState(false);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [activeTab, setActiveTab] = useState<tabTypeEnum>(
+    tabTypeEnum.ALL
+  );
+  const [clinicians, setClinicians] = useState<ClinicalDto[]>([]);
+
   const [dateRange, setDateRange] = useState<Date[]>([]);
 
   // Modal state
@@ -43,10 +51,10 @@ const Clinicians = () => {
   const adminApi = new AdminApi();
   const navigate = useNavigate();
 
-  const tabs: { key: "all" | "active" | "inactive"; label: string }[] = [
-    { key: "all", label: "All Clinicians" },
-    { key: "active", label: "Active" },
-    { key: "inactive", label: "Inactive" },
+  const tabs: { key: tabTypeEnum; label: string }[] = [
+    { key: tabTypeEnum.ALL, label: "All Clinicians" },
+    { key: tabTypeEnum.ACTIVE, label: "Active" },
+    { key:  tabTypeEnum.IN_ACTIVE, label: "Inactive" },
   ];
 
   const fetchClinical = async () => {
@@ -111,7 +119,7 @@ const Clinicians = () => {
     setPage(1); // Reset to first page when search changes
   };
 
-  const handleTabChange = (tab: "all" | "active" | "inactive") => {
+  const handleTabChange = (tab: tabTypeEnum) => {
     setActiveTab(tab);
     setPage(1); // Reset to first page when tab changes
   };
@@ -135,7 +143,7 @@ const Clinicians = () => {
   const handleClearFilters = () => {
     setSearchTerm("");
     setDateRange([]);
-    setActiveTab("all");
+    setActiveTab(tabTypeEnum.ALL);
     setPage(1);
   };
 
@@ -225,7 +233,7 @@ const Clinicians = () => {
                 name="status"
                 className="font-weight-400 text-[14px] text-[#78829D] w-full"
                 onChange={(e) => {
-                  const value = e.target.value as "all" | "active" | "inactive";
+                  const value = e.target.value as tabTypeEnum;
                   handleTabChange(value);
                 }}
                 value={activeTab}
