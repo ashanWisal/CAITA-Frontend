@@ -1,34 +1,33 @@
-import { Link, useLocation } from "react-router-dom";
 import CAITA_logo from "@assets/Images/CAITA_logo.svg";
-import {
-  ROUTE_DASHBOARD,
-  ROUTE_VACATION_MODE,
-  ROUTE_NOTIFICATION_SETTING,
-  ROUTE_CLIENTS,
-  ROUTE_PRACTITIONER,
-  ROUTE_CAITA_CHAT,
-  ROUTE_CLINICIANS,
-  ROUTE_VIEW_DETAILS,
-  ROUTE_REQUESTS,
-  ROUTE_MOOD_HISTORY,
-  ROUTE_SUBSCRIPTION,
-} from "../../routes/Constants";
+import { RootState } from "@redux/store";
 import {
   CaitaChat,
   ClientsIcon,
   ClinicainIcon,
   DashBoardIcon,
   MenuIcon,
+  MoodHistoryIcon,
   NotificationSettingsIcon,
   PractitionerIcon,
-  VacationModeIcon,
   RequestsIcon,
-  MoodHistoryIcon,
   SubscriptionIcon,
+  VacationModeIcon,
 } from "@svg";
 import { JSX } from "react";
 import { useSelector } from "react-redux";
-import { RootState } from "@redux/store";
+import { Link, useLocation } from "react-router-dom";
+import {
+  ROUTE_CAITA_CHAT,
+  ROUTE_CLIENTS,
+  ROUTE_CLINICIANS,
+  ROUTE_DASHBOARD,
+  ROUTE_MOOD_HISTORY,
+  ROUTE_NOTIFICATION_SETTING,
+  ROUTE_PRACTITIONER,
+  ROUTE_REQUESTS,
+  ROUTE_SUBSCRIPTION,
+  ROUTE_VACATION_MODE
+} from "../../routes/Constants";
 
 interface MenuItem {
   id: string;
@@ -73,7 +72,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
           link: ROUTE_REQUESTS,
           icon: RequestsIcon,
         },
-      
+
       ];
     }
 
@@ -86,76 +85,76 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
       },
       ...(userRole !== "CLIENT"
         ? [
-            {
-              id: "clients",
-              label: "Clients",
-              link: ROUTE_CLIENTS,
-              icon: ClientsIcon,
-            },
-          ]
+          {
+            id: "clients",
+            label: "Clients",
+            link: ROUTE_CLIENTS,
+            icon: ClientsIcon,
+          },
+        ]
         : []),
       ...(userRole !== "CLINICAL"
         ? [
-            {
-              id: "caita-chat",
-              label: "CAITA Chat",
-              link: ROUTE_CAITA_CHAT,
-              icon: CaitaChat,
-            },
-          ]
+          {
+            id: "caita-chat",
+            label: "CAITA Chat",
+            link: ROUTE_CAITA_CHAT,
+            icon: CaitaChat,
+          },
+        ]
         : []),
 
-        ...(userRole !== "CLINICAL"
-          ? [
-              {
-                id: "mood-history",
-                label: " Mood History",
-                link: ROUTE_MOOD_HISTORY,
-                icon: MoodHistoryIcon,
-              },
-            ]
-          : []),
-      ...(userRole !== "CLIENT"
+      ...(userRole !== "CLINICAL"
         ? [
-            {
-              id: "practitioner",
-              label: "Practitioner",
-              link: ROUTE_PRACTITIONER,
-              icon: PractitionerIcon,
-            },
-          ]
+          {
+            id: " mood-history",
+            label: " Mood History",
+            link: ROUTE_MOOD_HISTORY,
+            icon: MoodHistoryIcon,
+          },
+        ]
         : []),
       ...(userRole !== "CLIENT"
         ? [
-            {
-              id: "vacation-mode",
-              label: "Vacation Mode",
-              link: ROUTE_VACATION_MODE,
-              icon: VacationModeIcon,
-            },
-          ]
+          {
+            id: "practitioner",
+            label: "Practitioner",
+            link: ROUTE_PRACTITIONER,
+            icon: PractitionerIcon,
+          },
+        ]
         : []),
       ...(userRole !== "CLIENT"
         ? [
-            {
-              id: "notification-setting",
-              label: "Notification Setting",
-              link: ROUTE_NOTIFICATION_SETTING,
-              icon: NotificationSettingsIcon,
-            },
-          ]
+          {
+            id: "vacation-mode",
+            label: "Vacation Mode",
+            link: ROUTE_VACATION_MODE,
+            icon: VacationModeIcon,
+          },
+        ]
+        : []),
+      ...(userRole !== "CLIENT"
+        ? [
+          {
+            id: "notification-setting",
+            label: "Notification Setting",
+            link: ROUTE_NOTIFICATION_SETTING,
+            icon: NotificationSettingsIcon,
+          },
+        ]
         : []),
 
-        ...(userRole !== "CLIENT"
-          ? [
-              {
-                id: "Subscription & Billing",
-                label: "Subscription & Billing",
-                link: ROUTE_SUBSCRIPTION,
-                icon: SubscriptionIcon,
-              },
-            ]
-          : []),
+      ...(userRole !== "CLIENT"
+        ? [
+          {
+            id: "Subscription & Billing",
+            label: "Subscription & Billing",
+            link: ROUTE_SUBSCRIPTION,
+            icon: SubscriptionIcon,
+          },
+        ]
+        : []),
     ];
   };
 
@@ -189,11 +188,10 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
         {baseMenuItems.map((item) => (
           <Link key={item?.id} to={item?.link || ""}>
             <div
-              className={`flex items-center py-3 px-6 text-sm cursor-pointer transition-colors duration-300 ${
-                location?.pathname === item?.link
+              className={`flex items-center py-3 px-6 text-sm cursor-pointer transition-colors duration-300 ${location?.pathname === item?.link
                   ? "text-[#3C2998] border-r-4 border-[#3C2998] bg-purple-50 font-semibold"
                   : "text-gray-600 hover:text-[#3C2998] hover:bg-gray-50"
-              }`}
+                }`}
             >
               <div className="h-5 w-5 mr-3 flex items-center justify-center">
                 {item?.icon && (
