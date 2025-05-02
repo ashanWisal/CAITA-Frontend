@@ -1,4 +1,6 @@
-import { PlanType, BillingCycle } from "../types/subscription.types";
+// import { PlanType, BillingCycle } from "../types/subscription.types";
+
+import { BillingCycle, PlanType } from "@pages/Subscription/types/index.types";
 
 /**
  * Calculate the base price of a plan based on plan type and billing cycle

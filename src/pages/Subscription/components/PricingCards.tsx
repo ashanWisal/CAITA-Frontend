@@ -8,7 +8,6 @@ import CardForm from "./CardForm";
 import PaymentSummary from './PaymentSummary';
 import PlanCard from "./PlanCard";
 
-
 // Plan feature sets
 const essentialsFeatures = [
   { text: "1 Practitioner Account" },
@@ -55,11 +54,10 @@ const PricingCards: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [processingPayment, setProcessingPayment] = useState(false);
-  const subscriptionApi = new SubscriptionApi();
 
+  const subscriptionApi = new SubscriptionApi();
   const stripe = useStripe();
 
-  // Fetch current subscription on component mount
   useEffect(() => {
     const fetchSubscription = async () => {
       try {
@@ -74,7 +72,6 @@ const PricingCards: React.FC = () => {
           });
         }
       } catch (err: any) {
-        // No subscription yet is not an error
         console.log("No active subscription found or error:", err);
       } finally {
         setLoading(false);
@@ -109,7 +106,6 @@ const PricingCards: React.FC = () => {
 
     try {
       if (currentSubscription) {
-        // Update existing subscription
         const response = await subscriptionApi.updateSubscription({
           planType: selectedPlan,
           billingCycle,
@@ -121,7 +117,6 @@ const PricingCards: React.FC = () => {
           throw new Error(response.message);
         }
       } else {
-        // Create new subscription
         const response = await subscriptionApi.createSubscription({
           planType: selectedPlan,
           billingCycle,
@@ -134,7 +129,6 @@ const PricingCards: React.FC = () => {
           throw new Error(response.message);
         }
 
-        // If there's a pending payment that requires confirmation
         if (response.data.clientSecret && stripe) {
           const { error } = await stripe.confirmCardPayment(response.data.clientSecret);
           if (error) {
@@ -178,16 +172,12 @@ const PricingCards: React.FC = () => {
   }
 
   return (
-    <div>
+    <div className="max-w-7xl mx-auto md:px-4">
       {!showPaymentSummary ? (
         <div>
-          <BillingCycle
-            selected={billingCycle}
-            onChange={handleBillingCycleChange}
-          />
+          <BillingCycle selected={billingCycle} onChange={handleBillingCycleChange} />
 
-          <div className="flex flex-col md:flex-row justify-center items-center gap-11 p-8">
-            {/* Essentials Plan Card */}
+          <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 md:p-6 rounded-[24px]" >
             <PlanCard
               planType={PlanType.ESSENTIALS}
               billingCycle={billingCycle}
@@ -198,19 +188,17 @@ const PricingCards: React.FC = () => {
               onSelect={handleSelectPlan}
             />
 
-            {/* Growth Plan Card */}
             <PlanCard
               planType={PlanType.GROWTH}
               billingCycle={billingCycle}
               isSelected={selectedPlan === PlanType.GROWTH}
               isPopular={true}
               name="Growth Plan"
-              description="For high-volume clinics and group practices"
+              description="For mid-sized practices"
               features={growthFeatures}
               onSelect={handleSelectPlan}
             />
 
-            {/* Premier Plan Card */}
             <PlanCard
               planType={PlanType.PREMIER}
               billingCycle={billingCycle}
@@ -226,42 +214,47 @@ const PricingCards: React.FC = () => {
             additionalClientAccounts={addOns.additionalClientAccounts}
             additionalPractitionerAccounts={addOns.additionalPractitionerAccounts}
             onChangeClientAccounts={(value) => handleAddOnChange('additionalClientAccounts', value)}
-            onChangePractitionerAccounts={(value) => handleAddOnChange('additionalPractitionerAccounts', value)}
-          />
+            onChangePractitionerAccounts={(value) => handleAddOnChange('additionalPractitionerAccounts', value)} isClientSelected={false} isPractitionerSelected={false} onSelectClient={function (): void {
+              throw new Error('Function not implemented.');
+            } } onSelectPractitioner={function (): void {
+              throw new Error('Function not implemented.');
+            } }      
+             />
 
-          <div className="flex justify-end mt-6 mb-12 px-4">
+          <div className="flex justify-end mt-8 mb-16">
             <button
               onClick={handlePaymentSummaryToggle}
-              className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2 rounded-md"
+               className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white font-normal text-[19px] py-4 px-14 rounded-xl transition-colors"
             >
               Next
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col md:flex-row justify-center items-start gap-6 p-4">
-          <div className="w-full md:w-1/2">
-            <h2 className="text-xl font-bold mb-6">Payment Information</h2>
+        <div className="flex flex-col md:flex-row justify-center items-start gap-10 py-6">
+         <div className="w-full md:w-1/2 bg-white p-6 rounded-lg shadow-md">
+  <h2 className="text-xl font-bold mb-6">Payment Information</h2>
 
-            {error && (
-              <div className="bg-red-100 text-red-700 p-4 rounded-md mb-4">
-                {error}
-              </div>
-            )}
+  {error && (
+    <div className="bg-red-100 text-red-700 p-4 rounded-md mb-4">
+      {error}
+    </div>
+  )}
 
-            <CardForm
-              onSuccess={handlePaymentMethodSubmit}
-              buttonText={currentSubscription ? "Update Subscription" : "Complete Subscription"}
-              loading={processingPayment}
-            />
+  <CardForm
+    onSuccess={handlePaymentMethodSubmit}
+    buttonText={currentSubscription ? "Update Subscription" : "Complete Subscription"}
+    loading={processingPayment}
+  />
 
-            <button
-              onClick={handlePaymentSummaryToggle}
-              className="mt-4 text-gray-600 hover:text-gray-800"
-            >
-              ← Back to Plans
-            </button>
-          </div>
+  <button
+    onClick={handlePaymentSummaryToggle}
+    className="mt-4 text-gray-600 hover:text-gray-800"
+  >
+    ← Back to Plans
+  </button>
+</div>
+
 
           <div className="w-full md:w-1/2">
             <PaymentSummary
