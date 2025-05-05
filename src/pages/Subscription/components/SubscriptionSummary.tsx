@@ -55,7 +55,7 @@ const SubscriptionSummary: React.FC<SubscriptionSummaryProps> = ({ onUpgradeClic
         </h2>
         <button
           onClick={onUpgradeClick}
-          className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white font-normal text-[14px] py-2 px-6 rounded transition-colors"
+          className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white font-normal text-[14px] py-4 px-7 rounded-xl transition-colors"
         >
           Upgrade/downgrade
         </button>
@@ -116,7 +116,7 @@ const SubscriptionSummary: React.FC<SubscriptionSummaryProps> = ({ onUpgradeClic
             <p className="text-gray-600 mb-4">No active subscription found</p>
             <button
               onClick={onUpgradeClick}
-              className="bg-purple-700 hover:bg-purple-800 text-white px-6 py-2 rounded-md text-sm"
+              className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white font-normal text-[14px] py-4 px-7 rounded-xl transition-colors"
             >
               Subscribe Now
             </button>
