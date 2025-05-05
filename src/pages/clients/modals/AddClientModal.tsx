@@ -104,38 +104,84 @@ export const AddNewClientModel = ({
         };
 
         if (edit && clientData?.id) {
-          const updatedClient = await clientApi.updateClient({
-            _id: clientData.id,
-            ...dataToSubmit,
-          });
-          toast.success("Client updated successfully!");
+          try {
+            const updatedClient = await clientApi.updateClient({
+              _id: clientData.id,
+              ...dataToSubmit,
+            });
 
-          // If the logged-in user is CLIENT, update Redux state
-          if (userRole === "CLIENT") {
-            dispatch(update(updatedClient));
+            toast.success("Client updated successfully!");
+            if (onSuccess) onSuccess();
+            onClose();
+          } catch (error: any) {
+            console.error("Error updating client:", error);
+
+            // Check for subscription errors
+            if (
+              error.response?.status === 403 &&
+              error.response?.data?.message
+            ) {
+              const errorMessage = error.response.data.message;
+              if (
+                errorMessage.includes("subscription") ||
+                errorMessage.includes("plan") ||
+                errorMessage.includes("limit")
+              ) {
+                setServerError(`Subscription Limitation: ${errorMessage}`);
+                toast.error(`Subscription Error: ${errorMessage}`, {
+                  autoClose: 5000,
+                  closeOnClick: true,
+                  position: "top-center",
+                });
+              } else {
+                setServerError(errorMessage);
+                toast.error(errorMessage);
+              }
+            } else {
+              setServerError(error.message || "Failed to update client");
+              toast.error(error.message || "Failed to update client");
+            }
           }
         } else if (userRole === "CLINICAL") {
-          await clientApi.createClient(dataToSubmit);
-          toast.success("Client created successfully!");
-        } else {
-          console.error("Error creating/updating client");
+          try {
+            await clientApi.createClient(dataToSubmit);
+            toast.success("Client created successfully!");
+            if (onSuccess) onSuccess();
+            onClose();
+          } catch (error: any) {
+            console.error("Error creating client:", error);
+
+            // Check for subscription errors
+            if (
+              error.response?.status === 403 &&
+              error.response?.data?.message
+            ) {
+              const errorMessage = error.response.data.message;
+              if (
+                errorMessage.includes("subscription") ||
+                errorMessage.includes("plan") ||
+                errorMessage.includes("limit")
+              ) {
+                setServerError(`Subscription Limitation: ${errorMessage}`);
+                toast.error(`Subscription Error: ${errorMessage}`, {
+                  autoClose: 5000,
+                  closeOnClick: true,
+                  position: "top-center",
+                });
+              } else {
+                setServerError(errorMessage);
+                toast.error(errorMessage);
+              }
+            } else {
+              setServerError(error.message || "Failed to create client");
+              toast.error(error.message || "Failed to create client");
+            }
+          }
         }
-
-        if (onSuccess) onSuccess();
-        onClose();
       } catch (error: any) {
-        console.error("Error creating/updating client:", error);
-
-        const errorMessage =
-          error.response?.data?.message ||
-          (Array.isArray(error.response?.data?.errors)
-            ? error.response?.data?.errors.join(", ")
-            : edit
-            ? "Failed to update client"
-            : "Failed to create client");
-
-        setServerError(errorMessage);
-        toast.error(errorMessage);
+        console.error("General error:", error);
+        setServerError(error.message || "An unexpected error occurred");
+        toast.error(error.message || "An unexpected error occurred");
       } finally {
         setIsSubmitting(false);
       }
@@ -217,7 +263,9 @@ export const AddNewClientModel = ({
           onClick={(e) => e?.stopPropagation()}
         >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
-            <h2 className="font-semibold text-base sm:!text-lg">Access Denied</h2>
+            <h2 className="font-semibold text-base sm:!text-lg">
+              Access Denied
+            </h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -226,7 +274,9 @@ export const AddNewClientModel = ({
             </span>
           </div>
           <div className="text-center py-4 sm:py-6">
-            <p className="text-sm sm:text-base">Only clinical and clients can edit clients.</p>
+            <p className="text-sm sm:text-base">
+              Only clinical and clients can edit clients.
+            </p>
           </div>
           <div className="flex justify-center">
             <Button
