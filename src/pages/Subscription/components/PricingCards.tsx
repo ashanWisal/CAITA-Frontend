@@ -7,6 +7,7 @@ import BillingCycle from "./BillingCycle";
 import CardForm from "./CardForm";
 import PaymentSummary from './PaymentSummary';
 import PlanCard from "./PlanCard";
+import { ArrowBigRight, ArrowRight } from 'lucide-react';
 
 // Plan feature sets
 const essentialsFeatures = [
@@ -216,44 +217,49 @@ const PricingCards: React.FC = () => {
             onChangeClientAccounts={(value) => handleAddOnChange('additionalClientAccounts', value)}
             onChangePractitionerAccounts={(value) => handleAddOnChange('additionalPractitionerAccounts', value)} isClientSelected={false} isPractitionerSelected={false} onSelectClient={function (): void {
               throw new Error('Function not implemented.');
-            } } onSelectPractitioner={function (): void {
+            }} onSelectPractitioner={function (): void {
               throw new Error('Function not implemented.');
-            } }      
-             />
+            }}
+          />
 
-          <div className="flex justify-end mt-8 mb-16">
+          <div className="flex justify-end mt-8 mb-16" >
+            <div>
             <button
               onClick={handlePaymentSummaryToggle}
-               className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white font-normal text-[19px] py-4 px-14 rounded-xl transition-colors"
+              className="mt-4 text-gray-600 hover:text-gray-800 text-[20px]"
             >
-              Next
+              Next for Payment 
             </button>
+            </div>
+            <div className='mt-5'>
+            <ArrowBigRight/>
+            </div>
           </div>
         </div>
       ) : (
         <div className="flex flex-col md:flex-row justify-center items-start gap-10 py-6">
-         <div className="w-full md:w-1/2 bg-white p-6 rounded-lg shadow-md">
-  <h2 className="text-xl font-bold mb-6">Payment Information</h2>
+          <div className="w-full md:w-1/2 bg-white p-6 rounded-lg shadow-md">
+            <h2 className="text-xl font-bold mb-6">Payment Information</h2>
 
-  {error && (
-    <div className="bg-red-100 text-red-700 p-4 rounded-md mb-4">
-      {error}
-    </div>
-  )}
+            {error && (
+              <div className="bg-red-100 text-red-700 p-4 rounded-md mb-4">
+                {error}
+              </div>
+            )}
 
-  <CardForm
-    onSuccess={handlePaymentMethodSubmit}
-    buttonText={currentSubscription ? "Update Subscription" : "Complete Subscription"}
-    loading={processingPayment}
-  />
+            <CardForm
+              onSuccess={handlePaymentMethodSubmit}
+              buttonText={currentSubscription ? "Update Subscription" : "Complete Subscription"}
+              loading={processingPayment}
+            />
 
-  <button
-    onClick={handlePaymentSummaryToggle}
-    className="mt-4 text-gray-600 hover:text-gray-800"
-  >
-    ← Back to Plans
-  </button>
-</div>
+            <button
+              onClick={handlePaymentSummaryToggle}
+              className="mt-4 text-gray-600 hover:text-gray-800"
+            >
+              ← Back to Plans
+            </button>
+          </div>
 
 
           <div className="w-full md:w-1/2">

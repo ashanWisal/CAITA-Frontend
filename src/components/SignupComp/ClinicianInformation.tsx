@@ -142,7 +142,7 @@ const ClinicianInformation: React.FC = () => {
 
         if (!errors.license_number) {
           setCurrentStep((prevStep) => prevStep + 1);
-        } 
+        }
       }
       else if (currentStep === 2) {
         console.log("Step 2: Skipping Clinical API call.");
@@ -164,7 +164,7 @@ const ClinicianInformation: React.FC = () => {
             additionalPractitionerAccounts: 0,
           };
           const res = await subscription(subscriptionPayload);
-          setCurrentStep((prevStep) => prevStep + 1); 
+          setCurrentStep((prevStep) => prevStep + 1);
         }
       }
     } catch (error) {
@@ -210,16 +210,16 @@ const ClinicianInformation: React.FC = () => {
             >
               <div
                 className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${index === currentStep
-                    ? "bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white"
-                    : "bg-gray-300 text-gray-600"
+                  ? "bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white"
+                  : "bg-gray-300 text-gray-600"
                   }`}
               >
                 {index + 1}
               </div>
               <p
                 className={`text-xs sm:text-sm ${index === currentStep
-                    ? "text-black font-semibold"
-                    : "text-gray-500"
+                  ? "text-black font-semibold"
+                  : "text-gray-500"
                   }`}
               >
                 {step}
