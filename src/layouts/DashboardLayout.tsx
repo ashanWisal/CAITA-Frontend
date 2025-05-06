@@ -162,7 +162,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
           <div className="flex justify-between items-center">
             <div className="flex items-center">
               {!isSidebarOpen && (
-                <button className="p-1 mr-2" onClick={toggleSidebar}>
+                <button className="p-1 mr-2 cursor-pointer" onClick={toggleSidebar}>
                   <MenuIcon />
                 </button>
               )}

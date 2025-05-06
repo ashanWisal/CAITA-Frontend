@@ -167,7 +167,7 @@ const ClinicianCard = () => {
                 <button
                   onClick={handleLoadMore}
                   disabled={isLoadingMore}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-300 flex items-center justify-center"
+                  className="px-4 py-2 bg-gray-100 text-gray-700 cursor-pointer rounded-lg hover:bg-gray-200 transition-colors duration-300 flex items-center justify-center"
                 >
                   {isLoadingMore ? "Loading..." : "Load More"}
                 </button>

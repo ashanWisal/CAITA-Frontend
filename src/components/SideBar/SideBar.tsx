@@ -166,7 +166,7 @@ const Sidebar: React.FC<sideBarProps> = ({ toggleSidebar }) => {
     <div className="min-h-screen bg-white w-[200px] overflow-x-hidden lg:w-full md:w-full ">
       <div className="flex items-center p-4">
         <button
-          className="p-2 rounded-md hover:bg-gray-100"
+          className="p-2 rounded-md hover:bg-gray-100 cursor-pointer"
           onClick={toggleSidebar}
           aria-label="Toggle sidebar"
         >
