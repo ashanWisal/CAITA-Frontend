@@ -326,7 +326,7 @@ const PractitionerModel = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 my-4 sm:my-5">
             <Input
-              labelText="Practice Name*"
+              labelText="Practice Name"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_name"
               type="text"
@@ -337,7 +337,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Email*"
+              labelText="Email"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="email"
               type="email"
@@ -349,7 +349,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Phone Number*"
+              labelText="Phone Number"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="phoneNumber"
               type="tel"
@@ -361,7 +361,7 @@ const PractitionerModel = ({
             <div className="hidden md:block"></div>
 
             <Input
-              labelText="Practice Street Address*"
+              labelText="Practice Street Address"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_street_address"
               type="text"
@@ -372,7 +372,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Zip Code*"
+              labelText="Zip Code"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="zip_code"
               type="text"
@@ -383,7 +383,7 @@ const PractitionerModel = ({
             />
 
             <Select
-              labelText="State*"
+              labelText="State"
               placeholder="Select State"
               name="state"
               className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
@@ -413,7 +413,7 @@ const PractitionerModel = ({
             />
 
             <Select
-              labelText="City*"
+              labelText="City"
               placeholder="Select City"
               name="city"
               className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
@@ -430,7 +430,7 @@ const PractitionerModel = ({
             {!edit && (
               <>
                 <Input
-                  labelText="Password*"
+                  labelText="Password"
                   labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="password"
                   type="password"
@@ -441,7 +441,7 @@ const PractitionerModel = ({
                 />
 
                 <Input
-                  labelText="Confirm Password*"
+                  labelText="Confirm Password"
                   labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="confirmPassword"
                   type="password"

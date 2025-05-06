@@ -5,7 +5,7 @@ interface AddOnsProps {
   additionalPractitionerAccounts: number;
   onChangeClientAccounts: (value: number) => void;
   onChangePractitionerAccounts: (value: number) => void;
-  isClientSelected: boolean;
+  isClientSelected?: boolean;
   isPractitionerSelected: boolean;
   onSelectClient: () => void;
   onSelectPractitioner: () => void;
