@@ -15,10 +15,16 @@ import { useFormik } from "formik";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import StepTwo from "./StepTwo";
-import PricingCards from "@pages/Subscription/components/PricingCards";
 import StripeWrapper from "@components/common/stripe/StripeWrapper";
 import SubscriptionApi from "@api/subscriptionApi";
-import { BillingCycle, CreateSubscriptionDto, PlanType } from "@pages/Subscription/types/index.types";
+import {
+  BillingCycle,
+  CreateSubscriptionDto,
+  PlanType,
+} from "@pages/Subscription/types/index.types";
+
+// Import the SignupPricingCards component
+import SignupPricingCards from "@pages/Subscription/components/SignupPricingCards";
 
 const steps = [
   "Clinician Information",
@@ -29,16 +35,14 @@ const steps = [
 
 const ClinicianInformation: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
+  const [clinicalId, setClinicalId] = useState<string | null>(null);
+  const [processingRequest, setProcessingRequest] = useState(false);
   const dispatch = useDispatch();
   const clinicalApi = new ClinicalApi();
   const subscriptionApi = new SubscriptionApi();
 
-  const [clinicalId, setClinicalId] = useState<string | null>(null);
-
-
-
-
-  const Clinical = async (values: ClinicianInformationDto) => {
+  // Create a clinical record
+  const createClinical = async (values: ClinicianInformationDto) => {
     try {
       dispatch(updateLoader(true));
       const res = await clinicalApi.CreateClinical(values);
@@ -50,56 +54,111 @@ const ClinicianInformation: React.FC = () => {
     }
   };
 
-  const { mutateAsync } = useMutation({
-    mutationFn: Clinical,
+  // Mutation for creating the clinical record
+  const { mutateAsync: createClinicalMutation } = useMutation({
+    mutationFn: createClinical,
     onSuccess: (res) => {
-      toast.success("Clinical created successfully!");
-      setClinicalId(res?.data?.data?.user?._id);
+      toast.success("Clinical profile created successfully!");
+      const id = res?.data?.data?.user?._id;
+      if (id) {
+        setClinicalId(id);
+        console.log("Clinical ID set:", id);
+
+        // Move to subscription step after creating clinical record
+        setCurrentStep(2);
+      } else {
+        console.error("Could not retrieve clinical ID from response", res);
+        toast.error("Error retrieving clinical ID. Please try again.");
+      }
     },
     onError: (error) => {
-      toast.error("An error occurred while creating clinical data.");
+      console.error("Error creating clinical record:", error);
+      toast.error(
+        "An error occurred while creating your account. Please try again."
+      );
       dispatch(updateLoader(false));
     },
   });
 
+  // Formik setup
   const form = useFormik({
     initialValues: new ClinicianInformationDto(),
     validationSchema: ClinicianInformationDto.yupSchema(currentStep),
     onSubmit: async (values) => {
-      try {
-        const res = await mutateAsync(values);
-        setClinicalId(res?.data?.data?.user?._id);
-      } catch (error) {
-        console.error("Error in mutation:", error);
-      }
+      // We'll handle the actual submission in handleButtonClick
+      console.log("Form values ready for submission", values);
     },
   });
 
-
-  const subscription = async (values: CreateSubscriptionDto) => {
+  // Handle subscription creation
+  const createSubscription = async (subscriptionData: {
+    planType: PlanType;
+    billingCycle: BillingCycle;
+    paymentMethodId: string;
+    additionalClientAccounts: number;
+    additionalPractitionerAccounts: number;
+  }) => {
     try {
+      setProcessingRequest(true);
       dispatch(updateLoader(true));
+
       if (!clinicalId) {
-        throw new Error("clinicalId is not available");
+        throw new Error("Clinical ID is not available");
       }
-      const res = await subscriptionApi.createSubscriptionOnSignup(clinicalId, values);
-      console.log(res, "subscription response");
-      dispatch(updateLoader(false));
+
+      console.log(
+        "Creating subscription for clinical ID:",
+        clinicalId,
+        "with values:",
+        subscriptionData
+      );
+
+      const subscriptionPayload: CreateSubscriptionDto = {
+        ...subscriptionData,
+        clinicalId, // Include the clinical ID in the payload
+      };
+
+      // Call API to create subscription
+      const res = await subscriptionApi.createSubscriptionOnSignup(
+        clinicalId,
+        subscriptionPayload
+      );
+      console.log("Subscription creation response:", res);
+
+      if (res.success) {
+        // Move to final step on success
+        setCurrentStep(3);
+        toast.success("Subscription created successfully!");
+      } else {
+        throw new Error(res.message || "Failed to create subscription");
+      }
+
       return res;
-    } catch (error) {
-      console.error("Error occurred while calling subscription API:", error);
-      dispatch(updateLoader(false));
+    } catch (error: any) {
+      console.error("Error creating subscription:", error);
+      toast.error(
+        error.message ||
+          "Failed to process your subscription. Please try again."
+      );
       throw error;
+    } finally {
+      dispatch(updateLoader(false));
+      setProcessingRequest(false);
     }
   };
 
+  // Proceed to next step
   const handleButtonClick = async () => {
     try {
+      if (processingRequest) {
+        return; // Prevent multiple clicks while processing
+      }
+
+      setProcessingRequest(true);
       console.log("Button clicked. Current step:", currentStep);
 
       if (currentStep === 0) {
-        console.log("Step 0: Validating clinician information");
-
+        // Validate form fields for clinician information
         const fields = [
           "prefix",
           "full_name",
@@ -114,19 +173,20 @@ const ClinicianInformation: React.FC = () => {
         ];
 
         fields.forEach((field) => form.setFieldTouched(field, true));
-
         const errors = await form.validateForm();
         const hasErrors = fields.some(
           (field) => errors[field as keyof ClinicianInformationDto]
         );
 
         if (!hasErrors) {
-          setCurrentStep((prevStep) => prevStep + 1);
+          // Just move to next step, don't create clinical record yet
+          setCurrentStep(1);
         } else {
-
+          console.log("Form validation errors:", errors);
+          toast.error("Please fill in all required fields correctly.");
         }
-      }
-      else if (currentStep === 1) {
+      } else if (currentStep === 1) {
+        // Handle license verification AND create clinical record
         const fields = [
           "license_number",
           "supervisor_name",
@@ -134,42 +194,53 @@ const ClinicianInformation: React.FC = () => {
         ];
 
         fields.forEach((field) => form.setFieldTouched(field, true));
-
         const errors = await form.validateForm();
-        const hasErrors = fields.some(
-          (field) => errors[field as keyof ClinicianInformationDto]
-        );
 
         if (!errors.license_number) {
-          setCurrentStep((prevStep) => prevStep + 1);
+          try {
+            // Now create the clinical record with all the form data
+            await createClinicalMutation(form.values);
+            // The onSuccess handler will move to step 2 if successful
+          } catch (error) {
+            console.error("Error creating clinical:", error);
+            toast.error("Failed to create your account. Please try again.");
+          }
+        } else {
+          console.log("License validation errors:", errors);
+          toast.error("Please provide a valid license number.");
         }
       }
-      else if (currentStep === 2) {
-        console.log("Step 2: Skipping Clinical API call.");
-
-        const fields = ["supervisor_name", "emailAddress"];
-        fields.forEach((field) => form.setFieldTouched(field, true));
-
-        const errors = await form.validateForm();
-        const hasErrors = fields.some(
-          (field) => errors[field as keyof ClinicianInformationDto]
-        );
-
-        if (!hasErrors) {
-          const subscriptionPayload: CreateSubscriptionDto = {
-            planType: PlanType.ESSENTIALS,
-            billingCycle: BillingCycle.MONTHLY,
-            paymentMethodId: "your_payment_method_id",
-            additionalClientAccounts: 0,
-            additionalPractitionerAccounts: 0,
-          };
-          const res = await subscription(subscriptionPayload);
-          setCurrentStep((prevStep) => prevStep + 1);
-        }
-      }
+      // For step 2, we don't need to handle anything here as the SignupPricingCards component
+      // will handle the subscription creation through handleSubscriptionSelected callback
     } catch (error) {
       console.error("Error in step transition:", error);
       toast.error("An error occurred. Please try again.");
+    } finally {
+      setProcessingRequest(false);
+    }
+  };
+
+  // Handle the subscription selection from the pricing cards component
+  const handleSubscriptionSelected = async (subscriptionData: {
+    planType: PlanType;
+    billingCycle: BillingCycle;
+    paymentMethodId: string;
+    additionalClientAccounts: number;
+    additionalPractitionerAccounts: number;
+  }) => {
+    if (!clinicalId) {
+      toast.error(
+        "Account information is missing. Please restart the signup process."
+      );
+      return;
+    }
+
+    try {
+      // Call the createSubscription function with the selected plan data
+      await createSubscription(subscriptionData);
+    } catch (error) {
+      console.error("Subscription creation failed:", error);
+      // Error is already handled in createSubscription function
     }
   };
 
@@ -200,8 +271,9 @@ const ClinicianInformation: React.FC = () => {
           {steps.map((step, index) => (
             <div
               key={index}
-              className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${index < currentStep ? "cursor-pointer" : ""
-                }`}
+              className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${
+                index < currentStep ? "cursor-pointer" : ""
+              }`}
               onClick={() => {
                 if (index < currentStep) {
                   setCurrentStep(index);
@@ -209,18 +281,20 @@ const ClinicianInformation: React.FC = () => {
               }}
             >
               <div
-                className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${index === currentStep
-                  ? "bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white"
-                  : "bg-gray-300 text-gray-600"
-                  }`}
+                className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${
+                  index === currentStep
+                    ? "bg-gradient-to-r from-[#6A0DAD] to-[#B22222] text-white"
+                    : "bg-gray-300 text-gray-600"
+                }`}
               >
                 {index + 1}
               </div>
               <p
-                className={`text-xs sm:text-sm ${index === currentStep
-                  ? "text-black font-semibold"
-                  : "text-gray-500"
-                  }`}
+                className={`text-xs sm:text-sm ${
+                  index === currentStep
+                    ? "text-black font-semibold"
+                    : "text-gray-500"
+                }`}
               >
                 {step}
               </p>
@@ -228,17 +302,29 @@ const ClinicianInformation: React.FC = () => {
           ))}
         </div>
 
-        <form className="max-w-8xl mx-[6%]" onSubmit={form?.handleSubmit}>
+        <form
+          className="max-w-8xl mx-[6%]"
+          onSubmit={(e) => {
+            e.preventDefault();
+          }}
+        >
           <p className="font-semibold text-[20px] md:text-[40px] bg-gradient-to-r from-[#6A0DAD] via-[#8A1B5F] to-[#B22222] bg-clip-text text-transparent">
             {steps[currentStep]}
           </p>
+
           {currentStep === 0 && <StepZero form={form} />}
+
           {currentStep === 1 && <StepTwo form={form} />}
+
           {currentStep === 2 && (
             <StripeWrapper>
-              <PricingCards />
+              <SignupPricingCards
+                clinicalId={clinicalId}
+                onSubscriptionCreated={handleSubscriptionSelected}
+              />
             </StripeWrapper>
           )}
+
           {currentStep === 3 && (
             <div className="w-full flex flex-col gap-3 sm:gap-4 md:gap-5 px-4 sm:px-6 md:px-8">
               <div className="flex justify-center">
@@ -260,19 +346,16 @@ const ClinicianInformation: React.FC = () => {
           )}
 
           <div className="mt-6 flex md:justify-end">
-            {currentStep < steps.length - 1 ? (
+            {currentStep < steps.length - 1 && currentStep !== 2 ? (
               <Button
                 className="bg-gradient-to-r from-[#6A0DAD] to-[#B22222] w-[150px] rounded-lg text-white p-4 cursor-pointer"
-                onClick={() => {
-                  handleButtonClick();
-                }}
-                type="submit"
+                onClick={handleButtonClick}
+                type="button"
+                disabled={processingRequest}
               >
-                {currentStep === 0 ? "Next" : currentStep === 1 ? "Next" : currentStep === 2 ? "Next" : "Submit"}
+                {processingRequest ? "Processing..." : "Next"}
               </Button>
-            ) : (
-              ""
-            )}
+            ) : null}
           </div>
 
           {currentStep === 0 && (

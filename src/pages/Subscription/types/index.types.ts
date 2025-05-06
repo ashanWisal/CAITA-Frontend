@@ -43,6 +43,7 @@ export interface CreateSubscriptionDto {
   paymentMethodId: string;
   additionalClientAccounts?: number;
   additionalPractitionerAccounts?: number;
+  clinicalId?: string;
 }
 
 export interface UpdateSubscriptionDto {
