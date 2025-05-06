@@ -41,19 +41,19 @@ const DropdownMenu = ({
     >
       <div className="py-1">
         <div
-          className="flex items-center hover:bg-gray-100"
+          className="flex cursor-pointer items-center hover:bg-gray-100"
           onClick={() => onViewDetails()}
         >
           <div className="px-2">
             <EyeIcon />
           </div>
           <div className="flex-1">
-            <button className="block w-full text-left px-2 py-2 text-sm text-gray-700">
+            <button className="block w-full cursor-pointer text-left px-2 py-2 text-sm text-gray-700">
               View Details
             </button>
           </div>
         </div>
-        <div className="flex items-center hover:bg-gray-100">
+        {/* <div className="flex items-center hover:bg-gray-100">
           <div className="px-2">
             <DeleteIcon />
           </div>
@@ -65,7 +65,7 @@ const DropdownMenu = ({
               Reject
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>,
     document.body
