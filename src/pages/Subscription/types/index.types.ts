@@ -85,4 +85,5 @@ export interface InvoiceDto {
   status: string;
   pdfUrl?: string;
   isNewest?: boolean;
+  isPlanChange?: boolean;
 }

@@ -9,6 +9,13 @@ const InvoiceTable: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const subscriptionApi = new SubscriptionApi();
 
+  const getStatusExplanation = (status: string): string => {
+    if (status === "Unpaid") {
+      return "Payment is being processed. This may take a few moments to update.";
+    }
+    return "";
+  };
+
   useEffect(() => {
     const fetchInvoices = async () => {
       try {
@@ -104,15 +111,27 @@ const InvoiceTable: React.FC = () => {
     {
       name: "Status",
       cell: (row: InvoiceDto) => (
-        <span
-          className={`px-2 py-1 rounded-full text-xs font-medium ${
-            row.status === "Paid"
-              ? "bg-green-100 text-green-800"
-              : "bg-yellow-100 text-yellow-800"
-          }`}
-        >
-          {row.status}
-        </span>
+        <div className="relative group">
+          <span
+            className={`px-2 py-1 rounded-full text-xs font-medium ${
+              row.status === "Paid"
+                ? "bg-green-100 text-green-800"
+                : row.status === "Processing"
+                ? "bg-blue-100 text-blue-800"
+                : "bg-yellow-100 text-yellow-800"
+            }`}
+          >
+            {row.status}
+          </span>
+
+          {(row.status === "Processing" || row.status === "Unpaid") && (
+            <div className="absolute z-10 w-48 px-2 py-1 mt-2 text-xs text-white bg-gray-700 rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              {row.status === "Processing"
+                ? "Payment is being processed. This may take a few moments to update."
+                : "Payment is pending. Please check your payment method."}
+            </div>
+          )}
+        </div>
       ),
       minWidth: "100px",
     },
