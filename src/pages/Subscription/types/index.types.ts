@@ -84,4 +84,5 @@ export interface InvoiceDto {
   billingDate: string;
   status: string;
   pdfUrl?: string;
+  isNewest?: boolean;
 }

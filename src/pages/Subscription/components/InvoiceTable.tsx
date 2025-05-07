@@ -1,19 +1,29 @@
-import React, { useState, useEffect } from 'react';
-import { InvoiceDto } from '../types/index.types';
+import React, { useState, useEffect } from "react";
+import { InvoiceDto } from "../types/index.types";
 import { BaseDataTable } from "@components/BaseDataTable";
-import SubscriptionApi from '@api/subscriptionApi';
+import SubscriptionApi from "@api/subscriptionApi";
 
 const InvoiceTable: React.FC = () => {
   const [invoices, setInvoices] = useState<InvoiceDto[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const subscriptionApi = new SubscriptionApi();
+
   useEffect(() => {
     const fetchInvoices = async () => {
       try {
         const response = await subscriptionApi.getInvoices();
         if (response.success && response.data) {
-          setInvoices(response.data);
+          // Sort invoices by billing date (newest first)
+          const sortedInvoices = response.data.sort(
+            (a: InvoiceDto, b: InvoiceDto) => {
+              return (
+                new Date(b.billingDate).getTime() -
+                new Date(a.billingDate).getTime()
+              );
+            }
+          );
+          setInvoices(sortedInvoices);
         } else {
           setError("Failed to load invoices");
         }
@@ -32,83 +42,75 @@ const InvoiceTable: React.FC = () => {
     {
       name: "Invoice ID",
       selector: (row: InvoiceDto) => (
-        <div className="font-medium text-sm sm:text-base">
-          {row.id}
-        </div>
+        <div className="font-medium text-sm sm:text-base">{row.id}</div>
       ),
       minWidth: "100px",
     },
     {
-      name: "Plan",
+      name: "Type",
       selector: (row: InvoiceDto) => (
         <div className="text-sm sm:text-base">
-          {row.plan}
+          {row.isPlanChange ? (
+            <span className="text-purple-700 font-medium">Plan Change</span>
+          ) : (
+            <span>Regular Billing</span>
+          )}
         </div>
+      ),
+      minWidth: "120px",
+    },
+    {
+      name: "Plan",
+      selector: (row: InvoiceDto) => (
+        <div className="text-sm sm:text-base">{row.plan}</div>
       ),
       minWidth: "120px",
     },
     {
       name: "Price",
       selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base">
-          ${row.price}
-        </div>
+        <div className="text-sm sm:text-base">${row.price}</div>
       ),
       minWidth: "100px",
     },
     {
       name: "Add-ons",
       selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base">
-          {row.addOns}
-        </div>
+        <div className="text-sm sm:text-base">{row.addOns}</div>
       ),
       minWidth: "200px",
     },
     {
       name: "Add-Ons Price",
       selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base">
-          ${row.addOnsPrice}
-        </div>
-      ),
-      minWidth: "120px",
-    },
-    {
-      name: "Add-Ons Quantity",
-      selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base text-center">
-          {row.addOnsQuantity}
-        </div>
+        <div className="text-sm sm:text-base">${row.addOnsPrice}</div>
       ),
       minWidth: "120px",
     },
     {
       name: "Total",
       selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base font-medium">
-          ${row.total}
-        </div>
+        <div className="text-sm sm:text-base font-medium">${row.total}</div>
       ),
       minWidth: "100px",
     },
     {
       name: "Billing Date",
       selector: (row: InvoiceDto) => (
-        <div className="text-sm sm:text-base">
-          {row.billingDate}
-        </div>
+        <div className="text-sm sm:text-base">{row.billingDate}</div>
       ),
       minWidth: "120px",
     },
     {
       name: "Status",
       cell: (row: InvoiceDto) => (
-        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-          row.status === "Paid" 
-            ? "bg-green-100 text-green-800" 
-            : "bg-yellow-100 text-yellow-800"
-        }`}>
+        <span
+          className={`px-2 py-1 rounded-full text-xs font-medium ${
+            row.status === "Paid"
+              ? "bg-green-100 text-green-800"
+              : "bg-yellow-100 text-yellow-800"
+          }`}
+        >
           {row.status}
         </span>
       ),
@@ -119,9 +121,9 @@ const InvoiceTable: React.FC = () => {
       cell: (row: InvoiceDto) => (
         <div>
           {row.pdfUrl && (
-            <a 
-              href={row.pdfUrl} 
-              target="_blank" 
+            <a
+              href={row.pdfUrl}
+              target="_blank"
               rel="noopener noreferrer"
               className="text-purple-700 hover:text-purple-900"
             >
@@ -134,6 +136,11 @@ const InvoiceTable: React.FC = () => {
     },
   ];
 
+  // Add a special highlight for the most recent invoice
+  if (invoices.length > 0) {
+    invoices[0].isNewest = true;
+  }
+
   return (
     <div className="mt-8">
       <div className="overflow-x-auto flex-1 -mx-3 sm:mx-0">
@@ -143,9 +150,7 @@ const InvoiceTable: React.FC = () => {
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-700"></div>
             </div>
           ) : error ? (
-            <div className="text-red-600 py-4 text-center">
-              {error}
-            </div>
+            <div className="text-red-600 py-4 text-center">{error}</div>
           ) : invoices.length === 0 ? (
             <div className="text-gray-600 py-8 text-center">
               No invoices found
@@ -179,6 +184,23 @@ const InvoiceTable: React.FC = () => {
                     "&:last-child": {
                       borderRight: "none",
                     },
+                  },
+                },
+                rows: {
+                  style: {
+                    backgroundColor: "white",
+                    "&:nth-of-type(odd)": {
+                      backgroundColor: "#f9fafb",
+                    },
+                  },
+                  highlightOnHoverStyle: {
+                    backgroundColor: "#f3f4f6",
+                    transitionDuration: "0.15s",
+                    transitionProperty: "background-color",
+                    outlineWidth: "0",
+                  },
+                  denseStyle: {
+                    minHeight: "32px",
                   },
                 },
                 pagination: {
