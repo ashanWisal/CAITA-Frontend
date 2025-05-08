@@ -1,43 +1,55 @@
-import { ArrowBigRight } from 'lucide-react';
+import { ArrowBigRight } from "lucide-react";
 import React, { useState } from "react";
 import { BillingCycle, PlanType } from "../types/index.types";
 import AddOns from "./AddOns";
 import BillingCycleSelector from "./BillingCycle";
-import PaymentSummary from './PaymentSummary';
+import PaymentSummary from "./PaymentSummary";
 import PlanCard from "./PlanCard";
 import SignupCardForm from "./SignupCardForm";
+import { useNavigate } from "react-router-dom";
+import { ROUTE_LOGIN } from "@routes/Constants";
 
 // Plan feature sets
 const essentialsFeatures = [
   { text: "1 Practitioner Account" },
   { text: "Up to 10 client accounts" },
-  { text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes" },
+  {
+    text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes",
+  },
   { text: "Client Access to CAITA's CBT Modality" },
   { text: "Secure messaging with CAITA for client support" },
   { text: "Crisis detection alerts for urgent client needs" },
   { text: "Basic analytics dashboard to track client engagement" },
-  { text: "HIPAA-compliant data protection" }
+  { text: "HIPAA-compliant data protection" },
 ];
 
 const growthFeatures = [
   { text: "1 Practitioner Account" },
   { text: "Up to 25 client accounts" },
-  { text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes" },
+  {
+    text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes",
+  },
   { text: "All features in the Essentials Plan" },
   { text: "Client Access to CAITA's CBT, DBT, & Solution-Focused Modalities" },
   { text: "Advanced analytics with client progress insights" },
-  { text: "Consult with CAITA for exercises and treatment plan recommendations" },
-  { text: "Session summary reports for streamlined documentation" }
+  {
+    text: "Consult with CAITA for exercises and treatment plan recommendations",
+  },
+  { text: "Session summary reports for streamlined documentation" },
 ];
 
 const premierFeatures = [
   { text: "5 Practitioner Account" },
   { text: "Up to 100 client accounts" },
-  { text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes" },
+  {
+    text: "Access to CAITA Scribe – Automatically transcribes sessions and generates structured progress notes",
+  },
   { text: "All features in the Growth Plan" },
   { text: "Real-time clinician notifications for crisis alerts" },
   { text: "White-labeling options (branding customization)" },
-  { text: "Consult with CAITA for exercises and treatment plan recommendations" }
+  {
+    text: "Consult with CAITA for exercises and treatment plan recommendations",
+  },
 ];
 
 interface SignupPricingCardsProps {
@@ -45,16 +57,19 @@ interface SignupPricingCardsProps {
   onSubscriptionCreated: (data: any) => void;
 }
 
-const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({ 
+const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
   clinicalId,
-  onSubscriptionCreated
+  onSubscriptionCreated,
 }) => {
+  const navigate = useNavigate();
   const [showPaymentSummary, setShowPaymentSummary] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanType>(PlanType.GROWTH);
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>(BillingCycle.MONTHLY);
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>(
+    BillingCycle.MONTHLY
+  );
   const [addOns, setAddOns] = useState({
     additionalClientAccounts: 0,
-    additionalPractitionerAccounts: 0
+    additionalPractitionerAccounts: 0,
   });
   const [error, setError] = useState<string | null>(null);
   const [processingPayment, setProcessingPayment] = useState(false);
@@ -72,10 +87,14 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
   };
 
   const handleAddOnChange = (type: string, value: number) => {
-    setAddOns(prev => ({
+    setAddOns((prev) => ({
       ...prev,
-      [type]: value
+      [type]: value,
     }));
+  };
+
+  const handleGoToLogin = () => {
+    navigate(ROUTE_LOGIN);
   };
 
   const handlePaymentMethodSubmit = async (paymentMethodId: string) => {
@@ -94,9 +113,9 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
         billingCycle,
         paymentMethodId,
         additionalClientAccounts: addOns.additionalClientAccounts,
-        additionalPractitionerAccounts: addOns.additionalPractitionerAccounts
+        additionalPractitionerAccounts: addOns.additionalPractitionerAccounts,
       };
-      
+
       onSubscriptionCreated(subscriptionData);
     } catch (err: any) {
       console.error("Payment processing error:", err);
@@ -110,9 +129,12 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
     <div className="max-w-7xl mx-auto md:px-4">
       {!showPaymentSummary ? (
         <div>
-          <BillingCycleSelector selected={billingCycle} onChange={handleBillingCycleChange} />
+          <BillingCycleSelector
+            selected={billingCycle}
+            onChange={handleBillingCycleChange}
+          />
 
-          <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 md:p-6 rounded-[24px]" >
+          <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 md:p-6 rounded-[24px]">
             <PlanCard
               planType={PlanType.ESSENTIALS}
               billingCycle={billingCycle}
@@ -147,27 +169,45 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
 
           <AddOns
             additionalClientAccounts={addOns.additionalClientAccounts}
-            additionalPractitionerAccounts={addOns.additionalPractitionerAccounts}
-            onChangeClientAccounts={(value) => handleAddOnChange('additionalClientAccounts', value)}
-            onChangePractitionerAccounts={(value) => handleAddOnChange('additionalPractitionerAccounts', value)}
+            additionalPractitionerAccounts={
+              addOns.additionalPractitionerAccounts
+            }
+            onChangeClientAccounts={(value) =>
+              handleAddOnChange("additionalClientAccounts", value)
+            }
+            onChangePractitionerAccounts={(value) =>
+              handleAddOnChange("additionalPractitionerAccounts", value)
+            }
             isClientSelected={false}
             isPractitionerSelected={false}
             onSelectClient={() => {}}
             onSelectPractitioner={() => {}}
           />
 
-          <div className="flex justify-end mt-8 mb-16" >
+          <div className="flex justify-between items-center mt-8 mb-16">
+            {/* New "Go for Login" button on the left side */}
             <div>
               <button
-                onClick={handlePaymentSummaryToggle}
-                className="mt-4 text-gray-600 hover:text-gray-800 text-[20px]"
+                onClick={handleGoToLogin}
+                className="text-gray-600 hover:text-gray-800 text-[20px]"
                 type="button"
               >
-                Next for Payment 
+                Go for Login
               </button>
             </div>
-            <div className='mt-5'>
-              <ArrowBigRight/>
+
+            {/* Existing "Next for Payment" button on the right side */}
+            <div className="flex items-center">
+              <button
+                onClick={handlePaymentSummaryToggle}
+                className="text-gray-600 hover:text-gray-800 text-[20px]"
+                type="button"
+              >
+                Next for Payment
+              </button>
+              <div className="ml-2 mt-1">
+                <ArrowBigRight />
+              </div>
             </div>
           </div>
         </div>
@@ -202,7 +242,9 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
               planType={selectedPlan}
               billingCycle={billingCycle}
               additionalClientAccounts={addOns.additionalClientAccounts}
-              additionalPractitionerAccounts={addOns.additionalPractitionerAccounts}
+              additionalPractitionerAccounts={
+                addOns.additionalPractitionerAccounts
+              }
             />
           </div>
         </div>
