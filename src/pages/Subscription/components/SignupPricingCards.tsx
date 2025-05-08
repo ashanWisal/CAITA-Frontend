@@ -78,6 +78,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
   });
   const [error, setError] = useState<string | null>(null);
   const [processingPayment, setProcessingPayment] = useState(false);
+  const [paymentStep, setPaymentStep] = useState<string>("");
 
   const handlePaymentSummaryToggle = () => {
     setShowPaymentSummary((prev) => !prev);
@@ -112,6 +113,9 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
     setError(null);
 
     try {
+      // Step 1: Create payment method
+      setPaymentStep("Creating payment method...");
+
       // Prepare subscription data
       const subscriptionData = {
         planType: selectedPlan,
@@ -121,7 +125,8 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
         additionalPractitionerAccounts: addOns.additionalPractitionerAccounts,
       };
 
-      // Create the subscription
+      // Step 2: Create the subscription
+      setPaymentStep("Creating subscription...");
       const response = await subscriptionApi.createSubscriptionOnSignup(
         clinicalId,
         subscriptionData
@@ -133,13 +138,15 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
 
       console.log("Subscription creation response:", response);
 
-      // Check if payment confirmation is needed
+      // Step 3: Confirm payment if needed
       let paymentConfirmed = false;
       if (response.data.clientSecret && stripe) {
+        setPaymentStep("Confirming payment...");
         console.log(
           "Confirming payment with client secret:",
           response.data.clientSecret
         );
+
         const { error: confirmError } = await stripe.confirmCardPayment(
           response.data.clientSecret
         );
@@ -153,12 +160,19 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
 
         console.log("Payment confirmation successful");
         paymentConfirmed = true;
-        toast.success("Payment confirmed successfully!");
+        setPaymentStep("Payment confirmed successfully!");
       } else {
         console.warn(
           "No client secret or stripe instance available for payment confirmation"
         );
+        setPaymentStep("Subscription created!");
       }
+
+      // Step 4: Complete the process
+      setPaymentStep("Finalizing subscription...");
+
+      // Small delay to show the success message before proceeding
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       // Pass all data including payment confirmation status back to parent
       onSubscriptionCreated({
@@ -168,13 +182,38 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
     } catch (err: any) {
       console.error("Payment processing error:", err);
       setError(err.message || "Payment processing failed. Please try again.");
+      setPaymentStep("");
     } finally {
       setProcessingPayment(false);
     }
   };
 
+  // Payment Processing Overlay
+  const PaymentProcessingOverlay = () => (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
+        <div className="flex flex-col items-center">
+          <div className="w-16 h-16 mb-4 border-t-4 border-b-4 border-purple-700 rounded-full animate-spin"></div>
+          <h2 className="text-xl font-bold mb-2">Processing Payment</h2>
+          <p className="text-gray-600 mb-4">
+            {paymentStep || "Please wait..."}
+          </p>
+          <div className="w-full bg-gray-200 rounded-full h-2.5">
+            <div className="bg-gradient-to-r from-purple-700 to-red-600 h-2.5 rounded-full animate-pulse"></div>
+          </div>
+          <p className="text-sm text-gray-500 mt-4">
+            Please do not close this window or refresh the page.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="max-w-7xl mx-auto md:px-4">
+      {/* Payment Processing Overlay */}
+      {processingPayment && <PaymentProcessingOverlay />}
+
       {!showPaymentSummary ? (
         <div>
           <BillingCycleSelector
@@ -233,7 +272,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
           />
 
           <div className="flex justify-between items-center mt-8 mb-16">
-            {/* New "Go for Login" button on the left side */}
+            {/* "Go for Login" button on the left side */}
             <div>
               <button
                 onClick={handleGoToLogin}
@@ -244,7 +283,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
               </button>
             </div>
 
-            {/* Existing "Next for Payment" button on the right side */}
+            {/* "Next for Payment" button on the right side */}
             <div className="flex items-center">
               <button
                 onClick={handlePaymentSummaryToggle}
@@ -280,6 +319,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
               onClick={handlePaymentSummaryToggle}
               className="mt-4 text-gray-600 hover:text-gray-800"
               type="button"
+              disabled={processingPayment}
             >
               ← Back to Plans
             </button>
