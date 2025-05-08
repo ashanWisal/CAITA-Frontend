@@ -21,8 +21,14 @@ const InvoiceTable: React.FC = () => {
       try {
         const response = await subscriptionApi.getInvoices();
         if (response.success && response.data) {
+          // Filter to only show paid invoices with amount
+          const filteredInvoices = response.data.filter(
+            (invoice: any) =>
+              invoice.status === "Paid" && parseFloat(invoice.total) > 0
+          );
+
           // Sort invoices by billing date (newest first)
-          const sortedInvoices = response.data.sort(
+          const sortedInvoices = filteredInvoices.sort(
             (a: InvoiceDto, b: InvoiceDto) => {
               return (
                 new Date(b.billingDate).getTime() -

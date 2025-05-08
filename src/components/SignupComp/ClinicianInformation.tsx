@@ -3,11 +3,19 @@ import { Image } from "@components/common/Image";
 import React, { useState } from "react";
 
 import ClinicalApi from "@api/clinicalApi";
+import SubscriptionApi from "@api/subscriptionApi";
 import signup_bg from "@assets/Images/signup_bg.jpg";
 import verification_icon from "@assets/Images/verification_icon.svg";
 import white_logo from "@assets/Images/white_logo.svg";
+import StripeWrapper from "@components/common/stripe/StripeWrapper";
 import StepZero from "@components/SignupComp/StepZero";
 import { ClinicianInformationDto } from "@dto/ClinicianInformation.dto";
+import SignupPricingCards from "@pages/Subscription/components/SignupPricingCards";
+import {
+  BillingCycle,
+  CreateSubscriptionDto,
+  PlanType,
+} from "@pages/Subscription/types/index.types";
 import { updateLoader } from "@redux/slices/loaderSlice";
 import { ROUTE_HOME } from "@routes/Constants";
 import { useMutation } from "@tanstack/react-query";
@@ -15,16 +23,6 @@ import { useFormik } from "formik";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import StepTwo from "./StepTwo";
-import StripeWrapper from "@components/common/stripe/StripeWrapper";
-import SubscriptionApi from "@api/subscriptionApi";
-import {
-  BillingCycle,
-  CreateSubscriptionDto,
-  PlanType,
-} from "@pages/Subscription/types/index.types";
-
-// Import the SignupPricingCards component
-import SignupPricingCards from "@pages/Subscription/components/SignupPricingCards";
 
 const steps = [
   "Clinician Information",
@@ -125,11 +123,7 @@ const ClinicianInformation: React.FC = () => {
       );
       console.log("Subscription creation response:", res);
 
-      if (res.success) {
-        // Move to final step on success
-        setCurrentStep(3);
-        toast.success("Subscription created successfully!");
-      } else {
+      if (!res.success) {
         throw new Error(res.message || "Failed to create subscription");
       }
 
@@ -227,6 +221,7 @@ const ClinicianInformation: React.FC = () => {
     paymentMethodId: string;
     additionalClientAccounts: number;
     additionalPractitionerAccounts: number;
+    paymentConfirmed: boolean; // New field to indicate if payment was confirmed
   }) => {
     if (!clinicalId) {
       toast.error(
@@ -236,11 +231,34 @@ const ClinicianInformation: React.FC = () => {
     }
 
     try {
+      setProcessingRequest(true);
+      dispatch(updateLoader(true));
+
       // Call the createSubscription function with the selected plan data
-      await createSubscription(subscriptionData);
-    } catch (error) {
+      const response = await createSubscription(subscriptionData);
+
+      if (subscriptionData.paymentConfirmed) {
+        // If payment was already confirmed in the child component
+        console.log("Payment was confirmed in SignupPricingCards");
+        setCurrentStep(3);
+        toast.success(
+          "Subscription created and payment confirmed successfully!"
+        );
+      } else {
+        console.warn("Payment was not confirmed in child component");
+        // Still move to next step but log the issue
+        setCurrentStep(3);
+        toast.success("Subscription created successfully!");
+      }
+    } catch (error: any) {
       console.error("Subscription creation failed:", error);
-      // Error is already handled in createSubscription function
+      toast.error(
+        error.message ||
+          "Failed to process your subscription payment. Please try again."
+      );
+    } finally {
+      dispatch(updateLoader(false));
+      setProcessingRequest(false);
     }
   };
 

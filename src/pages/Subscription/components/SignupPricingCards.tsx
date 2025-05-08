@@ -8,6 +8,9 @@ import PlanCard from "./PlanCard";
 import SignupCardForm from "./SignupCardForm";
 import { useNavigate } from "react-router-dom";
 import { ROUTE_LOGIN } from "@routes/Constants";
+import { useStripe } from "@stripe/react-stripe-js";
+import SubscriptionApi from "@api/subscriptionApi";
+import { toast } from "react-toastify";
 
 // Plan feature sets
 const essentialsFeatures = [
@@ -62,6 +65,8 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
   onSubscriptionCreated,
 }) => {
   const navigate = useNavigate();
+  const stripe = useStripe();
+  const subscriptionApi = new SubscriptionApi();
   const [showPaymentSummary, setShowPaymentSummary] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanType>(PlanType.GROWTH);
   const [billingCycle, setBillingCycle] = useState<BillingCycle>(
@@ -107,7 +112,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
     setError(null);
 
     try {
-      // Pass subscription data to parent component
+      // Prepare subscription data
       const subscriptionData = {
         planType: selectedPlan,
         billingCycle,
@@ -116,7 +121,50 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
         additionalPractitionerAccounts: addOns.additionalPractitionerAccounts,
       };
 
-      onSubscriptionCreated(subscriptionData);
+      // Create the subscription
+      const response = await subscriptionApi.createSubscriptionOnSignup(
+        clinicalId,
+        subscriptionData
+      );
+
+      if (!response.success) {
+        throw new Error(response.message || "Failed to create subscription");
+      }
+
+      console.log("Subscription creation response:", response);
+
+      // Check if payment confirmation is needed
+      let paymentConfirmed = false;
+      if (response.data.clientSecret && stripe) {
+        console.log(
+          "Confirming payment with client secret:",
+          response.data.clientSecret
+        );
+        const { error: confirmError } = await stripe.confirmCardPayment(
+          response.data.clientSecret
+        );
+
+        if (confirmError) {
+          console.error("Payment confirmation error:", confirmError);
+          throw new Error(
+            confirmError.message || "Payment confirmation failed"
+          );
+        }
+
+        console.log("Payment confirmation successful");
+        paymentConfirmed = true;
+        toast.success("Payment confirmed successfully!");
+      } else {
+        console.warn(
+          "No client secret or stripe instance available for payment confirmation"
+        );
+      }
+
+      // Pass all data including payment confirmation status back to parent
+      onSubscriptionCreated({
+        ...subscriptionData,
+        paymentConfirmed,
+      });
     } catch (err: any) {
       console.error("Payment processing error:", err);
       setError(err.message || "Payment processing failed. Please try again.");
