@@ -396,7 +396,6 @@ const PractitionerModel = ({
                 formik.setFieldValue("city", ""); // Reset city when state changes
               }}
               options={[
-                { value: "", label: "Select State" },
                 ...Object.keys(statesAndCities).map((state: string) => {
                   const formattedState = state
                     .split("-")
@@ -419,10 +418,9 @@ const PractitionerModel = ({
               className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               options={[
-                { value: "", label: "Select City" },
                 ...getCityOptions(),
               ]}
-              disabled={!selectedState} // Disable if no state selected
+              disabled={!selectedState} 
               required
             />
 

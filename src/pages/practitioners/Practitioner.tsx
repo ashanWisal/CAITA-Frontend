@@ -247,7 +247,7 @@ const Practitioners = () => {
                 className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] py-2 px-3 sm:px-4 text-xs sm:text-sm md:text-base rounded-md flex items-center whitespace-nowrap"
                 onClick={toggleAddPractitionerModal}
               >
-                <span className="inline">Add New Practitionar</span>
+                <span className="inline cursor-pointer">Add New Practitionar</span>
               </Button>
             )}
           </div>

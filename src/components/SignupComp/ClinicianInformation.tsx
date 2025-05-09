@@ -33,6 +33,7 @@ const steps = [
 
 const ClinicianInformation: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState(new Set<number>());
   const [clinicalId, setClinicalId] = useState<string | null>(null);
   const [processingRequest, setProcessingRequest] = useState(false);
   const dispatch = useDispatch();
@@ -61,6 +62,7 @@ const ClinicianInformation: React.FC = () => {
       if (id) {
         setClinicalId(id);
         console.log("Clinical ID set:", id);
+        setCompletedSteps((prev) => new Set(prev).add(0).add(1)); 
 
         // Move to subscription step after creating clinical record
         setCurrentStep(2);
@@ -287,17 +289,15 @@ const ClinicianInformation: React.FC = () => {
       <div className="relative bg-white md:ml-24 md:mr-24 rounded-3xl pt-9 pb-16 top-[-50px] shadow-lg">
         <div className="flex flex-wrap justify-center sm:justify-between mb-4 sm:mb-6 px-4 sm:px-8 md:px-16 lg:px-24">
           {steps.map((step, index) => (
-            <div
-              key={index}
-              className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${
-                index < currentStep ? "cursor-pointer" : ""
-              }`}
-              onClick={() => {
-                if (index < currentStep) {
-                  setCurrentStep(index);
-                }
-              }}
-            >
+           <div
+           key={index}
+           className={`flex gap-2 sm:gap-3 items-center mb-2 sm:mb-0 mx-2 sm:mx-0 ${index <= currentStep && !completedSteps.has(index) && clinicalId === null ? "cursor-pointer" : "cursor-not-allowed"}`}
+           onClick={() => {
+             if (index < currentStep && !completedSteps.has(index) && clinicalId === null) {
+               setCurrentStep(index);
+             }
+           }}
+         >
               <div
                 className={`w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 flex items-center justify-center rounded-full text-xs sm:text-sm ${
                   index === currentStep
