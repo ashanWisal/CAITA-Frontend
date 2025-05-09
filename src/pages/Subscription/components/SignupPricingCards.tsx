@@ -190,7 +190,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
 
   // Payment Processing Overlay
   const PaymentProcessingOverlay = () => (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full">
         <div className="flex flex-col items-center">
           <div className="w-16 h-16 mb-4 border-t-4 border-b-4 border-purple-700 rounded-full animate-spin"></div>
@@ -211,8 +211,7 @@ const SignupPricingCards: React.FC<SignupPricingCardsProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto md:px-4">
-      {/* Payment Processing Overlay */}
-      {processingPayment && <PaymentProcessingOverlay />}
+       {processingPayment && <PaymentProcessingOverlay />}
 
       {!showPaymentSummary ? (
         <div>
