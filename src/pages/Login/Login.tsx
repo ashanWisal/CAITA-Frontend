@@ -42,8 +42,9 @@ const Login = () => {
       dispatch(login({ ...res }));
       navigate(ROUTE_DASHBOARD);
     },
-    onError: (error) => {
-      toast.error("Login failed");
+    onError: (error:any) => {
+      const errorMessage = error?.response?.data?.message || "Login failed";
+      toast.error(errorMessage);
       dispatch(updateLoader(false));
       console.error("Login error:", error);
     },
@@ -226,7 +227,6 @@ const Login = () => {
 
                 <div className="mt-4 text-center">
                   <a
-                    href="/forgot-password"
                     className="font-normal text-sm sm:text-base text-[#111827]"
                   >
                     Forgot Password?

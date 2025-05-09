@@ -73,17 +73,85 @@ const PractitionerModel = ({
             dispatch(update(updatedPractitioner));
           }
         } else if (userRole === "CLINICAL") {
-          await practitionerApi.createPractitioner(dataToSubmit);
-          toast.success("Practitioner created successfully!");
+          try {
+            await practitionerApi.createPractitioner(dataToSubmit);
+            toast.success("Practitioner created successfully!");
+            if (onSuccess) onSuccess();
+            onClose();
+          } catch (error: any) {
+            console.error("Error creating practitioner:", error);
+
+            // Check for subscription-related errors
+            if (
+              error.response?.status === 403 &&
+              error.response?.data?.message
+            ) {
+              const errorMessage = error.response.data.message;
+              if (
+                errorMessage.includes("subscription") ||
+                errorMessage.includes("plan") ||
+                errorMessage.includes("limit") ||
+                errorMessage.includes("Practitioner")
+              ) {
+                // Special formatting for subscription limit errors
+                setServerError(`Subscription Limitation: ${errorMessage}`);
+                toast.error(`Subscription Error: ${errorMessage}`, {
+                  autoClose: 7000, // Show for longer duration
+                  closeOnClick: true,
+                  position: "top-center",
+                  style: {
+                    backgroundColor: "#FEF2F2", // Light red background
+                    color: "#991B1B", // Darker red text
+                    borderLeft: "4px solid #DC2626", // Red border
+                    fontWeight: "500",
+                  },
+                });
+                return; // Stop execution after showing error
+              }
+            }
+
+            // Handle other errors
+            const errorMessage =
+              error.response?.data?.message ||
+              (Array.isArray(error.response?.data?.errors)
+                ? error.response?.data?.errors.join(", ")
+                : "Failed to create practitioner");
+
+            setServerError(errorMessage);
+            toast.error(errorMessage);
+          }
         } else {
           console.error("Error creating/updating practitioner");
         }
-
-        if (onSuccess) onSuccess();
-        onClose();
       } catch (error: any) {
-        console.error("Error creating/updating practitioner:", error);
+        console.error("General error creating/updating practitioner:", error);
 
+        // For general errors, perform a check for subscription errors first
+        if (error.response?.status === 403 && error.response?.data?.message) {
+          const errorMessage = error.response.data.message;
+          if (
+            errorMessage.includes("subscription") ||
+            errorMessage.includes("plan") ||
+            errorMessage.includes("limit") ||
+            errorMessage.includes("Practitioner")
+          ) {
+            setServerError(`Subscription Limitation: ${errorMessage}`);
+            toast.error(`Subscription Error: ${errorMessage}`, {
+              autoClose: 7000,
+              closeOnClick: true,
+              position: "top-center",
+              style: {
+                backgroundColor: "#FEF2F2",
+                color: "#991B1B",
+                borderLeft: "4px solid #DC2626",
+                fontWeight: "500",
+              },
+            });
+            return;
+          }
+        }
+
+        // Handle other types of errors
         const errorMessage =
           error.response?.data?.message ||
           (Array.isArray(error.response?.data?.errors)
@@ -163,7 +231,9 @@ const PractitionerModel = ({
           onClick={(e) => e?.stopPropagation()}
         >
           <div className="flex justify-between items-center mt-2 border-b-[0.5px] border-[#111827]/10 pb-2">
-            <h2 className="font-semibold text-base sm:text-lg">Access Denied</h2>
+            <h2 className="font-semibold text-base sm:text-lg">
+              Access Denied
+            </h2>
             <span className="cursor-pointer" onClick={onClose}>
               <FaTimes
                 className="cursor-pointer text-gray-400 hover:text-gray-500"
@@ -172,7 +242,9 @@ const PractitionerModel = ({
             </span>
           </div>
           <div className="text-center py-4 sm:py-6">
-            <p className="text-sm sm:text-base">Only clinical and practitioners can edit practitioners.</p>
+            <p className="text-sm sm:text-base">
+              Only clinical and practitioners can edit practitioners.
+            </p>
           </div>
           <div className="flex justify-center">
             <Button
@@ -210,15 +282,51 @@ const PractitionerModel = ({
             </span>
           </div>
 
+          {/* Enhanced Error Display for Subscription Errors */}
           {serverError && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 sm:px-4 sm:py-3 rounded mb-4 text-sm sm:text-base">
+            <div
+              className={`border rounded-md px-3 py-2 sm:px-4 sm:py-3 mb-4 text-sm sm:text-base ${
+                serverError.includes("Subscription")
+                  ? "bg-red-50 border-red-300 text-red-800"
+                  : "bg-red-50 border-red-200 text-red-700"
+              }`}
+            >
+              {serverError.includes("Subscription") && (
+                <div className="flex items-start mb-1">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5 text-red-500 mr-2 mt-0.5"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="font-bold">Subscription Limit Reached</span>
+                </div>
+              )}
               {serverError}
+
+              {serverError.includes("Subscription") && (
+                <div className="mt-2 text-xs sm:text-sm">
+                  <p className="mb-1">To add more practitioners:</p>
+                  <ul className="list-disc pl-5">
+                    <li>
+                      Upgrade your plan to Premier for up to 5 practitioners
+                    </li>
+                    <li>Add additional practitioner accounts (60$ each)</li>
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 my-4 sm:my-5">
             <Input
-              labelText="Practice Name*"
+              labelText="Practice Name"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_name"
               type="text"
@@ -229,7 +337,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Email*"
+              labelText="Email"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="email"
               type="email"
@@ -241,7 +349,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Phone Number*"
+              labelText="Phone Number"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="phoneNumber"
               type="tel"
@@ -253,7 +361,7 @@ const PractitionerModel = ({
             <div className="hidden md:block"></div>
 
             <Input
-              labelText="Practice Street Address*"
+              labelText="Practice Street Address"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="practice_street_address"
               type="text"
@@ -264,7 +372,7 @@ const PractitionerModel = ({
             />
 
             <Input
-              labelText="Zip Code*"
+              labelText="Zip Code"
               labelClass="block text-xs sm:text-sm font-medium text-gray-700"
               name="zip_code"
               type="text"
@@ -275,7 +383,7 @@ const PractitionerModel = ({
             />
 
             <Select
-              labelText="State*"
+              labelText="State"
               placeholder="Select State"
               name="state"
               className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
@@ -288,7 +396,6 @@ const PractitionerModel = ({
                 formik.setFieldValue("city", ""); // Reset city when state changes
               }}
               options={[
-                { value: "", label: "Select State" },
                 ...Object.keys(statesAndCities).map((state: string) => {
                   const formattedState = state
                     .split("-")
@@ -305,16 +412,15 @@ const PractitionerModel = ({
             />
 
             <Select
-              labelText="City*"
+              labelText="City"
               placeholder="Select City"
               name="city"
               className="block w-full p-2 text-sm sm:text-base rounded-md border-gray-300"
               formik={formik}
               options={[
-                { value: "", label: "Select City" },
                 ...getCityOptions(),
               ]}
-              disabled={!selectedState} // Disable if no state selected
+              disabled={!selectedState} 
               required
             />
 
@@ -322,7 +428,7 @@ const PractitionerModel = ({
             {!edit && (
               <>
                 <Input
-                  labelText="Password*"
+                  labelText="Password"
                   labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="password"
                   type="password"
@@ -333,7 +439,7 @@ const PractitionerModel = ({
                 />
 
                 <Input
-                  labelText="Confirm Password*"
+                  labelText="Confirm Password"
                   labelClass="block text-xs sm:text-sm font-medium text-gray-700"
                   name="confirmPassword"
                   type="password"
@@ -349,7 +455,8 @@ const PractitionerModel = ({
           <div className="flex md:flex-row flex-col md:gap-2 gap-1 md:w-1/2 mt-4">
             <Button
               type="submit"
-              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-2.5 md:py-[1px] px-3 sm:px-4 md:px w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"              disabled={isSubmitting}
+              className="text-white bg-gradient-to-r from-[#6A0DAD] to-[#B22222] cursor-pointer py-2 sm:py-2.5 md:py-[1px] px-3 sm:px-4 md:px w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
+              disabled={isSubmitting}
             >
               {isSubmitting
                 ? "Processing..."
@@ -359,7 +466,8 @@ const PractitionerModel = ({
             </Button>
             <Button
               type="button"
-              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 hover:bg-[#c1c1c2] w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"              onClick={onClose}
+              className="text-[#1E2129] bg-[#F1F1F4] cursor-pointer py-2 sm:py-2.5 md:py-[10px] px-3 sm:px-4 md:px-6 hover:bg-[#c1c1c2] w-full xs:w-auto text-xs sm:text-sm md:text-base rounded-md"
+              onClick={onClose}
             >
               Cancel
             </Button>

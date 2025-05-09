@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef } from "react";
-import { useSelector } from "react-redux";
-import { Header } from "@components/Header";
 import { ArrowUpicon, FileupLoadIcon, LockIcon, PlusIcon } from "@svg";
-import ChatApi from "./api/chatApi";
+import { useEffect, useRef, useState } from "react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router";
+import { toast } from "react-toastify";
+import ChatApi from "./api/chatApi";
 
 interface Chat {
   _id: string;
@@ -76,8 +76,8 @@ const ChatUI = () => {
       setIsMobileView(window.innerWidth < 768);
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
   useEffect(() => {
     const typingMsg = messageHistory.find(
@@ -244,6 +244,7 @@ const ChatUI = () => {
     }
   };
 
+  // handleNewChat in ChatUI component
   const handleNewChat = async (customName?: string): Promise<void> => {
     try {
       const tempId = `temp-${Date.now()}`;
@@ -261,35 +262,59 @@ const ChatUI = () => {
       setMessageHistory([]);
 
       const firstMessage = "Hello, I'd like to start a new conversation.";
-      const response = await chatApiInstance.createChat({
-        initialMessage: firstMessage,
-        name: customName,
-      });
 
-      if (response?.data?.chat) {
-        const chatInfo = response.data.chat;
-        setCurrentChat(chatInfo._id);
+      try {
+        const response = await chatApiInstance.createChat({
+          initialMessage: firstMessage,
+          name: customName,
+        });
 
-        await loadInitialChats();
+        if (response?.data?.chat) {
+          const chatInfo = response.data.chat;
+          setCurrentChat(chatInfo._id);
 
-        setChatList((prev) =>
-          prev.map((chat) =>
-            chat._id === tempId
-              ? { ...chat, _id: chatInfo._id, name: chatInfo.name }
-              : chat
-          )
-        );
+          await loadInitialChats();
+
+          setChatList((prev) =>
+            prev.map((chat) =>
+              chat._id === tempId
+                ? { ...chat, _id: chatInfo._id, name: chatInfo.name }
+                : chat
+            )
+          );
+        }
+      } catch (error: any) {
+        console.error("Error in chat creation:", error);
+
+        // Remove the temporary chat
+        setChatList((prev) => prev.filter((chat) => chat._id !== tempId));
+
+        // Check for subscription errors
+        if (error.response?.status === 403 && error.response?.data?.message) {
+          const errorMessage = error.response.data.message;
+          if (
+            errorMessage.includes("subscription") ||
+            errorMessage.includes("plan") ||
+            errorMessage.includes("feature")
+          ) {
+            toast.error(`Subscription Error: ${errorMessage}`, {
+              autoClose: 5000,
+              closeOnClick: true,
+              position: "top-center",
+            });
+          } else {
+            toast.error(errorMessage || "Failed to create chat");
+          }
+        } else {
+          toast.error("Failed to create chat. Please try again.");
+        }
+
+        // Reset current chat
+        setCurrentChat(null);
       }
-    } catch (error) {
-      console.error("Error creating chat:", error);
-      setMessageHistory((prev) => [
-        ...prev,
-        {
-          text: "Sorry, there was an error creating a new chat. Please try again.",
-          sender: "bot",
-          timestamp: new Date(),
-        },
-      ]);
+    } catch (error: any) {
+      console.error("General error in chat handling:", error);
+      toast.error("An unexpected error occurred");
     } finally {
       setIsLoading(false);
     }
@@ -569,20 +594,36 @@ const ChatUI = () => {
           <button
             onClick={() => setShowSidebar(false)}
             className="fixed left-4 top-20 z-50 p-2 bg-white text-[#3C2998] rounded-full shadow-lg lg:hidden border border-gray-200"
-            style={{ transform: 'translateY(-50%)' }}
+            style={{ transform: "translateY(-50%)" }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         )}
-  
+
         {/* Sidebar */}
         <div
           className={`w-full lg:w-[20%] bg-white p-4 border-r border-l border-[#F1F1F4] overflow-y-auto sm:pb-0 pb-14
-            ${isMobile ? 
-              `fixed inset-0 z-40 mt-[72px] h-[calc(100vh-72px)] transform ${showSidebar ? 'translate-x-0' : '-translate-x-full'} 
-              transition-transform duration-300 ease-in-out` : ''}`}
+            ${
+              isMobile
+                ? `fixed inset-0 z-40 mt-[72px] h-[calc(100vh-72px)] transform ${
+                    showSidebar ? "translate-x-0" : "-translate-x-full"
+                  } 
+              transition-transform duration-300 ease-in-out`
+                : ""
+            }`}
         >
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">Chats</h2>
@@ -597,7 +638,7 @@ const ChatUI = () => {
               <PlusIcon />
             </button>
           </div>
-  
+
           {isLoading ? (
             <LoadingSpinner />
           ) : organizedChats.length === 0 ? (
@@ -630,20 +671,26 @@ const ChatUI = () => {
             ))
           )}
         </div>
-  
+
         {/* Main chat area */}
-        <div className={`flex flex-col flex-1 bg-gray-50 w-full lg:w-[80%] ${isMobile && showSidebar ? 'hidden' : ''}`}>
+        <div
+          className={`flex flex-col flex-1 bg-gray-50 w-full lg:w-[80%] ${
+            isMobile && showSidebar ? "hidden" : ""
+          }`}
+        >
           {/* Privacy notice */}
           {(!isMobile || currentChat) && (
             <div className="flex gap-3 bg-[#F7F6FB] rounded-lg p-4 m-4">
-              <p><LockIcon /></p>
+              <p>
+                <LockIcon />
+              </p>
               <p className="text-[#3C2998] font-normal text-[14px]">
                 All messages are end-to-end encrypted for your privacy. Only
                 crisis summaries may be shared with your clinician for safety.
               </p>
             </div>
           )}
-  
+
           {currentChat && (
             <div className="px-4 sm:px-6 my-2 flex items-center justify-between">
               {isMobile && (
@@ -651,8 +698,19 @@ const ChatUI = () => {
                   onClick={() => setShowSidebar(true)}
                   className="mr-2 p-1 text-[#3C2998]"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
                   </svg>
                 </button>
               )}
@@ -682,16 +740,21 @@ const ChatUI = () => {
                   </div>
                 ) : (
                   <h2 className="text-xl font-medium text-[#3C2998] truncate">
-                    {chatList.find((c) => c._id === currentChat)?.name || "Chat"}
+                    {chatList.find((c) => c._id === currentChat)?.name ||
+                      "Chat"}
                   </h2>
                 )}
               </div>
             </div>
           )}
-  
+
           {/* Chat messages area with proper scrolling */}
           <div className="flex-1 overflow-hidden">
-            <div className={`h-full flex flex-col ${currentChat ? '' : 'justify-center'}`}>
+            <div
+              className={`h-full flex flex-col ${
+                currentChat ? "" : "justify-center"
+              }`}
+            >
               {currentChat ? (
                 <div className="flex-1 overflow-y-auto px-2 sm:px-4 py-2 sm:py-4">
                   {/* Messages container */}
@@ -703,27 +766,41 @@ const ChatUI = () => {
                           className="text-[#3C2998] text-sm hover:underline"
                           disabled={isMessagesLoading}
                         >
-                          {isMessagesLoading ? 'Loading...' : 'Load previous messages'}
+                          {isMessagesLoading
+                            ? "Loading..."
+                            : "Load previous messages"}
                         </button>
                       </div>
                     )}
-                    
+
                     {messageHistory.map((message, index) => (
                       <div
                         key={index}
-                        className={`flex mb-4 ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                        className={`flex mb-4 ${
+                          message.sender === "user"
+                            ? "justify-end"
+                            : "justify-start"
+                        }`}
                       >
                         <div
-                          className={`max-w-[80%] p-3 rounded-lg ${message.sender === 'user' 
-                            ? 'bg-[#3C2998] text-white' 
-                            : 'bg-[#F3F4F6] text-gray-800'}`}
+                          className={`max-w-[80%] p-3 rounded-lg ${
+                            message.sender === "user"
+                              ? "bg-[#3C2998] text-white"
+                              : "bg-[#F3F4F6] text-gray-800"
+                          }`}
                         >
                           {message.isTyping ? (
                             <LoadingDots />
                           ) : (
                             <p>{message.text}</p>
                           )}
-                          <p className={`text-xs mt-1 ${message.sender === 'user' ? 'text-[#D1D5DB]' : 'text-gray-500'}`}>
+                          <p
+                            className={`text-xs mt-1 ${
+                              message.sender === "user"
+                                ? "text-[#D1D5DB]"
+                                : "text-gray-500"
+                            }`}
+                          >
                             {formatTime(message.timestamp)}
                           </p>
                         </div>
@@ -736,7 +813,7 @@ const ChatUI = () => {
                 <div className="flex-1 flex items-center justify-center p-4">
                   <div className="text-center text-gray-500 p-4 sm:p-8">
                     <p className="mb-4 text-lg">Welcome to CAITA Chat</p>
-                    <p className="mb-6"> 
+                    <p className="mb-6">
                       Start a new conversation or select an existing chat
                     </p>
                     <button
@@ -751,7 +828,7 @@ const ChatUI = () => {
                   </div>
                 </div>
               )}
-  
+
               {/* Input area */}
               {currentChat && (
                 <div className="p-2 sm:p-4 bg-white border-t border-gray-200">
@@ -797,6 +874,6 @@ const ChatUI = () => {
       </div>
     </>
   );
-}
+};
 
 export default ChatUI;

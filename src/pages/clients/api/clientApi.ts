@@ -1,6 +1,5 @@
 import BaseApi from "@api/baseApi";
 import { CreateClientDto } from "../dtos/Client.dto";
-import { DashboardStatsResponse } from "@pages/Dashboard/types/dashboard.types";
 
 export class ClientApi extends BaseApi {
   private baseUrl: string = "clients";
@@ -12,13 +11,9 @@ export class ClientApi extends BaseApi {
     } catch (error: any) {
       console.error("Error in createClient:", error);
 
-      if (error.response?.data) {
-        console.error("Server validation errors:", error.response.data);
-      }
       throw error;
     }
   }
-
   async updateClient(dto: any) {
     try {
       const { data } = await this.put(this.baseUrl, dto);

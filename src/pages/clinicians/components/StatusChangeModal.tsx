@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ClinicalDto } from "../dtos/Clinical.dto";
 import { ClientStatus } from "../types/index.types";
+import { toast } from "react-toastify";
 
 interface StatusChangeModalProps {
   isOpen: boolean;
@@ -29,7 +30,7 @@ const StatusChangeModal: React.FC<StatusChangeModalProps> = ({
 
   const handleSubmit = () => {
     if (needsReason && !reason.trim()) {
-      alert("Please provide a reason for deactivation");
+      toast.error("Please provide a reason for deactivation");
       return;
     }
 

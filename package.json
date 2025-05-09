@@ -16,6 +16,8 @@
     "@emotion/styled": "^11.14.0",
     "@mui/material": "^6.4.8",
     "@reduxjs/toolkit": "^2.6.1",
+    "@stripe/react-stripe-js": "^3.6.0",
+    "@stripe/stripe-js": "^7.3.0",
     "@tailwindcss/vite": "^4.0.14",
     "@tanstack/react-query": "^5.72.1",
     "@tiptap/react": "^2.11.7",
@@ -43,6 +45,7 @@
     "react-toastify": "^11.0.5",
     "redux": "^5.0.1",
     "redux-persist": "^6.0.0",
+    "stripe": "^18.1.0",
     "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4.0.14",
     "yup": "^1.6.1"

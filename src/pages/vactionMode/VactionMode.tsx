@@ -13,14 +13,18 @@ export default function VacationModeToggle() {
   const [loading, setLoading] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [startDate, setStartDate] = useState(formatDate(new Date()));
-  const [returnDate, setReturnDate] = useState(formatDate(addDays(new Date(), 7)));
+  const [returnDate, setReturnDate] = useState(
+    formatDate(addDays(new Date(), 7))
+  );
   const [receiveNotifications, setReceiveNotifications] = useState(false);
   const [preSetMessage, setPreSetMessage] = useState(false);
   const [messageContent, setMessageContent] = useState("");
   const [isClient, setIsClient] = useState(false);
 
   const vacationModeApi = new VacationModeApi();
-  const currentUser = useSelector((state: RootState) => state.user_store?.user_info);
+  const currentUser = useSelector(
+    (state: RootState) => state.user_store?.user_info
+  );
   const clinicalId = currentUser?.user?._id;
 
   useEffect(() => {
@@ -34,7 +38,9 @@ export default function VacationModeToggle() {
     if (!clinicalId) return;
     try {
       setLoading(true);
-      const response = await vacationModeApi.getVacationModeSettings(clinicalId);
+      const response = await vacationModeApi.getVacationModeSettings(
+        clinicalId
+      );
       if (response.success) {
         const settings = response.data;
         setEnabled(settings.enabled);
@@ -56,10 +62,15 @@ export default function VacationModeToggle() {
     if (!clinicalId) return;
     try {
       setLoading(true);
-      const response = await vacationModeApi.toggleVacationMode(clinicalId, value);
+      const response = await vacationModeApi.toggleVacationMode(
+        clinicalId,
+        value
+      );
       if (response.success) {
         setEnabled(value);
-        toast.success(`Vacation mode ${value ? "enabled" : "disabled"} successfully`);
+        toast.success(
+          `Vacation mode ${value ? "enabled" : "disabled"} successfully`
+        );
       }
     } catch (error) {
       console.error("Error toggling vacation mode:", error);
@@ -69,6 +80,7 @@ export default function VacationModeToggle() {
     }
   };
 
+  // In the handleSaveSettings function in VacationModeToggle
   const handleSaveSettings = async () => {
     if (!clinicalId) return;
     try {
@@ -82,13 +94,40 @@ export default function VacationModeToggle() {
         preSetMessage,
         message: messageContent,
       };
-      const response = await vacationModeApi.updateVacationModeSettings(settings);
-      if (response.success) {
-        toast.success("Vacation mode settings saved successfully");
+
+      try {
+        const response = await vacationModeApi.updateVacationModeSettings(
+          settings
+        );
+        if (response.success) {
+          toast.success("Vacation mode settings saved successfully");
+        }
+      } catch (error: any) {
+        console.error("Error saving vacation settings:", error);
+
+        // Check for subscription errors
+        if (error.response?.status === 403 && error.response?.data?.message) {
+          const errorMessage = error.response.data.message;
+          if (
+            errorMessage.includes("subscription") ||
+            errorMessage.includes("plan") ||
+            errorMessage.includes("feature")
+          ) {
+            toast.error(`Subscription Error: ${errorMessage}`, {
+              autoClose: 5000,
+              closeOnClick: true,
+              position: "top-center",
+            });
+          } else {
+            toast.error(errorMessage || "Failed to save settings");
+          }
+        } else {
+          toast.error("Failed to save vacation mode settings");
+        }
       }
-    } catch (error) {
-      console.error("Error saving vacation settings:", error);
-      toast.error("Failed to save vacation mode settings");
+    } catch (error: any) {
+      console.error("General error in vacation mode:", error);
+      toast.error("An unexpected error occurred");
     } finally {
       setLoading(false);
     }

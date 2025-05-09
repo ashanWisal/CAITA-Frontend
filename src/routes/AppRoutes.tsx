@@ -30,6 +30,7 @@ import {
   ROUTE_FEATURES,
   ROUTE_HOME,
   ROUTE_LOGIN,
+  ROUTE_MOOD_HISTORY,
   ROUTE_NOTIFICATION_SETTING,
   ROUTE_PRACTITIONER,
   ROUTE_PRACTITIONERS_DETAILS,
@@ -37,6 +38,8 @@ import {
   ROUTE_PROFILE,
   ROUTE_REQUESTS,
   ROUTE_SIGNUP,
+  ROUTE_SUBSCRIPTION,
+  ROUTE_SUBSCRIPTION_BILLING,
   ROUTE_VACATION_MODE,
   ROUTE_VIEW_DETAILS,
   ROUTE_VIEW_DETAILS_CLINICIAN,
@@ -54,6 +57,8 @@ import Clinicians from "@pages/clinicians/Clinicians";
 import ViewDetailsRequests from "@pages/ViewRequestClinician/ViewDtetailsRequest";
 import ViewClinicalDetails from "@pages/ViewDetailsClinicians/ViewDetailsClinicians";
 import { AdminProfile } from "@pages/AdminProfile";
+import MoodHistory from "@pages/moodHistory/MoodHistory";
+import Subscription from "@pages/Subscription/Subscription";
 
 export const AppRoutes = () => {
   const userInfo = useSelector(
@@ -167,6 +172,15 @@ export const AppRoutes = () => {
           }
         />
 
+<Route
+          path={ROUTE_SUBSCRIPTION}
+          element={
+            <DashboardLayout>
+              <Subscription/>
+            </DashboardLayout>
+          }
+        />
+
         <Route
           path={`${ROUTE_PROFILE}/:id`}
           element={
@@ -267,6 +281,14 @@ export const AppRoutes = () => {
           element={
             <DashboardLayout>
               <ViewDetailsRequests />
+            </DashboardLayout>
+          }
+        />
+          <Route
+          path={ROUTE_MOOD_HISTORY}
+          element={
+            <DashboardLayout>
+              <MoodHistory />
             </DashboardLayout>
           }
         />

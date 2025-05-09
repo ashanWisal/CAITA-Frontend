@@ -28,7 +28,8 @@ export const ROUTE_REQUESTS ="/requests"
 export const ROUTE_CLINICIANS="/clinicians";
 export const ROUTE_VIEW_DETAILS_CLINICIAN="/view-details-clinician/:id";
 export const ROUTE_VIEW_DETAILS_REQUEST="/view-details-request";
-
+export const ROUTE_MOOD_HISTORY="/mood-history";
+export const ROUTE_SUBSCRIPTION="/subscription";
 
 
  
